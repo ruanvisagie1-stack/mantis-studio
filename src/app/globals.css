@@ -1,26 +1,137 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+  --color-sage: var(--sage);
+  --color-sage-foreground: var(--sage-foreground);
+  --color-cream: var(--cream);
+  --color-panel: var(--panel);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+  MANTIS.STUDIO is a fixed dark brand identity (no light/dark toggle) —
+  palette confirmed from byalkor.com's live computed styles, 2026-09-13.
+  Sage #60CE8B / Near-black #030D07 / Panel #0D0D0F / Cream #DADBC8.
+*/
+:root {
+  --background: #030d07;
+  --foreground: #dadbc8;
+  --card: #0d0d0f;
+  --card-foreground: #dadbc8;
+  --popover: #0d0d0f;
+  --popover-foreground: #dadbc8;
+  --primary: #60ce8b;
+  --primary-foreground: #030d07;
+  --secondary: #0d0d0f;
+  --secondary-foreground: #dadbc8;
+  --muted: #0d0d0f;
+  --muted-foreground: color-mix(in oklab, #dadbc8 65%, transparent);
+  --accent: #60ce8b;
+  --accent-foreground: #030d07;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: color-mix(in oklab, #dadbc8 14%, transparent);
+  --input: color-mix(in oklab, #dadbc8 14%, transparent);
+  --ring: #60ce8b;
+  --chart-1: #60ce8b;
+  --chart-2: #dadbc8;
+  --chart-3: #0d0d0f;
+  --chart-4: color-mix(in oklab, #60ce8b 60%, transparent);
+  --chart-5: color-mix(in oklab, #dadbc8 40%, transparent);
+  --radius: 0.5rem;
+  --sidebar: #0d0d0f;
+  --sidebar-foreground: #dadbc8;
+  --sidebar-primary: #60ce8b;
+  --sidebar-primary-foreground: #030d07;
+  --sidebar-accent: #0d0d0f;
+  --sidebar-accent-foreground: #dadbc8;
+  --sidebar-border: color-mix(in oklab, #dadbc8 14%, transparent);
+  --sidebar-ring: #60ce8b;
+
+  --sage: #60ce8b;
+  --sage-foreground: #030d07;
+  --cream: #dadbc8;
+  --panel: #0d0d0f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes typewriter-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.85em;
+  margin-left: 0.06em;
+  vertical-align: -0.1em;
+  animation: typewriter-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-cursor {
+    animation: none;
+    opacity: 0;
+  }
 }
