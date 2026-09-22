@@ -4,20 +4,20 @@ import { Reveal } from "@/components/reveal";
 import { primaryServices, secondaryServices } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Services — MANTIS.STUDIO",
+  title: "Services | MANTIS.STUDIO",
   description:
-    "Web design, web development, product design, UI/UX design, and 3D renders, plus project management, QA/QC, and ISO client audits.",
+    "Web design, web development, product design, UI/UX design, agentic experience design, and 3D renders, plus project management, QA/QC, and ISO client audits.",
 };
 
 export default function ServicesPage() {
   return (
     <>
-      <section className="bg-background px-6 pt-40 pb-16 sm:px-10 sm:pt-48">
+      <section className="bg-hero px-6 pt-40 pb-16 sm:px-10 sm:pt-48">
         <Reveal className="mx-auto max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.15em] text-sage">
+          <p className="font-mono text-xs uppercase tracking-[0.15em] text-foreground">
             Services
           </p>
-          <h1 className="mt-6 font-display text-4xl uppercase leading-tight tracking-tight text-cream [word-spacing:0.2em] sm:text-6xl">
+          <h1 className="mt-6 font-display font-semibold text-4xl uppercase leading-tight tracking-tight text-foreground [word-spacing:0.2em] sm:text-6xl">
             Design and development, run to spec.
           </h1>
         </Reveal>
@@ -25,19 +25,19 @@ export default function ServicesPage() {
 
       <section className="bg-background px-6 pb-24 sm:px-10 sm:pb-32">
         <Reveal className="mx-auto max-w-4xl">
-          <ol className="flex flex-col divide-y divide-cream/10 border-y border-cream/10">
+          <ol className="flex flex-col divide-y divide-foreground/10 border-y border-foreground/10">
             {primaryServices.map((service, index) => (
               <li
                 key={service.title}
                 className="flex flex-col gap-2 py-8 sm:flex-row sm:items-baseline sm:gap-10"
               >
-                <span className="font-mono text-sm text-sage">
+                <span className="font-mono text-sm text-foreground">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="font-display text-3xl uppercase tracking-tight text-cream sm:w-72">
+                <span className="font-display font-semibold text-3xl uppercase tracking-tight text-foreground sm:w-72">
                   {service.title}
                 </span>
-                <span className="font-sans text-base text-cream/70">
+                <span className="font-sans text-base text-foreground/70">
                   {service.description}
                 </span>
               </li>
@@ -46,16 +46,16 @@ export default function ServicesPage() {
         </Reveal>
       </section>
 
-      <section className="bg-panel px-6 py-24 sm:px-10 sm:py-32">
+      <section className="bg-background px-6 py-24 sm:px-10 sm:py-32">
         <Reveal className="mx-auto max-w-4xl">
-          <p className="font-mono text-xs uppercase tracking-[0.1em] text-sage">
+          <p className="font-mono text-xs uppercase tracking-[0.1em] text-foreground">
             Also Available
           </p>
-          <p className="mt-4 max-w-2xl font-sans text-sm text-cream/70">
+          <p className="mt-4 max-w-2xl font-sans text-sm text-foreground/70">
             Carried over from ten years running QA/QC on a fabrication
             floor: the same discipline applied to delivery, not just
             design. Read more on the{" "}
-            <Link href="/about" className="text-sage hover:text-cream">
+            <Link href="/about" className="text-foreground hover:text-teal">
               About
             </Link>{" "}
             page.
@@ -64,10 +64,10 @@ export default function ServicesPage() {
           <ul className="mt-10 grid gap-8 sm:grid-cols-3">
             {secondaryServices.map((service) => (
               <li key={service.title} className="flex flex-col gap-2">
-                <span className="font-display text-xl uppercase tracking-tight text-cream">
+                <span className="font-display font-semibold text-xl uppercase tracking-tight text-foreground">
                   {service.title}
                 </span>
-                <span className="font-sans text-sm text-cream/70">
+                <span className="font-sans text-sm text-foreground/70">
                   {service.description}
                 </span>
               </li>
@@ -76,9 +76,9 @@ export default function ServicesPage() {
         </Reveal>
       </section>
 
-      <section className="bg-sage px-6 py-24 text-background sm:px-10 sm:py-32">
+      <section className="bg-background px-6 py-24 text-foreground sm:px-10 sm:py-32">
         <Reveal className="mx-auto flex max-w-4xl flex-col gap-6">
-          <h2 className="font-display text-3xl uppercase leading-tight tracking-tight [word-spacing:0.2em] sm:text-5xl">
+          <h2 className="font-display font-semibold text-3xl uppercase leading-tight tracking-tight [word-spacing:0.2em] sm:text-5xl">
             Let&apos;s talk about your project.
           </h2>
           <Link

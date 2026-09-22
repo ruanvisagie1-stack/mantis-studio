@@ -1,0 +1,95 @@
+"use client";
+
+import { createElement, Fragment, useEffect, useRef, type ElementType } from "react";
+import { gsap } from "@/lib/gsap";
+
+type ScrambleInTextProps = {
+  text: string;
+  as?: ElementType;
+  className?: string;
+};
+
+// Word/letter materialize-in entrance — sharplink.com's hero heading effect,
+// confirmed live off its DOM: every heading is `.text-reveal > span.word >
+// span.letter`, each letter with its own opacity, fading in on scroll-into-
+// view (or immediately, if already in view on mount) at a *randomized*
+// stagger order rather than strict left-to-right, so the text looks like
+// it's assembling itself out of order instead of typing out. GSAP's own
+// `stagger: { from: "random" }` gives that randomized order directly, no
+// manual shuffle needed (contrast ScrollRevealText's char mode, which does
+// need a manual shuffle since its reveal is continuously scroll-scrubbed
+// rather than a one-shot stagger).
+//
+// One-shot, not scrubbed: unlike ScrollRevealText, this plays once via
+// ScrollTrigger's `once: true` and doesn't reverse on scroll-up — matching
+// how sharplink.com's own hero plays its decode once on load and doesn't
+// re-trigger per scroll direction.
+export function ScrambleInText({ text, as: Tag = "span", className }: ScrambleInTextProps) {
+  const containerRef = useRef<HTMLElement>(null);
+  const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const words = text.split(" ");
+  const letterCount = words.reduce((sum, word) => sum + word.length, 0);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const letterEls = letterRefs.current.filter((l): l is HTMLSpanElement => !!l);
+    if (!container || letterEls.length !== letterCount) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      gsap.set(letterEls, { opacity: 1 });
+    });
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.set(letterEls, { opacity: 0 });
+      const tween = gsap.to(letterEls, {
+        opacity: 1,
+        duration: 0.5,
+        ease: "power1.out",
+        stagger: { each: 0.03, from: "random" },
+        scrollTrigger: {
+          trigger: container,
+          start: "top 90%",
+          once: true,
+        },
+      });
+
+      return () => tween.kill();
+    });
+
+    return () => mm.revert();
+  }, [letterCount]);
+
+  let index = 0;
+
+  return createElement(
+    Tag,
+    { ref: containerRef, className, "aria-label": text },
+    words.map((word, wordIndex) => (
+      <Fragment key={wordIndex}>
+        {/* See scroll-reveal-text.tsx: adjacent inline-block spans are still
+            valid line-break points with no whitespace between them, so this
+            wrapper keeps each char-split word atomic. */}
+        <span className="inline-block">
+          {word.split("").map((letter) => {
+            const i = index++;
+            return (
+              <span
+                key={i}
+                aria-hidden="true"
+                ref={(el) => {
+                  letterRefs.current[i] = el;
+                }}
+                className="inline-block"
+              >
+                {letter}
+              </span>
+            );
+          })}
+        </span>
+        {wordIndex < words.length - 1 ? " " : ""}
+      </Fragment>
+    ))
+  );
+}

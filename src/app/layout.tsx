@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { clashDisplay, generalSans, jetbrainsMono } from "@/lib/fonts";
+import { Analytics } from "@vercel/analytics/next";
+import { fragmentMono, jetbrainsMono, switzer } from "@/lib/fonts";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
@@ -15,7 +16,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${clashDisplay.variable} ${generalSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${switzer.variable} ${fragmentMono.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <SmoothScroll>
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main className="flex flex-1 flex-col">{children}</main>
           <SiteFooter />
         </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );

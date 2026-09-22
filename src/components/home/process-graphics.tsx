@@ -3,270 +3,361 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 
-// One bold, original line-art graphic per "How We Work" step — sage stroke
-// on the panel background, matching the single 1.5px stroke weight already
-// established by the service-card icons. Each plays once, from the start,
+// One solid-glyph mark per "How We Work" step, each a literal read of its
+// own step's copy rather than a borrowed abstract symbol: Align is a
+// scanning eye (an audit before a pixel moves), Design is a layout taking
+// shape — frame and hierarchy guides first, solid content blocks on top
+// ("structure first, then surface"), Build is working slices landing one
+// at a time, each stamped with a checkmark as it lands ("shipped in
+// working slices... checked against spec"), Support is a shield whose
+// checkmark lands last (ongoing verification). Every coordinate is a
+// hand-plotted literal number, never computed via Math.cos/sin at
+// render/module scope — a much earlier version of this file hit a real
+// hydration mismatch from doing exactly that, since transcendental
+// functions aren't guaranteed bit-identical between server (Node) and
+// client (browser) V8 builds. Each graphic plays once, from the start,
 // exactly when its step becomes the active one (driven imperatively via
 // `play()` rather than a prop, so the parent doesn't need a React
-// re-render per scroll frame to trigger it).
+// re-render per scroll frame to trigger it); Design, Build, and Support
+// also keep a slow, subtle idle motion running after the reveal — Align
+// settles and holds, matching its "getting a fix" meaning.
 export type ProcessGraphicHandle = {
   play: () => void;
 };
 
-// Set only by the mobile fallback (no external trigger reaches it there —
-// the desktop sticky panel calls `play()` imperatively instead).
-type ProcessGraphicProps = {
-  autoPlay?: boolean;
-};
+const ACCENT = "#376C77";
+const ACCENT_DARK = "#192021";
+const ACCENT_STROKE = 3;
 
-const SAGE = "#60CE8B";
-const STROKE = 1.5;
-
-// Align — a reticle locking onto its target: rings and crosshairs settle
-// into place, then the center holds. Goals and constraints get a fix before
-// anything else moves.
-export const AlignGraphic = forwardRef<ProcessGraphicHandle, ProcessGraphicProps>(function AlignGraphic(
-  { autoPlay },
-  ref
-) {
-  const outerRef = useRef<SVGCircleElement>(null);
-  const innerRef = useRef<SVGCircleElement>(null);
-  const tickRefs = useRef<(SVGLineElement | null)[]>([]);
-  const centerRef = useRef<SVGCircleElement>(null);
+// Align — a scanning eye with circuit leads: goals and constraints get a
+// clear-eyed audit before a single pixel moves, then the gaze holds still.
+export const AlignGraphic = forwardRef<ProcessGraphicHandle>(function AlignGraphic(_props, ref) {
+  const eyeRef = useRef<SVGPathElement>(null);
+  const pupilRef = useRef<SVGCircleElement>(null);
+  const glintRef = useRef<SVGCircleElement>(null);
+  const leadRefs = useRef<(SVGLineElement | null)[]>([]);
+  const nodeRefs = useRef<(SVGCircleElement | null)[]>([]);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
-    const outer = outerRef.current;
-    const inner = innerRef.current;
-    const center = centerRef.current;
-    const ticks = tickRefs.current.filter((t): t is SVGLineElement => !!t);
-    if (!outer || !inner || !center || ticks.length !== 4) return;
+    const eye = eyeRef.current;
+    const pupil = pupilRef.current;
+    const glint = glintRef.current;
+    const leads = leadRefs.current.filter((l): l is SVGLineElement => !!l);
+    const nodes = nodeRefs.current.filter((n): n is SVGCircleElement => !!n);
+    if (!eye || !pupil || !glint || leads.length !== 3 || nodes.length !== 3) return;
 
-    const outerLen = outer.getTotalLength();
-    const innerLen = inner.getTotalLength();
-    gsap.set(outer, { strokeDasharray: outerLen, strokeDashoffset: outerLen });
-    gsap.set(inner, { strokeDasharray: innerLen, strokeDashoffset: innerLen });
-    gsap.set(ticks, { opacity: 0, transformOrigin: "50% 50%" });
-    gsap.set(center, { scale: 0, transformOrigin: "50% 50%" });
+    gsap.set(eye, { scale: 0, transformOrigin: "50% 50%" });
+    gsap.set([pupil, glint], { scale: 0, transformOrigin: "50% 50%" });
+    gsap.set(nodes, { scale: 0, transformOrigin: "50% 50%" });
+    leads.forEach((lead) => {
+      const len = lead.getTotalLength();
+      gsap.set(lead, { strokeDasharray: len, strokeDashoffset: len });
+    });
 
     const tl = gsap.timeline({ paused: true });
-    tl.to(outer, { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" })
-      .to(inner, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, "-=0.35")
-      .to(ticks, { opacity: 1, duration: 0.3, ease: "power1.out", stagger: 0.06 }, "-=0.3")
-      .to(center, { scale: 1, duration: 0.4, ease: "back.out(3)" }, "-=0.1");
+    tl.to(eye, { scale: 1, duration: 0.4, ease: "back.out(2)" })
+      .to(pupil, { scale: 1, duration: 0.25, ease: "back.out(3)" }, "-=0.1")
+      .to(glint, { scale: 1, duration: 0.2, ease: "back.out(3)" }, "-=0.05")
+      .to(leads, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out", stagger: 0.08 }, "-=0.1")
+      .to(nodes, { scale: 1, duration: 0.25, ease: "back.out(3)", stagger: 0.08 }, "-=0.25");
     tlRef.current = tl;
-    if (autoPlay) tl.play();
 
     return () => {
       tl.kill();
     };
-  }, [autoPlay]);
+  }, []);
 
   useImperativeHandle(ref, () => ({ play: () => tlRef.current?.restart() }));
 
   return (
     <svg viewBox="0 0 240 240" fill="none" className="h-full w-full">
-      <circle ref={outerRef} cx="120" cy="120" r="90" stroke={SAGE} strokeWidth={STROKE} />
-      <circle ref={innerRef} cx="120" cy="120" r="55" stroke={SAGE} strokeWidth={STROKE} />
-      {[
-        [120, 10, 120, 28],
-        [120, 212, 120, 230],
-        [10, 120, 28, 120],
-        [212, 120, 230, 120],
-      ].map(([x1, y1, x2, y2], i) => (
-        <line
-          key={i}
-          ref={(el) => {
-            tickRefs.current[i] = el;
-          }}
-          x1={x1}
-          y1={y1}
-          x2={x2}
-          y2={y2}
-          stroke={SAGE}
-          strokeWidth={STROKE}
-        />
-      ))}
-      <circle ref={centerRef} cx="120" cy="120" r="7" fill={SAGE} />
+      <path ref={eyeRef} d="M30,120 Q120,58 210,120 Q120,182 30,120 Z" fill={ACCENT} />
+      <circle ref={pupilRef} cx="120" cy="120" r="28" fill={ACCENT_DARK} />
+      <circle ref={glintRef} cx="127" cy="113" r="8" fill={ACCENT} />
+      <line ref={(el) => { leadRefs.current[0] = el; }} x1="30" y1="120" x2="8" y2="120" stroke={ACCENT} strokeWidth={ACCENT_STROKE} strokeLinecap="round" />
+      <line ref={(el) => { leadRefs.current[1] = el; }} x1="210" y1="120" x2="232" y2="120" stroke={ACCENT} strokeWidth={ACCENT_STROKE} strokeLinecap="round" />
+      <line ref={(el) => { leadRefs.current[2] = el; }} x1="120" y1="58" x2="120" y2="34" stroke={ACCENT} strokeWidth={ACCENT_STROKE} strokeLinecap="round" />
+      <circle ref={(el) => { nodeRefs.current[0] = el; }} cx="6" cy="120" r="6" fill={ACCENT} />
+      <circle ref={(el) => { nodeRefs.current[1] = el; }} cx="234" cy="120" r="6" fill={ACCENT} />
+      <circle ref={(el) => { nodeRefs.current[2] = el; }} cx="120" cy="30" r="6" fill={ACCENT} />
     </svg>
   );
 });
 
-// Design — a blueprint grid drawing itself in, then one cell taking focus:
-// structure and hierarchy settled before any single area gets attention.
-export const DesignGraphic = forwardRef<ProcessGraphicHandle, ProcessGraphicProps>(function DesignGraphic(
-  { autoPlay },
-  ref
-) {
-  const frameRef = useRef<SVGRectElement>(null);
-  const gridLineRefs = useRef<(SVGLineElement | null)[]>([]);
-  const cellRef = useRef<SVGRectElement>(null);
+// Design — a layout taking shape: the outer frame and its hierarchy guides
+// (header rule, nav/content split) draw in first — the structure — then the
+// solid content blocks land on top of it — the surface. The blocks keep a
+// slow, gentle pulse afterward: the surface stays in motion even once the
+// structure underneath has settled.
+const DESIGN_FRAME_PATH =
+  "M58,44 H182 A14,14 0 0 1 196,58 V182 A14,14 0 0 1 182,196 H58 A14,14 0 0 1 44,182 V58 A14,14 0 0 1 58,44 Z";
+const DESIGN_GUIDES = [
+  { x1: 44, y1: 92, x2: 196, y2: 92 }, // header rule
+  { x1: 112, y1: 92, x2: 112, y2: 196 }, // nav / content split
+];
+const DESIGN_BLOCKS = [
+  { x: 56, y: 58, width: 128, height: 24, rx: 6 }, // header
+  { x: 56, y: 104, width: 44, height: 80, rx: 6 }, // nav rail
+  { x: 124, y: 104, width: 60, height: 34, rx: 6 }, // content, upper
+  { x: 124, y: 146, width: 60, height: 38, rx: 6 }, // content, lower
+];
+
+export const DesignGraphic = forwardRef<ProcessGraphicHandle>(function DesignGraphic(_props, ref) {
+  const frameRef = useRef<SVGPathElement>(null);
+  const guideRefs = useRef<(SVGLineElement | null)[]>([]);
+  const blockRefs = useRef<(SVGRectElement | null)[]>([]);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
+  const breatheRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
     const frame = frameRef.current;
-    const cell = cellRef.current;
-    const gridLines = gridLineRefs.current.filter((l): l is SVGLineElement => !!l);
-    if (!frame || !cell || gridLines.length !== 4) return;
+    const guides = guideRefs.current.filter((g): g is SVGLineElement => !!g);
+    const blocks = blockRefs.current.filter((b): b is SVGRectElement => !!b);
+    if (!frame || guides.length !== DESIGN_GUIDES.length || blocks.length !== DESIGN_BLOCKS.length) return;
 
     const frameLen = frame.getTotalLength();
     gsap.set(frame, { strokeDasharray: frameLen, strokeDashoffset: frameLen });
-    gridLines.forEach((line) => {
-      const len = line.getTotalLength();
-      gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
+    guides.forEach((guide) => {
+      const len = guide.getTotalLength();
+      gsap.set(guide, { strokeDasharray: len, strokeDashoffset: len });
     });
-    gsap.set(cell, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" });
+    gsap.set(blocks, { scale: 0, transformOrigin: "50% 50%" });
+
+    breatheRef.current?.kill();
+    const breathe = gsap
+      .timeline({ paused: true, repeat: -1, yoyo: true })
+      .to(blocks, { scale: 1.05, duration: 1.2, ease: "sine.inOut", stagger: 0.08 }, 0);
+    breatheRef.current = breathe;
 
     const tl = gsap.timeline({ paused: true });
-    tl.to(frame, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" })
-      .to(gridLines, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out", stagger: 0.1 }, "-=0.15")
-      .to(cell, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, "-=0.05");
+    tl.to(frame, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" })
+      .to(guides, { strokeDashoffset: 0, duration: 0.25, ease: "power2.out", stagger: 0.08 }, "-=0.1")
+      .to(blocks, { scale: 1, duration: 0.28, ease: "back.out(2.5)", stagger: 0.07 }, "-=0.05")
+      .call(() => breathe.restart());
     tlRef.current = tl;
-    if (autoPlay) tl.play();
 
     return () => {
       tl.kill();
+      breathe.kill();
     };
-  }, [autoPlay]);
+  }, []);
 
-  useImperativeHandle(ref, () => ({ play: () => tlRef.current?.restart() }));
+  useImperativeHandle(ref, () => ({
+    play: () => {
+      breatheRef.current?.pause(0);
+      tlRef.current?.restart();
+    },
+  }));
 
   return (
     <svg viewBox="0 0 240 240" fill="none" className="h-full w-full">
-      <rect ref={frameRef} x="35" y="35" width="170" height="170" rx="4" stroke={SAGE} strokeWidth={STROKE} />
-      {[
-        [35, 92, 205, 92],
-        [35, 148, 205, 148],
-        [92, 35, 92, 205],
-        [148, 35, 148, 205],
-      ].map(([x1, y1, x2, y2], i) => (
+      <path ref={frameRef} d={DESIGN_FRAME_PATH} stroke={ACCENT} strokeWidth={ACCENT_STROKE * 2} />
+      {DESIGN_GUIDES.map((g, i) => (
         <line
           key={i}
           ref={(el) => {
-            gridLineRefs.current[i] = el;
+            guideRefs.current[i] = el;
           }}
-          x1={x1}
-          y1={y1}
-          x2={x2}
-          y2={y2}
-          stroke={SAGE}
-          strokeWidth={STROKE}
-          strokeOpacity={0.5}
+          x1={g.x1}
+          y1={g.y1}
+          x2={g.x2}
+          y2={g.y2}
+          stroke={ACCENT}
+          strokeWidth={ACCENT_STROKE}
+          strokeLinecap="round"
         />
       ))}
-      <rect ref={cellRef} x="94" y="94" width="52" height="52" fill={SAGE} fillOpacity={0.9} />
-    </svg>
-  );
-});
-
-// Build — flat slices stacking up one at a time, each settling before the
-// next lands, rather than one long reveal at the end.
-const BUILD_LAYERS = [
-  { y: 172, w: 170 },
-  { y: 130, w: 140 },
-  { y: 88, w: 110 },
-];
-
-export const BuildGraphic = forwardRef<ProcessGraphicHandle, ProcessGraphicProps>(function BuildGraphic(
-  { autoPlay },
-  ref
-) {
-  const layerRefs = useRef<(SVGRectElement | null)[]>([]);
-  const tlRef = useRef<gsap.core.Timeline | null>(null);
-
-  useEffect(() => {
-    const layers = layerRefs.current.filter((l): l is SVGRectElement => !!l);
-    if (layers.length !== BUILD_LAYERS.length) return;
-
-    gsap.set(layers, { opacity: 0, y: 24 });
-
-    const tl = gsap.timeline({ paused: true });
-    tl.to(layers, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out", stagger: 0.25 });
-    tlRef.current = tl;
-    if (autoPlay) tl.play();
-
-    return () => {
-      tl.kill();
-    };
-  }, [autoPlay]);
-
-  useImperativeHandle(ref, () => ({ play: () => tlRef.current?.restart() }));
-
-  return (
-    <svg viewBox="0 0 240 240" fill="none" className="h-full w-full">
-      {BUILD_LAYERS.map((layer, i) => (
+      {DESIGN_BLOCKS.map((b, i) => (
         <rect
           key={i}
           ref={(el) => {
-            layerRefs.current[i] = el;
+            blockRefs.current[i] = el;
           }}
-          x={120 - layer.w / 2}
-          y={layer.y}
-          width={layer.w}
-          height="28"
-          rx="5"
-          stroke={SAGE}
-          strokeWidth={STROKE}
+          x={b.x}
+          y={b.y}
+          width={b.width}
+          height={b.height}
+          rx={b.rx}
+          fill={ACCENT}
         />
       ))}
     </svg>
   );
 });
 
-// Support — a radar ping holding steady: the project stays watched after
-// launch instead of going quiet.
-export const SupportGraphic = forwardRef<ProcessGraphicHandle, ProcessGraphicProps>(function SupportGraphic(
-  { autoPlay },
-  ref
-) {
-  const ringRefs = useRef<(SVGCircleElement | null)[]>([]);
-  const centerRef = useRef<SVGCircleElement>(null);
+// Build — working slices landing one at a time, bottom to top, each one
+// getting its own inspection stamp the moment it lands: a literal read of
+// "shipped in working slices... each pass gets checked against the brief
+// the same way a weld gets checked against spec." The stamps keep a slow,
+// steady pulse afterward — checking never fully stops just because a slice
+// already shipped.
+const SLICE_WIDTH = 140;
+const SLICE_HEIGHT = 28;
+const SLICE_X = 50;
+const BADGE_CX = 200;
+const BUILD_SLICES = [
+  { y: 172 }, // ships first, bottom
+  { y: 136 },
+  { y: 100 },
+  { y: 64 }, // ships last, top
+];
+
+export const BuildGraphic = forwardRef<ProcessGraphicHandle>(function BuildGraphic(_props, ref) {
+  const sliceRefs = useRef<(SVGRectElement | null)[]>([]);
+  const badgeRefs = useRef<(SVGCircleElement | null)[]>([]);
+  const checkRefs = useRef<(SVGPathElement | null)[]>([]);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
+  const pulseRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
-    const rings = ringRefs.current.filter((r): r is SVGCircleElement => !!r);
-    const center = centerRef.current;
-    if (rings.length !== 3 || !center) return;
+    const slices = sliceRefs.current.filter((s): s is SVGRectElement => !!s);
+    const badges = badgeRefs.current.filter((b): b is SVGCircleElement => !!b);
+    const checks = checkRefs.current.filter((c): c is SVGPathElement => !!c);
+    if (slices.length !== BUILD_SLICES.length || badges.length !== BUILD_SLICES.length || checks.length !== BUILD_SLICES.length) return;
 
-    gsap.set(rings, { scale: 0, opacity: 0, transformOrigin: "50% 50%" });
-    gsap.set(center, { scale: 0, transformOrigin: "50% 50%" });
+    gsap.set(slices, { y: 22, transformOrigin: "50% 50%" });
+    gsap.set(badges, { scale: 0, transformOrigin: "50% 50%" });
+    checks.forEach((check) => {
+      const len = check.getTotalLength();
+      gsap.set(check, { strokeDasharray: len, strokeDashoffset: len });
+    });
+
+    pulseRef.current?.kill();
+    const pulse = gsap
+      .timeline({ paused: true, repeat: -1, yoyo: true })
+      .to(badges, { scale: 1.1, duration: 1.1, ease: "sine.inOut", stagger: 0.06 }, 0);
+    pulseRef.current = pulse;
 
     const tl = gsap.timeline({ paused: true });
-    tl.to(center, { scale: 1, duration: 0.3, ease: "back.out(3)" });
-    rings.forEach((ring, i) => {
-      tl.fromTo(
-        ring,
-        { scale: 0, opacity: 0.8 },
-        { scale: 1, opacity: 0, duration: 1.6, ease: "power1.out", repeat: -1 },
-        i * 0.55
-      );
+    slices.forEach((slice, i) => {
+      tl.to(slice, { y: 0, duration: 0.26, ease: "power2.out" }, i === 0 ? 0 : "-=0.08");
+      tl.to(badges[i], { scale: 1, duration: 0.2, ease: "back.out(3)" }, "-=0.06");
+      tl.to(checks[i], { strokeDashoffset: 0, duration: 0.18, ease: "power2.out" }, "-=0.04");
     });
+    tl.call(() => pulse.restart());
     tlRef.current = tl;
-    if (autoPlay) tl.play();
 
     return () => {
       tl.kill();
+      pulse.kill();
     };
-  }, [autoPlay]);
+  }, []);
 
-  useImperativeHandle(ref, () => ({ play: () => tlRef.current?.restart() }));
+  useImperativeHandle(ref, () => ({
+    play: () => {
+      pulseRef.current?.pause(0);
+      tlRef.current?.restart();
+    },
+  }));
 
   return (
     <svg viewBox="0 0 240 240" fill="none" className="h-full w-full">
-      {[0, 1, 2].map((i) => (
+      {BUILD_SLICES.map((s, i) => (
+        <rect
+          key={i}
+          ref={(el) => {
+            sliceRefs.current[i] = el;
+          }}
+          x={SLICE_X}
+          y={s.y}
+          width={SLICE_WIDTH}
+          height={SLICE_HEIGHT}
+          rx="6"
+          fill={ACCENT}
+        />
+      ))}
+      {BUILD_SLICES.map((s, i) => (
         <circle
           key={i}
           ref={(el) => {
-            ringRefs.current[i] = el;
+            badgeRefs.current[i] = el;
           }}
-          cx="120"
-          cy="120"
-          r="70"
-          stroke={SAGE}
-          strokeWidth={STROKE}
+          cx={BADGE_CX}
+          cy={s.y + SLICE_HEIGHT / 2}
+          r="15"
+          fill={ACCENT}
+          stroke={ACCENT_DARK}
+          strokeWidth="3"
         />
       ))}
-      <circle ref={centerRef} cx="120" cy="120" r="9" fill={SAGE} />
+      {BUILD_SLICES.map((s, i) => {
+        const cy = s.y + SLICE_HEIGHT / 2;
+        return (
+          <path
+            key={i}
+            ref={(el) => {
+              checkRefs.current[i] = el;
+            }}
+            d={`M${BADGE_CX - 6},${cy} L${BADGE_CX - 2},${cy + 4} L${BADGE_CX + 7},${cy - 5}`}
+            stroke={ACCENT_DARK}
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+        );
+      })}
+    </svg>
+  );
+});
+
+// Support — a shield whose checkmark lands last, with a soft protective
+// pulse keeping watch on loop: live doesn't mean done, and this is the one
+// mark on the page that never fully settles.
+const SHIELD_PATH = "M120,35 L188,62 L188,125 Q188,178 120,208 Q52,178 52,125 L52,62 Z";
+
+export const SupportGraphic = forwardRef<ProcessGraphicHandle>(function SupportGraphic(_props, ref) {
+  const shieldRef = useRef<SVGPathElement>(null);
+  const pulseRef = useRef<SVGPathElement>(null);
+  const checkRef = useRef<SVGPathElement>(null);
+  const tlRef = useRef<gsap.core.Timeline | null>(null);
+  const watchRef = useRef<gsap.core.Timeline | null>(null);
+
+  useEffect(() => {
+    const shield = shieldRef.current;
+    const pulse = pulseRef.current;
+    const check = checkRef.current;
+    if (!shield || !pulse || !check) return;
+
+    gsap.set(shield, { scale: 0, transformOrigin: "50% 50%" });
+    gsap.set(pulse, { scale: 1, opacity: 0, transformOrigin: "50% 50%" });
+    const checkLen = check.getTotalLength();
+    gsap.set(check, { strokeDasharray: checkLen, strokeDashoffset: checkLen });
+
+    watchRef.current?.kill();
+    const watch = gsap.timeline({ paused: true, repeat: -1, yoyo: true }).to(pulse, {
+      scale: 1.12,
+      opacity: 0.45,
+      duration: 1.5,
+      ease: "sine.inOut",
+    });
+    watchRef.current = watch;
+
+    const tl = gsap.timeline({ paused: true });
+    tl.to(shield, { scale: 1, duration: 0.4, ease: "back.out(2.5)" })
+      .to(check, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, "-=0.05")
+      .call(() => watch.restart());
+    tlRef.current = tl;
+
+    return () => {
+      tl.kill();
+      watch.kill();
+    };
+  }, []);
+
+  useImperativeHandle(ref, () => ({
+    play: () => {
+      watchRef.current?.pause(0);
+      tlRef.current?.restart();
+    },
+  }));
+
+  return (
+    <svg viewBox="0 0 240 240" fill="none" className="h-full w-full">
+      <path ref={pulseRef} d={SHIELD_PATH} stroke={ACCENT} strokeWidth={ACCENT_STROKE} fill="none" />
+      <path ref={shieldRef} d={SHIELD_PATH} fill={ACCENT} />
+      <path ref={checkRef} d="M88,120 L112,145 L158,95" stroke={ACCENT_DARK} strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 });

@@ -9,11 +9,12 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
-  --font-display: var(--font-display);
-  --color-sage: var(--sage);
-  --color-sage-foreground: var(--sage-foreground);
-  --color-cream: var(--cream);
+  --font-mono-nav: var(--font-mono-nav);
+  --font-display: var(--font-sans);
   --color-panel: var(--panel);
+  --color-hero: var(--hero);
+  --color-teal: var(--teal);
+  --color-feldgrau: var(--feldgrau);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -53,48 +54,100 @@
 }
 
 /*
-  MANTIS.STUDIO is a fixed dark brand identity (no light/dark toggle) —
-  palette confirmed from byalkor.com's live computed styles, 2026-09-13.
-  Sage #60CE8B / Near-black #030D07 / Panel #0D0D0F / Cream #DADBC8.
+  MANTIS.STUDIO's fourth palette pass (2026-09-18): user supplied a
+  finished brand palette (Charleston Green, Metallic Seaweed + a darker
+  shade, Azure, Ash Grey, Morning Green, Feldgrau, plus a White→Grey-03
+  neutral ramp) and asked to map it onto the existing section-role system
+  from the third pass (hero / white body / footer / accent). Reviewed via
+  WCAG luminance math before assigning roles — see the two real findings
+  below — rather than guessing from swatches alone.
+
+  - `--foreground` (all text): Charleston Green `#192021`, replacing the
+    old near-black `#262626`. 16.6:1 on white, 9.7:1 on Ash Grey, 6:1 on
+    Morning Green — excellent everywhere, minimal visual shift from the
+    prior near-black.
+  - `--hero`: Azure `#E4EFEE`, replacing Light Gray `#E6E6E4` — a cooler,
+    slightly more premium-feeling light tint for hero sections only.
+  - `--background`: unchanged, White `#FFFFFF` — the "in-between" section
+    default.
+  - `--panel` (fill-scale accents — buttons, the Customized services card,
+    highlight cards; always paired with dark `--foreground` text on top,
+    NEVER used as a text/stroke color itself): Morning Green `#87A290`,
+    replacing the pale-yellow-green `#F0FA82`. 6:1 with Charleston Green
+    text.
+  - `--teal` (NEW token, text/stroke-scale accents AND the footer fill):
+    Metallic Seaweed's own darker shade `#376C77` (from the supplied
+    swatch strip, not the lighter `#41818E` "hero" swatch). Finding: the
+    lighter `#41818E` only gives white text 4.4:1 (fails strict AA body
+    text, fine for large/bold only), while the darker `#376C77` hits
+    5.9:1 either direction (white-on-teal for the footer, teal-on-white
+    for small accents) — so ONE teal shade now covers both roles cleanly,
+    unlike the `--panel`/`--teal` split being forced by contrast, not
+    preference. `--panel` (Morning Green, ~2.8:1 on white) is NOT legible
+    as a small text/stroke color — that's exactly why this split exists:
+    `--teal` covers the "Mantis.Studio" logo period, kicker hover-links,
+    the How We Work status dot, and the About Values reveal icon (all
+    previously `--panel`/`text-panel`), plus the footer background itself
+    (previously `--panel`/`bg-panel`) — with the footer's own text classes
+    flipped from `text-foreground/*` to `text-background/*` (white) since
+    Charleston Green on teal is only 3.75:1, below AA for small text.
+  - `--card`/`--popover`/`--secondary`/`--muted`/`--sidebar`/
+    `--sidebar-accent` (shadcn tokens, none rendered directly anywhere):
+    Ash Grey `#BCC9C1` — a literal "card surface" tone distinct from the
+    `--panel` fill-accent role, kept in sync for internal consistency.
+  - `--primary`/`--ring`/`--chart-1`/`--chart-4`/`--sidebar-primary`/
+    `--sidebar-ring`: repointed to `--teal` (the flagship/primary brand
+    statement color) rather than `--panel`.
+  - `--border`/`--input`/`--sidebar-border`/`--muted-foreground`: still
+    derived via `color-mix` from `--foreground`, just against the new
+    Charleston Green base instead of the old charcoal.
+  - `--feldgrau` (NEW token, added for the About Values reveal text):
+    Feldgrau `#43564B`, a dark olive green. `--panel` (Morning Green,
+    ~2.8:1 on white) was the obvious first choice for "a green from the
+    palette" but fails AA for body text at this size; Feldgrau is dark
+    enough to read clearly while still landing as a distinct green next
+    to `--teal`'s blue-green. Grey 01-03 remain unused (borders/muted
+    text already work via `--foreground` opacity classes throughout
+    components).
 */
 :root {
-  --background: #030d07;
-  --foreground: #dadbc8;
-  --card: #0d0d0f;
-  --card-foreground: #dadbc8;
-  --popover: #0d0d0f;
-  --popover-foreground: #dadbc8;
-  --primary: #60ce8b;
-  --primary-foreground: #030d07;
-  --secondary: #0d0d0f;
-  --secondary-foreground: #dadbc8;
-  --muted: #0d0d0f;
-  --muted-foreground: color-mix(in oklab, #dadbc8 65%, transparent);
-  --accent: #60ce8b;
-  --accent-foreground: #030d07;
+  --background: #ffffff;
+  --hero: #e4efee;
+  --foreground: #192021;
+  --card: #bcc9c1;
+  --card-foreground: #192021;
+  --popover: #bcc9c1;
+  --popover-foreground: #192021;
+  --primary: #376c77;
+  --primary-foreground: #ffffff;
+  --secondary: #bcc9c1;
+  --secondary-foreground: #192021;
+  --muted: #bcc9c1;
+  --muted-foreground: color-mix(in oklab, #192021 65%, transparent);
+  --accent: #87a290;
+  --accent-foreground: #192021;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: color-mix(in oklab, #dadbc8 14%, transparent);
-  --input: color-mix(in oklab, #dadbc8 14%, transparent);
-  --ring: #60ce8b;
-  --chart-1: #60ce8b;
-  --chart-2: #dadbc8;
-  --chart-3: #0d0d0f;
-  --chart-4: color-mix(in oklab, #60ce8b 60%, transparent);
-  --chart-5: color-mix(in oklab, #dadbc8 40%, transparent);
+  --border: color-mix(in oklab, #192021 14%, transparent);
+  --input: color-mix(in oklab, #192021 14%, transparent);
+  --ring: #376c77;
+  --chart-1: #376c77;
+  --chart-2: #192021;
+  --chart-3: #87a290;
+  --chart-4: color-mix(in oklab, #376c77 60%, transparent);
+  --chart-5: color-mix(in oklab, #192021 40%, transparent);
   --radius: 0.5rem;
-  --sidebar: #0d0d0f;
-  --sidebar-foreground: #dadbc8;
-  --sidebar-primary: #60ce8b;
-  --sidebar-primary-foreground: #030d07;
-  --sidebar-accent: #0d0d0f;
-  --sidebar-accent-foreground: #dadbc8;
-  --sidebar-border: color-mix(in oklab, #dadbc8 14%, transparent);
-  --sidebar-ring: #60ce8b;
+  --sidebar: #bcc9c1;
+  --sidebar-foreground: #192021;
+  --sidebar-primary: #376c77;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #bcc9c1;
+  --sidebar-accent-foreground: #192021;
+  --sidebar-border: color-mix(in oklab, #192021 14%, transparent);
+  --sidebar-ring: #376c77;
 
-  --sage: #60ce8b;
-  --sage-foreground: #030d07;
-  --cream: #dadbc8;
-  --panel: #0d0d0f;
+  --panel: #87a290;
+  --teal: #376c77;
+  --feldgrau: #43564b;
 }
 
 @layer base {
@@ -109,29 +162,75 @@
   }
 }
 
-@keyframes typewriter-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.typewriter-cursor {
+/* Footer link hover sweep, read live off sstr.tech's own footer nav (its
+   .footer-link/.footer-link_dup pair): a solid-fill box wipes in from a
+   center line via `clip-path` rather than a plain background/color
+   transition, while a duplicate copy of the label — colored for the new
+   fill — reveals through the same clip-path on top of it, so the link
+   reads as "flipping" to an inverted color instead of just gaining a
+   background. Two-timing (slower on the way in, snappier out) and the
+   scale dip on the live label are both carried over from their CSS.
+   Mantis-specific: adapted to the footer's own teal-on-white pairing
+   (white box, teal label) instead of their light-gray/near-black one. */
+.footer-link {
+  --sweep-ease: cubic-bezier(0.675, 0.15, 0.1, 1);
+  --sweep-in: 0.425s;
+  --sweep-out: 0.375s;
+  position: relative;
+  isolation: isolate;
   display: inline-block;
-  width: 0.5em;
-  height: 0.85em;
-  margin-left: 0.06em;
-  vertical-align: -0.1em;
-  animation: typewriter-blink 1s steps(1) infinite;
+  overflow: hidden;
+  padding-inline: 0.4em;
+  margin-inline: -0.4em;
 }
-
+.footer-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-color: var(--background);
+  clip-path: polygon(0% 50%, 100% 50%, 100% 50%, 0% 50%);
+  transition: clip-path var(--sweep-out) var(--sweep-ease);
+}
+.footer-link:hover::after,
+.footer-link:focus-visible::after {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  transition-duration: var(--sweep-in);
+}
+.footer-link_label {
+  display: inline-block;
+  transition: scale 0.35s var(--sweep-ease);
+}
+.footer-link:hover .footer-link_label,
+.footer-link:focus-visible .footer-link_label {
+  scale: 0.92;
+}
+.footer-link_dup {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: inline-block;
+  padding-inline: 0.4em;
+  pointer-events: none;
+  color: var(--teal);
+  scale: 0.85;
+  clip-path: polygon(0% 50%, 100% 50%, 100% 50%, 0% 50%);
+  transition:
+    clip-path var(--sweep-out) var(--sweep-ease),
+    scale 0.35s var(--sweep-ease);
+}
+.footer-link:hover .footer-link_dup,
+.footer-link:focus-visible .footer-link_dup {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  scale: 1;
+  transition-duration: var(--sweep-in);
+}
 @media (prefers-reduced-motion: reduce) {
-  .typewriter-cursor {
-    animation: none;
-    opacity: 0;
+  .footer-link::after,
+  .footer-link_label,
+  .footer-link_dup {
+    transition: none;
   }
 }
+

@@ -11,25 +11,9 @@ export const studio = {
 };
 
 export const positioningTags = [
-  "Problem-Solver",
-  "Agentic-Experiences",
-  "System-Thinker",
-];
-
-// Self-rated skills from Ruan's own portfolio deck — present as a self-assessment,
-// not a verified/third-party metric.
-export const skills = [
-  { label: "Responsive Design", value: 92 },
-  { label: "Project Management", value: 90 },
-  { label: "Wireframing", value: 89 },
-  { label: "Prototyping", value: 88 },
-  { label: "Testing", value: 88 },
-  { label: "UI Design", value: 86 },
-  { label: "Design Systems", value: 82 },
-  { label: "UX Research", value: 79 },
-  { label: "Visual Identity", value: 78 },
-  { label: "HTML & CSS", value: 73 },
-  { label: "AI Specialist", value: 72 },
+  "Problem Solver",
+  "Agentic Experience Design",
+  "System Thinker",
 ];
 
 export const tools = ["Figma", "Framer", "Claude Code"];
@@ -50,11 +34,15 @@ export const primaryServices: Service[] = [
   },
   {
     title: "Product Design",
-    description: "End-to-end design for digital products, from flows to component systems.",
+    description: "End to end design for digital products, from flows to component systems.",
   },
   {
     title: "UI/UX Design",
-    description: "Research-backed interface design focused on clarity and usability.",
+    description: "Research based interface design focused on clarity and usability.",
+  },
+  {
+    title: "Agentic Experience Design",
+    description: "Designing the handoff between people and AI agents: trust, transparency, and control by design.",
   },
   {
     title: "3D Renders",
@@ -71,7 +59,7 @@ export const processSteps: ProcessStep[] = [
   {
     title: "Align",
     description:
-      "Every project starts with an audit, not an opinion — goals, constraints, and who the work actually has to convince, established before a single pixel moves.",
+      "Every project starts with an audit, not an opinion: goals, constraints, and who the work actually has to convince, established before a single pixel moves.",
   },
   {
     title: "Design",
@@ -81,7 +69,7 @@ export const processSteps: ProcessStep[] = [
   {
     title: "Build",
     description:
-      "Shipped in working slices, not one long reveal — each pass gets checked against the brief the same way a weld gets checked against spec.",
+      "Shipped in working slices, not one long reveal. Each pass is checked against the brief before it's called finished, not after.",
   },
   {
     title: "Support",
@@ -98,9 +86,9 @@ export type CustomizedCard = {
 
 export const customizedCard: CustomizedCard = {
   title: "Customized",
-  description: "Mix and match — pick only the services your project actually needs.",
+  description: "Mix and match: pick only the services your project actually needs.",
   closingStatement:
-    "There's no fixed package here. Every engagement is scoped around what the project needs — one service or all five, run in whatever order gets it shipped.",
+    "There's no fixed package here. Every engagement is scoped around what the project needs: one service or all six, run in whatever order gets it shipped.",
 };
 
 export const secondaryServices: Service[] = [

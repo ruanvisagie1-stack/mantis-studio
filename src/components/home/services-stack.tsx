@@ -4,57 +4,103 @@ import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import type { CustomizedCard, Service } from "@/lib/content";
 
-// Hand-authored, single-stroke-weight icons (1.5px, rounded joins) — one per
-// primaryServices entry, in the same fixed order: Web Design, Web
-// Development, Product Design, UI/UX Design, 3D Renders, then a pencil for
-// the closing "Customized" card.
+// Fifth pass: matched to a reference the user supplied of brilean.com's own
+// service-list icons — thin, uniform-stroke line glyphs, no fill blocks, no
+// registration-mark framing (that was this file's prior, now-discarded
+// direction). One glyph per primaryServices entry, same fixed order as
+// before, plus a pencil-and-underline for the closing "Customized" card
+// (brilean uses that exact glyph for its own "Customized" entry).
+//
+// Decorative only — each sits beside its service's visible title text — so
+// every svg is `aria-hidden="true"`. Coordinates are hand-plotted literals,
+// never computed via Math.cos/sin at render time (see process-graphics.tsx).
+const GLYPH_VIEWBOX = "0 0 24 24";
+const STROKE = 1.6;
+
 const icons = [
-  // Web Design — browser window
+  // Web Design — browser window: chrome dots, address-bar rule, content lines.
   (
-    <svg key="0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4.5" width="18" height="15" rx="2" />
-      <path d="M3 9h18" />
-      <path d="M6.5 6.75h.01M9 6.75h.01" />
+    <svg key="0" viewBox={GLYPH_VIEWBOX} aria-hidden="true">
+      <g stroke="currentColor" strokeWidth={STROKE} strokeLinecap="round" strokeLinejoin="round" fill="none">
+        <rect x="4.5" y="5.5" width="15" height="13" rx="1.8" />
+        <path d="M4.5,9 20,9" />
+        <path d="M7.5,13 15,13 M7.5,16 12.5,16" />
+      </g>
+      <circle cx="6.5" cy="7.25" r="0.55" fill="currentColor" />
+      <circle cx="8.3" cy="7.25" r="0.55" fill="currentColor" />
     </svg>
   ),
-  // Web Development — code brackets
+  // Web Development — code brackets.
   (
-    <svg key="1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M8.5 8 4.5 12l4 4" />
-      <path d="M15.5 8l4 4-4 4" />
-      <path d="M13.25 5.5 10.75 18.5" />
+    <svg key="1" viewBox={GLYPH_VIEWBOX} aria-hidden="true">
+      <g stroke="currentColor" strokeWidth={STROKE} strokeLinecap="round" strokeLinejoin="round" fill="none">
+        <path d="M9,7.5 5,12 9,16.5" />
+        <path d="M15,7.5 19,12 15,16.5" />
+      </g>
     </svg>
   ),
-  // Product Design — layered squares
+  // Product Design — a ruler: measurement and precision, not decoration.
   (
-    <svg key="2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="4" y="4" width="11" height="11" rx="1.5" />
-      <path d="M9 15v3a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-3" />
+    <svg key="2" viewBox={GLYPH_VIEWBOX} aria-hidden="true">
+      <g transform="rotate(-45 12 12)" stroke="currentColor" strokeWidth={STROKE} strokeLinecap="round" strokeLinejoin="round" fill="none">
+        <rect x="4" y="10.6" width="16" height="2.8" rx="0.6" />
+        <path d="M7,10.6 7,13.4 M10,10.6 10,13.4 M13,10.6 13,13.4 M16,10.6 16,13.4" />
+      </g>
     </svg>
   ),
-  // UI/UX Design — viewfinder / frame corners
+  // UI/UX Design — cursor, outlined rather than solid to match the new set.
   (
-    <svg key="3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 9V6a2 2 0 0 1 2-2h3" />
-      <path d="M20 9V6a2 2 0 0 0-2-2h-3" />
-      <path d="M4 15v3a2 2 0 0 0 2 2h3" />
-      <path d="M20 15v3a2 2 0 0 1-2 2h-3" />
-      <circle cx="12" cy="12" r="3" />
+    <svg key="3" viewBox={GLYPH_VIEWBOX} aria-hidden="true">
+      <path
+        d="M8,6.5 8,17 10.5,14.3 12.3,18.2 14,17.4 12.2,13.5 15.5,13.4 Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={STROKE}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
     </svg>
   ),
-  // 3D Renders — isometric cube
+  // Agentic Experience Design — a toggle switch: a person leaves an agent
+  // switched on, sitting in an outlined track, knob thrown to the active
+  // side — "control by design," read as the single bold shape every OS
+  // already uses for a tiny "control" glyph, not three small dots. Two
+  // prior passes at a node-network concept (a curved handoff arc, then a
+  // dot-triangle at two different sizings) both failed the same way once
+  // shrunk to icon size: small circles joined by lines of comparable
+  // stroke weight merge into one blob with no legible dot-vs-line
+  // distinction — a real ceiling on how much detail a 24-unit glyph can
+  // carry, not a tuning problem solvable by nudging radii again. A single
+  // silhouette sidesteps that ceiling entirely. The track is already
+  // symmetric about (12,12) on its own, so the whole glyph centers exactly
+  // without needing the knob's offset weight balanced against anything.
   (
-    <svg key="4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 3.5 20 8v8l-8 4.5L4 16V8Z" />
-      <path d="M4 8l8 4.5L20 8" />
-      <path d="M12 12.5V21" />
+    <svg key="4" viewBox={GLYPH_VIEWBOX} aria-hidden="true">
+      <rect x="4" y="8" width="16" height="8" rx="4" fill="none" stroke="currentColor" strokeWidth={STROKE} />
+      <circle cx="15.5" cy="12" r="2.8" fill="currentColor" />
     </svg>
   ),
-  // Customized — pencil
+  // 3D Renders — isometric cube.
   (
-    <svg key="5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 20v-3.5L15 5.5a2 2 0 0 1 2.83 0l1.67 1.67a2 2 0 0 1 0 2.83L8.5 21H4" />
-      <path d="M13.5 7.5l3 3" />
+    <svg key="5" viewBox={GLYPH_VIEWBOX} aria-hidden="true">
+      <g stroke="currentColor" strokeWidth={STROKE} strokeLinejoin="round" strokeLinecap="round" fill="none">
+        <path d="M12,6.5 17,9.25 17,14.75 12,17.5 7,14.75 7,9.25 Z" />
+        <path d="M12,12 17,9.25 M12,12 7,9.25 M12,12 12,17.5" />
+      </g>
+    </svg>
+  ),
+  // Customized — adjustment sliders at three different settings: mix and
+  // match, pick only what the project needs.
+  (
+    <svg key="6" viewBox={GLYPH_VIEWBOX} aria-hidden="true">
+      <g stroke="currentColor" strokeWidth={STROKE} strokeLinecap="round" fill="none">
+        <path d="M5,8 19,8" />
+        <path d="M5,12.5 19,12.5" />
+        <path d="M5,17 19,17" />
+      </g>
+      <circle cx="9" cy="8" r="2.1" fill="currentColor" />
+      <circle cx="15" cy="12.5" r="2.1" fill="currentColor" />
+      <circle cx="11" cy="17" r="2.1" fill="currentColor" />
     </svg>
   ),
 ];
@@ -170,7 +216,7 @@ export function ServicesStack({ services, customized }: ServicesStackProps) {
   }, [services.length]);
 
   return (
-    <div>
+    <div className="mx-auto w-[90%] max-w-2xl">
       <div>
         {allCards.map((service, i) => {
           const isCustomized = i === allCards.length - 1;
@@ -180,7 +226,7 @@ export function ServicesStack({ services, customized }: ServicesStackProps) {
               ref={(el) => {
                 slotRefs.current[i] = el;
               }}
-              className="mb-6 last:mb-0"
+              className="mb-4 last:mb-0"
             >
               <div
                 ref={(el) => {
@@ -188,26 +234,26 @@ export function ServicesStack({ services, customized }: ServicesStackProps) {
                 }}
                 className={
                   (isCustomized
-                    ? "border-sage bg-sage text-background"
-                    : "border-cream/10 bg-panel") +
-                  " flex items-start gap-6 rounded-2xl border p-8 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)]"
+                    ? "border-panel bg-panel text-foreground"
+                    : "border-foreground/10 bg-background") +
+                  " flex items-start gap-4 rounded-2xl border p-5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)]"
                 }
               >
                 <div
                   className={
                     isCustomized
-                      ? "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-background/30 text-background"
-                      : "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sage/40 text-sage"
+                      ? "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-foreground/30 text-foreground"
+                      : "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-foreground/30 text-foreground"
                   }
                 >
-                  <div className="h-5 w-5">{icons[i]}</div>
+                  <div className="h-6 w-6">{icons[i]}</div>
                 </div>
                 <div className="flex flex-col gap-2">
                   <h3
                     className={
                       isCustomized
-                        ? "font-display text-2xl uppercase tracking-tight text-background sm:text-3xl"
-                        : "font-display text-2xl uppercase tracking-tight text-cream sm:text-3xl"
+                        ? "font-display font-semibold text-2xl uppercase tracking-tight text-foreground sm:text-3xl"
+                        : "font-display font-semibold text-2xl uppercase tracking-tight text-foreground sm:text-3xl"
                     }
                   >
                     {service.title}
@@ -215,8 +261,8 @@ export function ServicesStack({ services, customized }: ServicesStackProps) {
                   <p
                     className={
                       isCustomized
-                        ? "max-w-md font-sans text-sm text-background/80 sm:text-base"
-                        : "max-w-md font-sans text-sm text-cream/70 sm:text-base"
+                        ? "max-w-md font-sans text-sm text-foreground/80 sm:text-base"
+                        : "max-w-md font-sans text-sm text-foreground/70 sm:text-base"
                     }
                   >
                     {service.description}
@@ -228,9 +274,9 @@ export function ServicesStack({ services, customized }: ServicesStackProps) {
         })}
       </div>
 
-      <div className="mt-6 hidden items-center gap-3 font-mono text-xs uppercase tracking-[0.15em] text-cream/50 sm:flex">
+      <div className="mt-6 hidden items-center gap-3 font-mono text-xs uppercase tracking-[0.15em] text-foreground/50 sm:flex">
         <span ref={counterRef}>01</span>
-        <span className="text-cream/20">/</span>
+        <span className="text-foreground/20">/</span>
         <span>{String(allCards.length).padStart(2, "0")}</span>
       </div>
 
