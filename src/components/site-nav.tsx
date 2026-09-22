@@ -41,14 +41,8 @@ export function SiteNav() {
   useEffect(() => {
     if (!lenis) return;
 
-    const onScroll = (instance: { scroll: number; direction: 1 | -1 | 0 }) => {
-      if (instance.scroll < hideThresholdRef.current) {
-        setHidden(false);
-      } else if (instance.direction === 1) {
-        setHidden(true);
-      } else if (instance.direction === -1) {
-        setHidden(false);
-      }
+    const onScroll = (instance: { scroll: number }) => {
+      setHidden(instance.scroll >= hideThresholdRef.current);
     };
 
     lenis.on("scroll", onScroll);
@@ -61,7 +55,7 @@ export function SiteNav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-[15px] z-50 flex justify-center px-4 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none ${
+      className={`fixed right-4 top-[15px] z-50 sm:right-6 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none ${
         translatedAway ? "pointer-events-none -translate-y-24 opacity-0" : "translate-y-0 opacity-100"
       }`}
     >
