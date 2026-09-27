@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.22, 1.2, 0.36, 1)",
+        "files": [
+          "src/components/services/layer-stack.tsx"
+        ],
+        "createdAt": "2026-09-22T15:16:01.444Z",
+        "reason": "matches layer-composition.framer.website's own entrance transition exactly, confirmed via live getComputedStyle inspection of the reference the user asked to accurately replicate; the slight overshoot is intentional to match that reference's motion"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/liquid-image.tsx"
+        ],
+        "createdAt": "2026-09-26T23:48:53.335Z",
+        "reason": "Claude: src is supplied through the {...props} spread by the Services and Who We Are hero callers; not a missing image"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/lib/liquid-gl.ts"
+        ],
+        "createdAt": "2026-09-26T23:56:37.276Z",
+        "reason": "Claude: GLSL shader source (sampler2D uImage uniform), not an HTML img tag"
+      }
+    ]
+  }
+}

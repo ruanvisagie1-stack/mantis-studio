@@ -31,7 +31,7 @@ Visitors arrive via Awwwards/design-community discovery, direct outreach or refe
 - Solo operation: Ruan is both designer and developer on this site.
 - Services confirmed (2026-09-07): Web Design, Web Development, Product Designer, UI/UX Designer, 3D Renders, Project Management, QA/QC Services, Client Audits (ISO 9001 / ISO 3834 Audits). Ruan flagged the exact framing/detail of each as still open, to be refined later.
 - Open positioning question: the last three services (Project Management, QA/QC Services, ISO 9001/3834 Client Audits) are industrial/manufacturing-quality disciplines, distinct in audience and visual expectation from the creative-design services and from the moodboard's dark/scientific-archive art direction. Whether the site presents one unified offering or two distinct service tracks (creative studio vs. technical/industrial consulting) is undecided — flag before building the services/offer section.
-- Domain: mantis.studio.co.za — confirmed available; registration status not confirmed.
+- Domain: www.mantisstudio.co.za (launch domain, confirmed by Ruan 2026-09-27; replaces the earlier mantis.studio.co.za). Set as metadataBase in src/app/layout.tsx.
 
 ## Brand Commitments
 

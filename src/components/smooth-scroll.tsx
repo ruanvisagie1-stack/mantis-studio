@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactLenis, useLenis } from "lenis/react";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 // Drives Lenis from GSAP's own ticker (instead of Lenis's internal rAF loop)
@@ -23,7 +23,7 @@ function GsapLenisSync() {
 
     // Lenis's own autoResize watches document.documentElement, which on the
     // root <html> element doesn't reliably report a size change when only
-    // its *content* grows (e.g. the typewriter headline animating from an
+    // its *content* grows (e.g. a headline animating from an
     // empty string up to several lines of text) — a documented Lenis/browser
     // quirk. Without this, Lenis keeps clamping scroll to a stale (too-short)
     // limit and the page appears to stop scrolling before the real bottom.
@@ -50,7 +50,22 @@ function GsapLenisSync() {
   return null;
 }
 
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+const subscribeReducedMotion = (onChange: () => void) => {
+  const query = window.matchMedia(REDUCED_MOTION);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+const readReducedMotion = () => window.matchMedia(REDUCED_MOTION).matches;
+
 export function SmoothScroll({ children }: { children: ReactNode }) {
+  // Reduced motion: no Lenis at all, so the page scrolls natively (GSAP's
+  // ScrollTrigger works with native scroll, and IntroLoader's useLenis()
+  // already handles there being no instance). The server renders the
+  // smooth version; the client drops it after hydration if needed.
+  const reducedMotion = useSyncExternalStore(subscribeReducedMotion, readReducedMotion, () => false);
+  if (reducedMotion) return <>{children}</>;
+
   return (
     <ReactLenis root options={{ autoRaf: false }}>
       <GsapLenisSync />

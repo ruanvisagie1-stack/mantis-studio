@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Hero film source media (stills + raw clips; web exports live in public/)
+/hero-film/
+
+# Intro loader source stills (4096px PNGs; web exports live in public/loader/)
+/loader-src/
+
+# Full-size page stills (web exports live in public/)
+/image-src/
+
+# Impeccable design-hook cache (local tool state)
+/.impeccable/hook.cache.json

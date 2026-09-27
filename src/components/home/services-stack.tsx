@@ -1,63 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import type { CustomizedCard, Service } from "@/lib/content";
+import { discFor, discInkFor } from "@/lib/service-accents";
+import { ROUTER_STICKY_TOP } from "@/lib/cables/routers";
+import { ServiceCard, serviceIcons as icons } from "@/components/service-card";
+import { PALETTE } from "@/lib/palette";
 
-// Hand-authored, single-stroke-weight icons (1.5px, rounded joins) — one per
-// primaryServices entry, in the same fixed order: Web Design, Web
-// Development, Product Design, UI/UX Design, 3D Renders, then a pencil for
-// the closing "Customized" card.
-const icons = [
-  // Web Design — browser window
-  (
-    <svg key="0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4.5" width="18" height="15" rx="2" />
-      <path d="M3 9h18" />
-      <path d="M6.5 6.75h.01M9 6.75h.01" />
-    </svg>
-  ),
-  // Web Development — code brackets
-  (
-    <svg key="1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M8.5 8 4.5 12l4 4" />
-      <path d="M15.5 8l4 4-4 4" />
-      <path d="M13.25 5.5 10.75 18.5" />
-    </svg>
-  ),
-  // Product Design — layered squares
-  (
-    <svg key="2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="4" y="4" width="11" height="11" rx="1.5" />
-      <path d="M9 15v3a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-3" />
-    </svg>
-  ),
-  // UI/UX Design — viewfinder / frame corners
-  (
-    <svg key="3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 9V6a2 2 0 0 1 2-2h3" />
-      <path d="M20 9V6a2 2 0 0 0-2-2h-3" />
-      <path d="M4 15v3a2 2 0 0 0 2 2h3" />
-      <path d="M20 15v3a2 2 0 0 1-2 2h-3" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  ),
-  // 3D Renders — isometric cube
-  (
-    <svg key="4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 3.5 20 8v8l-8 4.5L4 16V8Z" />
-      <path d="M4 8l8 4.5L20 8" />
-      <path d="M12 12.5V21" />
-    </svg>
-  ),
-  // Customized — pencil
-  (
-    <svg key="5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 20v-3.5L15 5.5a2 2 0 0 1 2.83 0l1.67 1.67a2 2 0 0 1 0 2.83L8.5 21H4" />
-      <path d="M13.5 7.5l3 3" />
-    </svg>
-  ),
-];
 
 // Brilean's own recipe, read directly off its live ScrollTrigger instances:
 // each card gets a fixed final scale/position keyed only to its own index —
@@ -65,16 +15,31 @@ const icons = [
 // its own turn comes up, then frozen. Earlier cards do NOT keep receding
 // every time a later one arrives; nothing about an already-settled card
 // changes again after its own short entrance finishes.
-const STEP_PX = 20;
-const SCALE_STEP = 0.02;
-const NAV_CLEARANCE = 110;
+// Tighter than the old plates: each settled card peeks ~9px above the next
+// and narrows a little more, like the reference's fanned stack.
+const STEP_PX = 9;
+const SCALE_STEP = 0.035;
+/** Where down the router the cards pin: its upper body rather than its top
+ *  edge, so the stack floats beside the machine (share of its height). */
+const PIN_DEPTH = 0.3;
+/** The closing Customized card's disc: bright Confianca green, carrying a
+ *  deep green icon on the card's deep green ground. */
+const CUSTOM_DISC = PALETTE.brand;
+const NAV_CLEARANCE = ROUTER_STICKY_TOP;
+/** Where the side column (the router) sits beside the cards. */
+const ASIDE_QUERY = "(min-width: 1024px)";
 
 type ServicesStackProps = {
   services: Service[];
   customized: CustomizedCard;
+  /** Beside the cards on large screens (above them on phones): the
+   *  home page's router machine, which rides alongside the stack. */
+  aside?: ReactNode;
 };
 
-export function ServicesStack({ services, customized }: ServicesStackProps) {
+export function ServicesStack({ services, customized, aside }: ServicesStackProps) {
+  const asideRef = useRef<HTMLDivElement>(null);
+  const columnRef = useRef<HTMLDivElement>(null);
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const counterRef = useRef<HTMLSpanElement>(null);
@@ -108,9 +73,20 @@ export function ServicesStack({ services, customized }: ServicesStackProps) {
       // component's own tweens (GSAP's pin machinery is the only thing that
       // ever sets its `position`) makes refresh safe regardless of when it
       // fires.
+      // Beside the router, the cards pin partway down it (PIN_DEPTH), and
+      // the column starts that far down too, so before and during pinning
+      // the stack sits level with the machine's upper body.
+      const asideEl = asideRef.current;
+      const sticky = asideEl?.querySelector<HTMLElement>("[data-router-sticky]");
+      const column = columnRef.current;
+      const besideRouter = Boolean(sticky) && window.matchMedia(ASIDE_QUERY).matches;
+      const pinOffset = besideRouter && sticky ? Math.round(sticky.offsetHeight * PIN_DEPTH) : 0;
+      if (column) column.style.paddingTop = pinOffset ? `${pinOffset}px` : "";
+      const pinTop = NAV_CLEARANCE + pinOffset;
+
       const naturalTops = slots.map((s) => s.getBoundingClientRect().top + window.scrollY);
       const naturalGap = naturalTops[1] - naturalTops[0];
-      const enterY = naturalTops[0] - NAV_CLEARANCE;
+      const enterY = naturalTops[0] - pinTop;
       const maxDepth = slots.length - 1;
       const sharedEnd = enterY + slots.length * naturalGap;
       const entranceDuration = naturalGap * 0.6;
@@ -137,11 +113,38 @@ export function ServicesStack({ services, customized }: ServicesStackProps) {
         });
 
         tl.set(card, { zIndex: i });
-        tl.to(card, { y: finalY, scale: finalScale, duration: entranceDuration, ease: "none" }, 0);
+        tl.to(
+          card,
+          {
+            y: finalY,
+            scale: finalScale,
+            duration: entranceDuration,
+            ease: "none",
+          },
+          0,
+        );
 
         if (tl.scrollTrigger) scrollTriggers.push(tl.scrollTrigger);
         timelines.push(tl);
       });
+
+      // The sticky router beside the cards lets go when its column ends.
+      // Size the column so that happens at the same scroll as the cards
+      // (sharedEnd): the router has then ridden from the column top down
+      // to exactly where the last card is released, and it and its cable
+      // scroll on together with the stack instead of leaving early.
+      const sizeAside = () => {
+        if (!asideEl || !sticky) return;
+        if (!window.matchMedia(ASIDE_QUERY).matches) {
+          asideEl.style.height = "";
+          return;
+        }
+        const asideTop = asideEl.getBoundingClientRect().top + window.scrollY;
+        const release = sharedEnd + NAV_CLEARANCE + sticky.offsetHeight;
+        asideEl.style.height = `${Math.round(release - asideTop)}px`;
+      };
+      sizeAside();
+      window.addEventListener("resize", sizeAside);
 
       // One authoritative counter tracker instead of distributed per-card
       // onEnter/onLeaveBack callbacks — those can fire out of order (or
@@ -158,6 +161,9 @@ export function ServicesStack({ services, customized }: ServicesStackProps) {
       });
 
       return () => {
+        window.removeEventListener("resize", sizeAside);
+        if (asideEl) asideEl.style.height = "";
+        if (column) column.style.paddingTop = "";
         counterTrigger.kill();
         scrollTriggers.forEach((st) => st.kill());
         timelines.forEach((tl) => tl.kill());
@@ -170,77 +176,69 @@ export function ServicesStack({ services, customized }: ServicesStackProps) {
   }, [services.length]);
 
   return (
-    <div>
-      <div>
-        {allCards.map((service, i) => {
-          const isCustomized = i === allCards.length - 1;
-          return (
-            <div
-              key={service.title}
-              ref={(el) => {
-                slotRefs.current[i] = el;
-              }}
-              className="mb-6 last:mb-0"
-            >
+    // Desktop: the cards take a wide first column (up to 42rem, so the
+    // briefs have room) flush with the section's left edge, under the "What
+    // We Do" label; the router fills the rest and sits flush with the right
+    // edge. Both ends line up with the page's content column, so no dead
+    // margin is left on either side of the pair.
+    <div className="grid gap-12 lg:grid-cols-[minmax(0,42rem)_minmax(18rem,1fr)] lg:gap-14">
+      {aside && (
+        <div ref={asideRef} className="flex lg:order-2 lg:justify-end">
+          {aside}
+        </div>
+      )}
+      <div
+        ref={columnRef}
+        className="mx-auto w-full max-w-[30rem] lg:order-1 lg:mx-0 lg:max-w-none"
+      >
+        {/* The cards are solid and pin over each other, so their text rects
+          would wall off the page's centre column for its whole height and
+          push the cables down the sides. Let cables pass behind them. */}
+        <div data-cable-ignore>
+          {allCards.map((service, i) => {
+            const isCustomized = i === allCards.length - 1;
+            return (
               <div
+                key={service.title}
                 ref={(el) => {
-                  cardRefs.current[i] = el;
+                  slotRefs.current[i] = el;
                 }}
-                className={
-                  (isCustomized
-                    ? "border-sage bg-sage text-background"
-                    : "border-cream/10 bg-panel") +
-                  " flex items-start gap-6 rounded-2xl border p-8 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)]"
-                }
+                className="mb-4 last:mb-0"
               >
                 <div
-                  className={
-                    isCustomized
-                      ? "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-background/30 text-background"
-                      : "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sage/40 text-sage"
-                  }
+                  ref={(el) => {
+                    cardRefs.current[i] = el;
+                  }}
+                  className="relative"
                 >
-                  <div className="h-5 w-5">{icons[i]}</div>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <h3
-                    className={
-                      isCustomized
-                        ? "font-display text-2xl uppercase tracking-tight text-background sm:text-3xl"
-                        : "font-display text-2xl uppercase tracking-tight text-cream sm:text-3xl"
-                    }
-                  >
-                    {service.title}
-                  </h3>
-                  <p
-                    className={
-                      isCustomized
-                        ? "max-w-md font-sans text-sm text-background/80 sm:text-base"
-                        : "max-w-md font-sans text-sm text-cream/70 sm:text-base"
-                    }
-                  >
-                    {service.description}
-                  </p>
+                  <ServiceCard
+                    title={service.title}
+                    description={service.description}
+                    icon={icons[i]}
+                    disc={isCustomized ? CUSTOM_DISC : discFor(i)}
+                    ink={isCustomized ? undefined : discInkFor(i)}
+                    dark={isCustomized}
+                  />
                 </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
 
-      <div className="mt-6 hidden items-center gap-3 font-mono text-xs uppercase tracking-[0.15em] text-cream/50 sm:flex">
-        <span ref={counterRef}>01</span>
-        <span className="text-cream/20">/</span>
-        <span>{String(allCards.length).padStart(2, "0")}</span>
-      </div>
+        <div className="mt-6 hidden items-center gap-3 font-mono text-xs uppercase tracking-[0.15em] text-foreground/70 sm:flex">
+          <span ref={counterRef}>01</span>
+          <span aria-hidden className="text-foreground/40">/</span>
+          <span>{String(allCards.length).padStart(2, "0")}</span>
+        </div>
 
-      {/* pinSpacing:false means no card reserves scroll space on its own,
+        {/* pinSpacing:false means no card reserves scroll space on its own,
           so nothing stops the next element in the document (the closing
           statement) from scrolling up underneath the still-pinned last
           card. A plain static spacer reserves that room without touching
           document.body's height through JS after mount (see the refresh
           note above for why that matters here). */}
-      <div className="hidden h-64 md:block" />
+        <div className="hidden h-64 md:block" />
+      </div>
     </div>
   );
 }
