@@ -15,8 +15,6 @@ export function Positioning() {
           as="p"
           text="Fewer hands, fewer handoffs: one person who understands the whole idea, from first sketch to what actually ships."
           className="mt-6 font-sans text-2xl leading-snug text-foreground sm:text-3xl"
-          granularity="char"
-          scramble
         />
       </Reveal>
     </section>

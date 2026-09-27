@@ -1,22 +1,84 @@
 export const studio = {
-  name: "MANTIS.STUDIO",
+  name: "Mantis Studio",
   location: "Johannesburg, South Africa",
-  email: "ruan.visagie1@gmail.com",
+  email: "info@mantisstudio.co.za",
   phone: "+27 82 300 7854",
   phoneHref: "+27823007854",
   social: {
     linkedin: "https://www.linkedin.com/in/ruan-visagie-607045a3/",
-    instagram: "https://www.instagram.com/mantis.studio.designs/",
+    instagram: "https://www.instagram.com/mantis_studio_design/",
   },
 };
 
+// Role nouns (what the person is), each backed by a service or credential
+// on the site, rather than a mix of roles and service names.
 export const positioningTags = [
   "Problem Solver",
-  "Agentic Experience Design",
-  "System Thinker",
+  "Systems Thinker",
+  "Creative Developer",
+  "Agentic Experience Designer",
+  "3D Visualizer",
+  "Quality Auditor",
 ];
 
-export const tools = ["Figma", "Framer", "Claude Code"];
+export type Tool = {
+  name: string;
+  /** One-colour SVG mark in public/brand/tools/ (Simple Icons). Tools
+   *  without one show a typographic monogram instead. */
+  icon?: string;
+  /** Monogram shown when there is no icon. */
+  monogram?: string;
+};
+
+export type ToolGroup = { label: string; tools: Tool[] };
+
+// Ordered by discipline (user's list, 2026-09-27; Webflow replaced 3ds
+// Max). Webflow and Higgsfield marks were cut out of the user's app-icon
+// renders (image-src/toolkit/logos/) as one-colour alpha PNGs, so they
+// print in the same ink as the Simple Icons SVGs.
+export const toolGroups: ToolGroup[] = [
+  {
+    label: "Design & 3D",
+    tools: [
+      { name: "Figma", icon: "/brand/tools/figma.svg" },
+      { name: "Affinity", icon: "/brand/tools/affinity.png" },
+      { name: "Blender", icon: "/brand/tools/blender.svg" },
+    ],
+  },
+  {
+    label: "Build",
+    tools: [
+      { name: "Framer", icon: "/brand/tools/framer.svg" },
+      { name: "Webflow", icon: "/brand/tools/webflow.png" },
+      { name: "Next.js", icon: "/brand/tools/nextdotjs.svg" },
+    ],
+  },
+  {
+    label: "Code & AI",
+    tools: [
+      { name: "GSAP", icon: "/brand/tools/gsap.svg" },
+      { name: "Claude", icon: "/brand/tools/claude.svg" },
+      { name: "Higgsfield", icon: "/brand/tools/higgsfield.png" },
+    ],
+  },
+];
+
+export type WorkflowStep = { stage: string; line: string; tools: string[] };
+
+// How the tools chain together: a zoomed-in view of the studio process
+// (processSteps below), with every tool placed at the stage it serves.
+// Step 05 ties to the QA/QC background and the Quality Auditor role.
+export const workflowSteps: WorkflowStep[] = [
+  { stage: "Brief & research", line: "Audit the goals, map the problem.", tools: ["Claude", "Figma"] },
+  { stage: "Design", line: "Structure first, then surface.", tools: ["Figma", "Affinity"] },
+  { stage: "Visualise", line: "3D, renders and motion.", tools: ["Blender", "Higgsfield"] },
+  {
+    stage: "Build",
+    line: "Prototype to production.",
+    tools: ["Framer", "Webflow", "Next.js", "GSAP", "Claude Code"],
+  },
+  { stage: "Check & ship", line: "Nothing ships until it holds up.", tools: ["QA", "Audit"] },
+];
 
 export type Service = {
   title: string;
@@ -45,7 +107,7 @@ export const primaryServices: Service[] = [
     description: "Designing the handoff between people and AI agents: trust, transparency, and control by design.",
   },
   {
-    title: "3D Renders",
+    title: "3D Visualizer",
     description: "Dimensional visuals for products, brands, and interface storytelling.",
   },
 ];
@@ -69,12 +131,12 @@ export const processSteps: ProcessStep[] = [
   {
     title: "Build",
     description:
-      "Shipped in working slices, not one long reveal. Each pass is checked against the brief before it's called finished, not after.",
+      "Shipped in working slices, not one long reveal. Each pass is checked against the brief before it’s called finished, not after.",
   },
   {
     title: "Support",
     description:
-      "Live doesn't mean done. QA, fixes, and small iterations continue after launch for as long as the project needs someone watching it.",
+      "Live doesn’t mean done. QA, fixes, and small iterations continue after launch for as long as the project needs someone watching it.",
   },
 ];
 
@@ -88,7 +150,7 @@ export const customizedCard: CustomizedCard = {
   title: "Customized",
   description: "Mix and match: pick only the services your project actually needs.",
   closingStatement:
-    "There's no fixed package here. Every engagement is scoped around what the project needs: one service or all six, run in whatever order gets it shipped.",
+    "There’s no fixed package here. Every engagement is scoped around what the project needs: one service or all six, run in whatever order gets it shipped.",
 };
 
 export const secondaryServices: Service[] = [
@@ -96,6 +158,6 @@ export const secondaryServices: Service[] = [
   { title: "QA/QC Services", description: "Test plans and process documentation for delivery teams." },
   {
     title: "Client Audits",
-    description: "ISO 9001 and ISO 3834 audits, brought over from a decade on the fabrication floor.",
+    description: "ISO 9001 and ISO 3834 audits, brought over from 14 years on the fabrication floor.",
   },
 ];

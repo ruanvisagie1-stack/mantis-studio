@@ -1,5 +1,5 @@
 import localFont from "next/font/local";
-import { Fragment_Mono, JetBrains_Mono } from "next/font/google";
+import { Fragment_Mono, Roboto_Slab } from "next/font/google";
 
 // Precise, neutral Swiss-style grotesque (Fontshare, already self-hosted
 // here) chosen to match Perplexity's own brand typography (perplexity.ai's
@@ -45,12 +45,18 @@ export const fragmentMono = Fragment_Mono({
   display: "swap",
 });
 
-// Kept as the navigation bar's own mono, at the user's explicit request —
-// every other `font-mono` usage site-wide now resolves to Fragment Mono
-// above, but SiteNav opts back into this one via the `font-mono-nav`
-// utility (see globals.css) instead of `font-mono`.
-export const jetbrainsMono = JetBrains_Mono({
+// The nav used its own mono (Geist Mono, standing in for tux.co's NB
+// Akademie Mono) until 2026-09-27; it now uses Fragment Mono above, so
+// the site loads one mono family (font audit, item 18).
+
+
+// The lettering printed on the home page's Who We Are lightbox
+// (components/home/role-lightbox.tsx): the render's "DESIGN STUDIO" is a
+// heavy bracketed slab serif, and Roboto Slab ExtraBold is the closest
+// free match (same G, same bracketed serifs). Used only on that face, so
+// it is applied by className there rather than on <html>.
+export const slab = Roboto_Slab({
+  weight: "800",
   subsets: ["latin"],
-  variable: "--font-mono-nav",
   display: "swap",
 });

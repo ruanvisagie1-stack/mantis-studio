@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, Fragment, useEffect, useRef, type ElementType } from "react";
+import { Fragment, useEffect, useRef, type ElementType } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 type ScrollRevealTextProps = {
@@ -21,8 +21,21 @@ type ScrollRevealTextProps = {
   scramble?: boolean;
 };
 
-// Word-by-word scroll-scrubbed reveal, replacing the old typewriter effect
-// sitewide. Matches brilean.com's own homepage paragraph ("We partner with
+// Word-by-word scroll-scrubbed reveal, used sitewide. Restored 2026-09-27
+// at the user's request after a scroll-started typewriter (after
+// typewritertext.framer.website) briefly replaced it; the user preferred
+// this reveal. One change on restore: start/end are clamp()ed to the
+// page's scroll range, so text near the page end (the home contact
+// heading) still reaches full brightness when the page can't scroll far
+// enough, the problem that led to the typewriter experiment.
+//
+// Default look (user's pick, 2026-09-27): letter by letter in a shuffled
+// order (granularity "char" + scramble), sharplink.com's paragraph
+// effect, on all five blocks. It was the Who We Are bio's look before the
+// typewriter; the word sweep described below is still available with
+// granularity="word" scramble={false}.
+//
+// Matches brilean.com's own homepage paragraph ("We partner with
 // founders and companies...") and the reference
 // https://text-reveal-scroll.framer.ai/ in its "Words" mode, both
 // confirmed live rather than guessed: every word starts dim and brightens
@@ -76,8 +89,8 @@ export function ScrollRevealText({
   as: Tag = "p",
   className,
   dimOpacity = 0.3,
-  granularity = "word",
-  scramble = false,
+  granularity = "char",
+  scramble = true,
 }: ScrollRevealTextProps) {
   const containerRef = useRef<HTMLElement>(null);
   const unitRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -86,7 +99,9 @@ export function ScrollRevealText({
   // still lands between words when splitting further into characters —
   // consecutive char spans within a word have no space between them, so
   // the browser's line-breaking never wraps mid-word.
-  const unitsPerWord = words.map((word) => (granularity === "char" ? word.split("") : [word]));
+  const unitsPerWord = words.map((word) =>
+    granularity === "char" ? word.split("") : [word],
+  );
   const unitCount = unitsPerWord.reduce((sum, units) => sum + units.length, 0);
 
   useEffect(() => {
@@ -119,15 +134,15 @@ export function ScrollRevealText({
       const count = unitEls.length;
       const trigger = ScrollTrigger.create({
         trigger: container,
-        start: "top 80%",
-        end: "top 35%",
+        start: "clamp(top 80%)",
+        end: "clamp(top 35%)",
         scrub: true,
         onUpdate: (self) => {
           unitEls.forEach((unit, i) => {
             const unitProgress = gsap.utils.clamp(
               0,
               1,
-              self.progress * count - order[i] * 0.6
+              self.progress * count - order[i] * 0.6,
             );
             gsap.set(unit, {
               opacity: gsap.utils.interpolate(dimOpacity, 1, unitProgress),
@@ -144,35 +159,37 @@ export function ScrollRevealText({
 
   let index = 0;
 
-  return createElement(
-    Tag,
-    { ref: containerRef, className, "aria-label": text },
-    unitsPerWord.map((units, wordIndex) => (
-      <Fragment key={wordIndex}>
-        {/* Adjacent inline-block spans are still valid line-break points even
+  // JSX (not createElement) so the ref is passed as a prop, which the
+  // react-hooks/refs lint rule accepts; same element, same output.
+  return (
+    <Tag ref={containerRef} className={className} aria-label={text}>
+      {unitsPerWord.map((units, wordIndex) => (
+        <Fragment key={wordIndex}>
+          {/* Adjacent inline-block spans are still valid line-break points even
             with no whitespace between them (the reason GSAP's own SplitText
             wraps each word the same way) — this wrapper keeps a char-split
             word atomic so it can't break mid-word. A no-op for word mode,
             where `units` already holds a single whole-word string. */}
-        <span className="inline-block">
-          {units.map((unit) => {
-            const i = index++;
-            return (
-              <span
-                key={i}
-                aria-hidden="true"
-                ref={(el) => {
-                  unitRefs.current[i] = el;
-                }}
-                className="inline-block"
-              >
-                {unit}
-              </span>
-            );
-          })}
-        </span>
-        {wordIndex < unitsPerWord.length - 1 ? " " : ""}
-      </Fragment>
-    ))
+          <span className="inline-block">
+            {units.map((unit) => {
+              const i = index++;
+              return (
+                <span
+                  key={i}
+                  aria-hidden="true"
+                  ref={(el) => {
+                    unitRefs.current[i] = el;
+                  }}
+                  className="inline-block"
+                >
+                  {unit}
+                </span>
+              );
+            })}
+          </span>
+          {wordIndex < unitsPerWord.length - 1 ? " " : ""}
+        </Fragment>
+      ))}
+    </Tag>
   );
 }

@@ -1,0 +1,550 @@
+# MANTIS.STUDIO tasks
+
+## Done
+- 2026-09-23: Full palette switch to the brand sheet: White main, Black
+  and Grey primary, Scarlet accent, Bunker for small dark sections
+  (tokens and contrast notes in `src/app/globals.css`).
+
+- 2026-09-23: Frosted glass cards (lib/glass.ts) on How We Work.
+- 2026-09-23: Folder cards replaced by the spec plate system
+  (components/spec-plate.tsx): Services "Also Available", Our Values,
+  Services "Let's talk", contact buttons, Services layer briefs, and the
+  home services stack (slim plates, Customized as the one Bunker plate). Footer
+  card dropped (content sits on the Bunker band with corner screws).
+
+- 2026-09-23: Palette switched to the "Collector" sheet: White #F1F1F1 and
+  Black #111111 primary, Red #E93F30 and Stone #E3DCD6 accents (replaces
+  the Scarlet / Bunker / Grey pass).
+
+- 2026-09-25: Home hero film "Specimen" live in the hero
+  (components/home/hero-film.tsx): 13 Seedance 2.0 clips made on
+  higgsfield.ai from the user's 12 stills, cut by scripts/assemble_hero.swift
+  (hero-film/edit.json), compressed by scripts/compress_web_video.swift into
+  public/hero/ (16:9 1080p 7.2 MB, 9:16 720p 3.9 MB, plus posters).
+  Slowed twice the same day at the user's request: 17s -> 23.2s -> 27.3s;
+  shots now play at about 1.5-2.2x (human shots slowest), the earlier
+  edits kept as hero-film/edit-17s.json, edit-23s.json and edit-27s.json.
+  Shot 13 (spark to black) dropped at the user's request: it started on the
+  same still as shot 12. Shot 12 now holds 2.8s and fades to black
+  (edit.json fadeOut 0.8s) before the loop; film is 25.8s, 12 shots. Muted
+  loop, portrait screens get the 9:16 crop, pause button (WCAG 2.2.2),
+  poster only under reduced motion. Replaces the halftone dot placeholder.
+  Storyboard, prompts and voiceover in docs/hero-film-prompts.md.
+
+- 2026-09-26: Intro loader live (components/intro-loader.tsx), after
+  onoera.com: brand-green Nano Banana Pro stills flash one at a time
+  (400 ms each; 280 ms was too fast to register every frame) in a small centred square on pure black, then the overlay
+  fades out over the site. It plays on the first visit of a tab session.
+  A pre-paint gate script (lib/intro-loader.ts, in app/layout.tsx) skips
+  it on repeat visits and under reduced motion; noscript hides it.
+  Sources: 4096px PNGs in loader-src/ (git-ignored). Export them with
+  `python3 scripts/prepare_loader_images.py` to public/loader/*.webp
+  (480px, about 20 KB each). Order: cell, mantis face, butterfly, head,
+  heart, bottle.
+
+- 2026-09-27: Who We Are hero live (src/app/about/page.tsx): the 21:9
+  lightbox cube still ("Who We Are" + Mantis Studio logo,
+  docs/about-hero-prompt.md), laid out like the Services hero. Web
+  exports in public/about/hero-{900,1440,2560}.jpg; the full-size PNG is
+  in image-src/about/ (git-ignored).
+
+- 2026-09-27: Final logo in the nav bar (components/site-nav.tsx),
+  replacing the "Mantis Studio" text: the white SVG
+  (public/brand/mantis-studio-white.svg, 41px tall), since the bar is
+  dark on every page. The black version is in public/brand/ for light
+  surfaces. Both copied from Downloads/MANTIS STUDIO/FINAL LOGO DESIGN
+  with their embedded metadata stripped (20 KB -> 11 KB each).
+
+- 2026-09-27: Toolkit & Roles on Who We Are is now a clickable lightbox
+  (components/about/toolkit-lightbox.tsx + toolkit-screens.tsx): a blank
+  warm off-white lightbox render (image-src/toolkit/, web copies
+  public/about/toolkit-*.jpg) with live HTML screens bent onto its front
+  face by a CSS matrix3d (lib/perspective.ts; corners from an edge scan).
+  Click, Enter/Space or the arrow keys cycle Start -> Tools (3x3 logo
+  grid) -> Workflow (5 stages with their tools) -> Positioning; each
+  change dips the face light once (globals.css lightbox-flicker, WCAG
+  2.3.1), reduced motion swaps instantly. Phones crop in to the face.
+  Content in lib/content.ts (toolGroups, workflowSteps; `tools` removed).
+  Logos: Simple Icons SVGs in public/brand/tools/. Same day: 3ds Max
+  replaced by Webflow (grid regrouped: Design & 3D / Build / Code & AI);
+  the Webflow and Higgsfield marks were cut out of the user's app-icon
+  renders as one-colour alpha PNGs (originals in image-src/toolkit/logos/).
+  Later: the "Claude Code" second line was dropped (the tile just says
+  Claude) and every tool row has a fixed 68px height, so the three
+  columns' rows line up (the taller Claude tile had pushed Higgsfield
+  down). The Tool type's `detail` field was removed with it.
+  Affinity mark replaced with the user's new "a" logo (cut out of their
+  green app icon as a one-colour alpha PNG, public/brand/tools/affinity.png;
+  original in image-src/toolkit/logos/affinity-app-icon.png); the old
+  Simple Icons affinity.svg was deleted.
+
+- 2026-09-27: Footer redesigned after the user's reference
+  (breathing-footer.framer.website), components/site-footer.tsx: white
+  logo + tagline + green "Let's talk" pill, three columns (Studio /
+  Connect / Info) with green mono labels, divider + copyright bar, three
+  slowly drifting green glows behind it (footer-glow in globals.css, off
+  under reduced motion), and a rounded top edge on the band
+  (machine-bay.tsx BAND_EDGE). Replaces the spec-plate screws, "Module //"
+  labels, glyph cloud and icon buttons. Lightbox server moved right
+  (frame left 36 -> 42%: box at 61-77% of the band).
+  Audit pass (same day, ui-ux-pro-max + live measurements of the
+  reference at 1440px): content top-aligned 64px into the band (was 241px
+  down) with the copyright bar pinned to the floor; 48px sides; 14px
+  links 38px apart, 12px labels; 40px rounded-rect button; 48px logo;
+  "Info" column removed (it mixed a link with plain text): Privacy,
+  Johannesburg and the live clock now sit in the bottom bar, and the
+  duplicate "Built to outlast time" line is gone.
+  Same day: the dotted glyph cloud beside the home contact block is gone
+  (components/glyph-cloud.tsx deleted, no other users), and the footer
+  band has a plus-mark grid after grid-background.framer.website
+  (components/cables/footer-grid.tsx): marks every 60px at 15% white,
+  brightening within ~115px of the pointer; one canvas, faded out around
+  the machine's zones so it never prints over the lightbox.
+  Then: "Let's talk" button and the Connect > Email link removed (the
+  contact block above already covers email and WhatsApp); the grid also
+  clears the band's text, links and icon buttons (no plus through a
+  word); the home contact block now shares the footer's 48px left edge.
+  Later the same day both background effects were removed by request:
+  the plus-mark grid (components/cables/footer-grid.tsx deleted) and the
+  drifting green glows (footer-glow CSS removed). The footer is plain
+  black; the layout, rounded top edge and lightbox are unchanged.
+
+- 2026-09-27: Liquid colour reveal on the Services and Who We Are heroes
+  only (not home), after liquidimage.framer.website:
+  components/liquid-image.tsx + lib/liquid-gl.ts. The hero photo sits in
+  greyscale. Rebuilt the same day to match the reference's actual
+  behaviour (its component read from the live site): hovering floods the
+  photo with colour in a soft ellipse that grows from the pointer over
+  650ms (easeInOutCubic) until it covers the whole image and drains back
+  on leave, while the pointer and its last 8 positions bend the photo
+  with ripple rings (live page settings: strength 0.03, speed 0.14).
+  Colour flash on load fixed: the <img> is greyed by CSS from first paint
+  (.liquid-image in globals.css, same luminance weights as the shader),
+  so the canvas takes over invisibly; data-liquid="off" restores colour
+  if WebGL fails. Also fixed a reversed smoothstep (undefined in GLSL,
+  returned 0 on this GPU). The real <img> stays underneath (LCP, alt
+  text, srcset); touch devices and reduced motion keep the colour photo.
+
+- 2026-09-27: Text effect replaced sitewide with a scroll-driven
+  typewriter after typewritertext.framer.website
+  (components/scroll-reveal-text.tsx, same component name, so all five
+  sections switched: home Positioning, Services preview, Who We Are
+  teaser, contact heading, and the Who We Are bio). Characters type in as
+  the text scrolls from 88% to 18% of the viewport (slow pace; scrolling
+  back un-types), the newest 4 glow brand green and fade into the text
+  colour, and a translucent green block cursor marks the next character;
+  a finished line settles fully into the text colour. Untyped characters
+  are transparent from first paint ([data-typewriter] in globals.css, no
+  flash, layout never shifts); noscript and reduced motion show the text
+  at once. The small kicker scrambles (ScrambleInText) and nav hover
+  scrambles are unchanged.
+  Fix pass (same day): scroll now only *starts* the typing (at 82% of the
+  viewport); it then types on its own at a steady 42ms per character
+  (capped at 7s per block). The scrubbed version could never finish text
+  near the page end (the home contact heading stopped at "spe") and made
+  the long Who We Are bio type as fast as the reader scrolled. Sibling
+  typewriter blocks type one after another (the bio's two paragraphs),
+  and only the block that is typing shows a cursor. Footer: rounded top
+  edge + hairline removed (the page background showed at the corners);
+  the band is now a plain black continuation of the section above.
+
+- 2026-09-27: Who We Are "Our Values" rebuilt after brilean.com's Our
+  values (components/about/values-list.tsx; the spec-plate card grid,
+  values-grid.tsx, deleted): three centred headings between thin rules on
+  the black section. Hover, focus or tap opens a row: it turns brand
+  green (colour 0.4s), its rule turns green and reaches wider, the row
+  gains height (0.6s, cubic-bezier(0.645,0.045,0.355,1)), the existing
+  animated Lottie icon tile fades in on the left and the brief slides
+  open on the right (downward on phones). One row open at a time; closed
+  rows collapse to heading height. Headings are buttons with
+  aria-expanded; reduced motion drops the transitions.
+  Then: section moved to the off-white (bg-background) and the dark green
+  tile behind each icon removed, so the icon shows bare. The Lottie icons
+  were regenerated in brand ink #276941 (scripts/gen-lottie-icons.py
+  COLOR; the old pale green only read on a dark ground) and lost their
+  glow; open rows take brand ink (bright brand green is only 2.4:1 on
+  off-white). LottieIcon's setState-in-effect lint error fixed along the
+  way (useSyncExternalStore).
+  Then (user's choice): the open row's heading, icon and rule are deep
+  terracotta #B0492A (--terracotta / text-terracotta in globals.css,
+  4.9:1 on the off-white) instead of brand ink; icons regenerated in it.
+  Scoped to this one interaction, not a second brand accent.
+- 2026-09-27: Who We Are: the black strip between Our Values and the
+  Toolkit lightbox is gone. The "Toolkit & Roles" label now sits over the
+  photo's dark ceiling (absolute, top left, pointer-events off) instead of
+  in its own padded band, so the photo starts right under Our Values.
+  "Download the portfolio" moved onto the photo's bottom-right corner,
+  mirroring the label (same content column, 28px up on desktop / 20px on
+  phones), in a dark blurred pill because it sits on the lit floor; the
+  black band below the photo is gone, so the footer follows it directly.
+- 2026-09-27: Nav bar re-matched to tux.co (components/site-nav.tsx,
+  re-measured live): the logo is replaced by the text "MANTIS STUDIO" in
+  the nav's mono type (plain, 5px 0 padding, no hover pill, as the
+  reference's brand); Contact removed from the bar and the phone menu
+  (Portfolio, Services, Who We Are remain). Fill is now the reference's
+  neutral grey rgba(61,61,61) at 0.72 (theirs is 0.4 over video; raised
+  so white text holds ~4.7:1 over the off-white sections). Size, shape
+  and blur were already the reference's and verified again: 684x59 at
+  1440 (47.5vw), 15px padding, 10px radius, 30px blur, 15px from the top.
+- 2026-09-27: Home "What We Do" desktop layout (services-stack.tsx,
+  services-preview.tsx): the 50/50 grid with 480px cards centred beside
+  the router left dead space on both outer sides. Now the cards column is
+  up to 42rem (672px) and flush with the content column's left edge (under
+  the kicker), and the router sits flush right (at 1440: cards 144-816,
+  router 872-1296; it was 748-1179). Six of seven briefs fit on one line
+  (Agentic takes two). The cable still leaves from the router's port.
+  Phones unchanged.
+- 2026-09-27: Home "How We Work" intro line (how-we-work-preview.tsx)
+  raised from a 16px, 60% caption (~4.1:1, ~95 characters a line) to a
+  lead line: 20px / 24px, 80% ink (~9:1), max-w-3xl, text-balance. It sits
+  one step under the page's 24-30px statements; at 1440 it breaks into
+  two even lines (685 / 755px).
+- 2026-09-27: Home "Who We Are" rebuilt on the user's garage photo with
+  the green lightbox (image-src/home-who-we-are/: the original with
+  "DESIGN STUDIO" and a blank-face edit; the blank one is exported to
+  public/home/who-lightbox-{900,1440,2560}.jpg). The box's lettering is
+  live HTML bent onto the face with matrix3d (role-lightbox.tsx), in
+  Roboto Slab ExtraBold (lib/fonts.ts `slab`), sized to fill the render's
+  block (DESIGN STUDIO fits at 205px vs the render's ~208) and shrinking
+  for longer roles. Clicking the box flickers and steps DESIGN STUDIO ->
+  the six roles -> back; each role tag is a button (aria-pressed) that
+  puts its role on the box, lit green; clicking a lit tag returns to
+  DESIGN STUDIO. From xl the quote sits on the dark wall left of the
+  pillar and the roles on the curtain right of it (white text >= 15:1
+  there), the story link bottom right in the dark pill; below xl the
+  photo is cropped around the box (1000px stage) with the text under it.
+  The section is the home page's black closing section.
+- 2026-09-27: Who We Are lightbox hint moved onto the photo, above the
+  box: a dark blurred "Tap the light" pill with a small down arrow on the
+  face's centre line, nodding 4px (hint-bob in globals.css, still under
+  reduced motion). The pill slides left only when it would touch the
+  "108" plate (stage container query), so it clears it on every crop.
+  The tag heading now reads "Or pick a role".
+
+## Open
+- 2026-09-26: **Intro loader slot 04 (prosthetic fist)** still to be
+  generated. Drop it in as loader-src/04-fist.png, re-run the export
+  script and add "/loader/04-fist.webp" to FRAMES in
+  components/intro-loader.tsx.
+- 2026-09-26: **Logo exploration, round 2** (docs/logo-concepts/round-2/,
+  run `python3 docs/logo-concepts/round-2/build.py`). Eight monochrome
+  concepts, none using the M (round 1 in docs/logo-concepts/ covers the M
+  marks): A Tilt, B Sense, C Pixel, D Facet, E Strike, F Rig, G Pointer,
+  H Pose. Brief: abstract mantis hint; precision, design + dev + 3D, and
+  agentic ideas. **Rejected** (as was round 1): too icon-like, mantis too
+  abstract, wrong style, too many ideas.
+- 2026-09-26: **Logo exploration, round 3** (docs/logo-concepts/round-3/,
+  run `python3 docs/logo-concepts/round-3/build.py`). An "M." lettermark on
+  the 45° block construction of the user's reference 1, plus a matching
+  45° MANTIS.STUDIO wordmark. Five options vary only the full stop (the
+  compound-eye nod): A Pupil, B Bulge (heavy fused M), C Round, D
+  Ommatidium, E Raised (lighter M, separate stop). Superseded by round 4.
+- 2026-09-26: **Logo exploration, round 4** (docs/logo-concepts/round-4/,
+  run `python3 docs/logo-concepts/round-4/build.py`). Plain stacked
+  "Mantis / Studio" wordmark in Switzer Bold (after the user's Shadow
+  Studio reference) + a one-eye mantis-face symbol: A Profile, B Block,
+  C Banded, D Dome, E Lens. Waiting on the user's pick, then refinement,
+  colour, outlined wordmark SVG and the 3D presentation.
+- 2026-09-26: **Later (user):** give the mobile menu the same four-square
+  icon hover animation as the desktop nav (squares pull to the centre over
+  the pill), components/site-nav.tsx.
+- 2026-09-26: **Cables and machines rework (user plan).** Three cables
+  instead of seven. Each cable starts at its own unique router/connector
+  machine placed somewhere on the page and runs down to the new server
+  in the footer (green acrylic server cabinet, docs/machine-prompts.md
+  Direction 6, three ports on top). Same idea on Services and Who We Are
+  (three routers each). Order: server first (still + 5s loop), then the
+  routers (the user will supply references; each needs a Nano Banana Pro
+  still and a short Seedance clip). Then: machines.ts server ports,
+  presets.ts down to three cables, router placement per page.
+  - 2026-09-26: Server DONE: green cabinet live (public/machine/server-*,
+    old Direction 5 server removed), 3 port openings measured into
+    machines.ts, bay supports the 4:3 frame.
+  - 2026-09-26: Presets DONE: three cables per page, one per server port
+    (still dropping in from the top edge until the routers exist).
+    Next: router references from the user; regenerate the cabinet with
+    new handles (paused by the user, design and method not chosen yet).
+  - 2026-09-26: All three router renders made (Downloads/MANTIS STUDIO/
+    Router Connector Generations: 064220/064733 = Router 1 mantis copier,
+    065946/070532 = Router 2 lungs, 073608/074034 = Router 3 heads).
+  - 2026-09-26: Router 1 LIVE on home only, right of What We Do (cards
+    moved to the left column). Home preset is now one cable starting at
+    its port (presets `start: { router }`), nothing above it, into the
+    server's right port. Clip cropped + graded to #F7F1ED by
+    scripts/prepare_router_video.swift (public/router/). Router is sticky
+    beside the card stack until Customized settles (lg+); it draws its own
+    plug + hanging tube, and the page cable picks up at its column's
+    bottom ([data-cable-source]). ServicesStack sizes the router column
+    so the router releases on the same scroll as the cards (sharedEnd).
+    Only ONE router per page: Router 2 -> /services, Router 3 -> /about.
+  - 2026-09-27: Server REPLACED by the Direction 7 green lightbox (logo,
+    "Built to outlast time.", "DESIGN STUDIO"; docs/machine-prompts.md).
+    Clip hf_20260926_220857 -> public/machine/server-rest.mp4 (1.4 MB),
+    poster = frame 0; originals in image-src/footer-server/ (git-ignored).
+    No top ports any more: the render's three green cables leave the frame
+    at the right, and each site cable now comes in from the right and
+    joins one end to end (machines.ts `approach: "right"`, no ferrule;
+    risers curve in the same way). Sides feathered (`feather: "sides"`)
+    because the floor glow reaches the frame edges; joins sit at 89.93%
+    of the frame, just inside the fade. Frame moved to left 36%.
+  - 2026-09-26: NAMING: user's "connector 2" = the three heads (docs
+    "Router 3"), code id router-2, on /services; the lungs become
+    connector 3 for /about.
+  - 2026-09-26: Router 2 LIVE on /services, left of the layer stack; the
+    stack keeps briefs in its right rail at all widths (LayerStack
+    `rail`). One cable to the server's LEFT port. STILL ONLY: the clip
+    (074034) pushes the camera in after ~1.8 s and plugs a black cable
+    into the port. Needs a locked-camera regeneration, then run
+    scripts/prepare_router_video.swift (wall gradient: the still was
+    flattened with a quadratic fit, a clip needs the same).
+  - 2026-09-26: Router 3 (lungs, clip 070532) LIVE on /about, right of
+    the bio (bio left-aligned from lg; router below the bio on phones).
+    One cable to the server's MIDDLE port. Ports now: home = right,
+    services = left, about = middle. Routing: curves pinned to the
+    straight port exit / socket approach (route.ts smooth), no hooks.
+    Footer: every page shows all 3 server cables. The page's own cable
+    runs up to its router; the other two are fixed "risers" that rise
+    out of their ports, fan outward and fade out above the server
+    (cable-harness.tsx outboundCables + cable-drawing.tsx fade masks),
+    drawn in their own page's colour and slug pattern. Privacy: no
+    cables at all (preset `outbound: false`), server unplugged.
+  - 2026-09-26: Router 2 now ANIMATED: a 2 s loop built from the clean
+    first 36 frames of clip 074034 (frames 30-35 crossfaded into 0-5,
+    15 fps, wall flattened per frame), scripts/encode_frames.swift.
+    Optional: a regenerated connector 2 clip with a locked camera would
+    allow a longer loop than the current 2 s.
+    Next: user shows
+    where Router 2 goes (middle port), then Router 3 (left port).
+- 2026-09-25: **Hero film social versions (deferred by the user).** Social
+  cut with the voiceover exists (hero-film/export/social-16x9.mp4). Still
+  to do: sound design (effects on the cuts, commercial-use sources, list
+  files for the user's OK before downloading), burned-in captions, a 4:5
+  crop for the Instagram / LinkedIn feeds.
+- 2026-09-23: **Footer + cables style (flagged open by the user).** Decide
+  the right look for the footer area and how the cables display there,
+  running into the machine section below it. Includes: the cables' look
+  where they cross the footer and meet the machine, the machine choice
+  (robot live; pod re-staged on the light studio in progress, see
+  `docs/machine-prompts.md` "Direction 1b"), and cable fit on phones
+  (the machine is small at 375px wide).
+  - 2026-09-24: Server core is now the live machine, in a section above
+    the footer, placed bottom left. The render has 7 port caps with tubes
+    already in them, so the site cables land on the cap tops.
+  - 2026-09-24: Footer redesigned: the footer IS the machine band now
+    (SiteFooter passes its content into MachineBay, which renders the
+    <footer>). Server in the bottom right corner, footer content in the
+    black space on its left; Contact section is pure black too. Phones:
+    machine on top, footer content under it.
+  - 2026-09-24: Footer content now on the Contact grid (wordmark under
+    Email, pages list under WhatsApp, all left aligned), divider lines
+    removed, gap to the buttons shortened. Cursor dot-field effect removed
+    site-wide (dot-field.tsx deleted); replaced on the contact/footer black
+    by a faint static glyph cloud (components/glyph-cloud.tsx).
+  - 2026-09-24: Footer pure black on every page; all footer content in one
+    left column (pages list under the wordmark), checked clear of the
+    machine from 1024 to 1920px.
+  - 2026-09-24: Footer text moved to the page's left gutter (40px);
+    glyph cloud opacity 0.13 -> 0.24; footer cloud sits in the gap left
+    of the machine (hidden 1024-1279px where the gap is too narrow).
+  - 2026-09-24: Spider robot clip loops in the footer's bottom strip
+    (components/footer-spider.tsx, public/footer-spider.mp4 = 960x540
+    export). Used as generated: it walks right, jumps, walks back; it does
+    not enter from the screen edge. A purpose-made wide clip (enter from
+    the left edge, jump mid-way, turn, walk out) would match the brief.
+  - 2026-09-24: Footer band now ENDS at the social row (48px padding
+    below it). Copyright / Privacy Policy / clock sit beside the social
+    icons. Home's contact CTA moved INTO the footer band (MachineBay
+    `lead`, home only) so the server rises beside it; other pages get the
+    spare black above the footer text. Spider walks behind the footer
+    text (z -5, 60% opacity, text shadow on the column).
+  - 2026-09-25: Spider bigger (580px frame, 90% opacity); clip re-exported
+    at 720p trimmed to 0.32-7.68s to remove the ~0.35s still holds at each
+    end that stalled the loop. Footer link hover: no black text shadow on
+    the red hover label. Privacy Policy moved into the pages list.
+  - 2026-09-25: Spider anchored to the footer bottom, walking level with
+    "Come follow our journey". Last section on Services / Who We Are /
+    Privacy is pure black (lib/kicker.ts closingSectionClass) and the dark
+    band before it on Services / Who We Are went #111 -> #000, so each
+    page ends in one continuous black field into the footer.
+
+- 2026-09-27: Services layer-stack section, desktop layout pass
+  (ui-ux-pro-max review): router centred on the stack (lg:self-center,
+  was riding ~128px high), "Hover a layer" hint centred on the stack's
+  axis, brief connector dot tightened to the diamond tip (59px -> 25px)
+  with a longer line, right column uncapped so the row fills max-w-6xl
+  evenly (right slack 53px -> 19px). services/page.tsx, layer-stack.tsx.
+  Hint copy then changed to "Explore each layer" (device-neutral).
+- 2026-09-27: "Also Available" redesigned from spec plates to black field
+  cards after the user's reference (tall dark cards, index tag, thin-line
+  graphic, label + one line). Section moved from black to off-white so
+  the cards read as objects. services/field-card.tsx +
+  field-graphics.tsx (PhaseLine / InspectionField / ClauseLines = ISO 9001
+  clauses 4-10), hover motion in globals.css; service-plate.tsx removed.
+  Hover motion not verifiable in the emulated pane (:hover never fires),
+  check it by hand. Intro copy then widened from md to end exactly on
+  the middle card's right edge, to balance the section.
+- 2026-09-27: "Switch it on" section added on Services, between Also
+  Available and the closing CTA (components/services/switch-on.tsx).
+  Clip = hf_20260913_194929 (source copied to image-src/services-switch-on/;
+  web encodes via macOS avconvert, no ffmpeg on this machine:
+  public/services/switch-on-{1920,1280}.mp4 + poster/lit stills). Waits on
+  frame 0; the pill plays it; at 4.2s (eyes flare, measured off the
+  frames) a glow spreads and the statement fades in. Reduced motion or a
+  refused play() shows the lit still. Statement copy "Switched on. Built,
+  tested, signed off." is a placeholder until the user confirms it. Real
+  playback not seen: the in-app pane is hidden, so Chrome pauses the video.
+  Then made full bleed (no rounded frame): 21:9 edge to edge from sm,
+  capped at 85svh (object position 42% 35% keeps the head), 4:3 edge to
+  edge on phones; pill + statement stay on the page's content column.
+  The page cable passes behind it (host layering, cables under content);
+  not seen drawn in the hidden pane, check by eye.
+- 2026-09-27: Black strip above the Switch it on video removed (section
+  pt-0, no Reveal so its slide-up can't open a gap; glow clipped at the
+  top edge). Closing CTA redesigned from the spec plate to a pure white
+  (#FFFFFF) card in the field-card language (services/contact-card.tsx):
+  "Next step" tag, SignalRings graphic (rings from a green point, ripple
+  on hover), "Contact" bullet label, headline, ContactIcons. Note: the
+  `white` token is the off-white, so pure white is a literal.
+- 2026-09-27: Footer pass (breathing-footer reference, ui-ux-pro-max +
+  impeccable review). Lightbox frame 54% -> 40% wide, anchored further
+  right (joins ~92%), capped at 40rem (new Frame.maxWidth, machines.ts +
+  machine-bay.tsx) so the band is 30vw / max 30rem: 583 -> 432px at 1440,
+  778 -> 480px at 1920. Footer content moved onto the page column (left
+  edge now matches every section), capped at 64vw; brand + columns side
+  by side from xl (was 1360px); 44px link tap rows on phones. Glows,
+  rounded top and "Let's talk" button deliberately NOT restored (removed
+  by request earlier the same day).
+  Follow-up: home ContactCta moved onto the same page column (was the old
+  48px footer edge), so heading, buttons, footer logo and bottom bar all
+  share one left edge (144px at 1440, 40 at 1024, 24 on phones).
+
+- 2026-09-27: Favicon replaced (was the default Next.js/Vercel icon). From
+  the shipped logo (public/brand/mantis-studio.svg), head only, #1E1E1E on
+  a brand-green #53B154 tile: src/app/icon.svg (rounded tile),
+  src/app/favicon.ico (48/32/16), src/app/apple-icon.png (180, square, iOS
+  rounds it). Audit item 1 of 22 done.
+
+- 2026-09-27: Link previews (audit item 2). Share image = Services hero
+  cropped to 1200x630 (src/app/opengraph-image.jpg + twitter-image.jpg,
+  with .alt.txt). layout.tsx: metadataBase https://www.mantisstudio.co.za,
+  openGraph type/siteName/locale en_ZA, twitter summary_large_image. Pages
+  keep their own title/description (verified per page). Production build
+  passes; og:image resolves to the live domain there (dev shows localhost).
+
+- 2026-09-27: Contact details updated (src/lib/content.ts, the single
+  source): email -> info@mantisstudio.co.za (contact buttons + Privacy
+  Policy request address), Instagram -> instagram.com/mantis_studio_design.
+  WhatsApp (+27 82 300 7854) and LinkedIn unchanged, already correct.
+
+- 2026-09-27: Audit items 3 + 4.
+  3: home page h1 added (sr-only, in components/home/hero.tsx: "Mantis
+  Studio: design and development studio in Johannesburg").
+  4: Services 389px overflow on phones FIXED. Cause: the layer-stack rail
+  briefs on phones (~179px slot) kept ServiceCard's 52px icon disc, so the
+  text column was ~33px and "Development" etc. overflowed (also unreadable
+  when tapped). ServiceCard got a `compact` prop (no disc below sm, tighter
+  padding, text-base, overflow-wrap anywhere); layer-stack passes it for
+  the rail. Now 375 wide, text column 113px; sm+ and the home stack
+  unchanged.
+
+- 2026-09-27: Audit items 5-9 (accessibility).
+  5: small/secondary text floor = 70% black: "Explore each layer",
+  home "01 / 07" counter (slash now aria-hidden), services-preview intro,
+  How We Work step numbers, Privacy "Last updated", contact card labels.
+  Re-audit: no contrast failures left (only the lightbox lettering over
+  the render, a checker false positive).
+  6: field-card + contact-card labels 10px -> 12px (text-xs).
+  7: skip link ("Skip to content", .skip-link in globals.css) as first
+  Tab stop; <main id="main" tabIndex={-1}>.
+  8: mobile menu: focuses first link on open, Escape closes and returns
+  focus to the toggle, tap outside the bar closes (site-nav.tsx).
+  9: smooth-scroll.tsx renders no Lenis under prefers-reduced-motion
+  (native scroll); not testable in the preview pane, code-checked.
+
+- 2026-09-27: Audit items 10-15.
+  10: src/app/not-found.tsx (site 404: "Error 404" label, "Page not found."
+  h1, Back to home / See services); returns HTTP 404 + noindex.
+  11: src/app/robots.ts + sitemap.ts (4 pages) on SITE_URL
+  (new src/lib/site.ts, also used for metadataBase).
+  12: headings: home/services/about kickers are real h2s now ("What We
+  Do", "How We Work", "Who We Are", "Also Available"), sr-only h2 "Core
+  services" on Services, About toolkit screen's duplicate h3 -> p. No
+  level skips on any page.
+  13: .tap-target (globals.css, components layer): invisible 44x44 hit
+  area; on nav brand/links/Home icon, role pills (+gap-y-4), Full
+  breakdown, Read the full story, Download the portfolio, values buttons.
+  Skip link min-height 44. Only inline "About" link in running text stays
+  small (exempt).
+  14: layer-stack hit bands get a focus-visible ring (brand-ring, inset).
+  15: viewport export: theme-color #F7F1ED, color-scheme light.
+
+- 2026-09-27: Audit items 16-22 (tidy-up). All 22 audit items now done.
+  16: tokens renamed: --white -> --off-white, --black -> --near-black;
+  Tailwind white/black are now real #FFFFFF/#000000; existing uses moved
+  to off-white / near-black so nothing changed visually (verified).
+  17: 26 hard-coded hex classes -> tokens (bg-black, text-off-white,
+  bg-brand ...); SVG/JS colours now read src/lib/palette.ts (PALETTE,
+  mirrors globals.css). Left literal on purpose: render-specific shades
+  (#121412 lightbox lettering, #111, #0f1314 plug metal, #DEDED9 bead,
+  accent earth tones in service-accents.ts).
+  18: nav font -> Fragment Mono (font-mono-nav now aliases --font-mono);
+  Geist Mono removed from lib/fonts.ts. Fonts: Switzer, Fragment Mono,
+  Roboto Slab (lightbox only). Nav still one 59px row at 375 and 1440.
+  19: straight apostrophes in visible copy -> curly (16 lines, 6 files).
+  20: deleted unused spec-plate.tsx, mantis-mark.tsx, ui/button.tsx,
+  public/{next,vercel,globe,window,file}.svg, plus the sf-* CSS only
+  spec-plate used (39 lines).
+  21: html tap highlight off (deliberate), touch-action: manipulation on
+  controls, [id] scroll-margin-top 5.5rem under the fixed nav.
+  22: ServiceCard description sm:text-[15px] -> sm:text-base (16px).
+
+- 2026-09-27: Typewriter text effect REVERTED at the user's request
+  ("I don't like this typewriting effect"). components/scroll-reveal-text.tsx
+  restored from the pre-typewriter backup (Claude Code file-history):
+  word-by-word scroll-scrubbed reveal, words 0.3 -> 1 opacity (after
+  brilean.com). One fix on restore: ScrollTrigger start/end use clamp(),
+  so the home contact heading reaches full brightness at the page end
+  (verified). Typewriter CSS ([data-typewriter]) and its noscript rule
+  removed. Same 5 blocks use it (home Positioning, Services preview
+  closing line, Who We Are teaser quote, contact heading, Who We Are bio).
+  Then (same day, user's pick): default switched to the letter scramble
+  (granularity "char" + scramble: letters brighten in shuffled order,
+  sharplink.com), on all 5 blocks; it was the Who We Are bio's look
+  before the typewriter. Verified: char mode, 0.3 start, scattered
+  brightness mid-scroll, contact heading reaches full at page end.
+  Lint: scroll-reveal-text.tsx and scramble-in-text.tsx now render JSX
+  instead of createElement, fixing the react-hooks/refs errors: the
+  project lints with 0 errors.
+
+- 2026-09-27: Home hero statement (components/home/hero.tsx), a mix the
+  user approved: h1 "Not everything that evolves is human." + subline
+  "Designed by hand. Accelerated by AI. Built to spec in Johannesburg."
+  Bottom left on the page column, white, 96px desktop / 44px phones.
+  Scrim: bottom 70%, black 80% -> 55% -> 0, sized from film-frame tests
+  (6 landscape + 6 portrait frames): headline >= 3.7:1, subline >= 8:1.
+  Entrance: rise + blur (.hero-statement, globals.css) waits for the
+  intro overlay: IntroLoader now sets html[data-intro="done"] as it
+  fades (gate script already sets "skip"). noscript + reduced motion
+  show it at once. h1 keeps sr-only "Mantis Studio: " prefix.
+
+- 2026-09-27: Privacy Policy copy: all dashes removed by request (3 em
+  dashes reworded to a colon / new sentences, "ad-retargeting" -> "ad
+  retargeting"). Meaning unchanged.
+
+## Discovered During Work
+- 2026-09-27 open items (session handoff):
+  - Services page overflows at phone width (389px content on a 375px
+    screen). Pre-existing.
+  - Two green lightboxes back to back (home Who We Are box, then the
+    footer machine). Accepted for now; may revisit.
+  - Small choices still open: nav fill at Tux's exact 0.4 instead of 0.72
+    (white text would be hard to read over light sections); How We Work
+    intro in full black (typewriter since reverted, moot); fade out the "Tap the
+    light" hint after the first tap.
+- Pre-existing lint errors (not from the palette change):
+  `components/about/lottie-icon.tsx` (setState inside an effect),
+  `components/scramble-in-text.tsx` and `components/scroll-reveal-text.tsx`
+  (refs read during render).
+  - 2026-09-25: Spider removed everywhere by request (footer-spider.tsx, public/footer-spider.mp4 + poster deleted; footer text shadow and .footer-link_dup text-shadow override removed with it). Prompts remain in docs/machine-prompts.md.
+  - 2026-09-25: PALETTE SWITCH to the user's 'Attachment 3': White Edgar #EDEDED, Eerie Black #161616, Deep Slate Green #0D231C, Energos lime #BDEA42 (+ lime-ink #45600B, lime-ring #69891C, mist/mist-edge tints, --void #000). Tokens red->lime, stone->mist across src; contrast rules documented in globals.css. Server render still red-lit: server design is being redone (no prompts yet, per user).
+  - 2026-09-25 (later): PALETTE SWITCH again, to the user's green sheet: Black #1E1E1E, Off-white #F7F1ED, Confianca #53B154 (--brand), Crescimento #012F22 (--deep), Plenitude #418F55 (--brand-ring; sheet mislabels it #53B154). Tokens are now palette-neutral (brand/deep/mist); contrast rules in globals.css.

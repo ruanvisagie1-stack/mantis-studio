@@ -9,12 +9,29 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
-  --font-mono-nav: var(--font-mono-nav);
+  /* The nav shares the site mono (Fragment Mono) since 2026-09-27; the
+     separate nav face (Geist Mono) was dropped to cut a font family. */
+  --font-mono-nav: var(--font-mono);
   --font-display: var(--font-sans);
-  --color-panel: var(--panel);
   --color-hero: var(--hero);
-  --color-teal: var(--teal);
-  --color-feldgrau: var(--feldgrau);
+  /* Real white/black; the palette's off-white and near-black have
+     their own names so `white` never silently means #F7F1ED again. */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-off-white: var(--off-white);
+  --color-near-black: var(--near-black);
+  --color-black-700: var(--black-700);
+  --color-deep: var(--deep);
+  --color-brand: var(--brand);
+  --color-brand-800: var(--brand-800);
+  --color-brand-700: var(--brand-700);
+  --color-brand-600: var(--brand-600);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-ring: var(--brand-ring);
+  --color-terracotta: var(--terracotta);
+  --color-void: var(--void);
+  --color-mist: var(--mist);
+  --color-mist-edge: var(--mist-edge);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -54,100 +71,102 @@
 }
 
 /*
-  MANTIS.STUDIO's fourth palette pass (2026-09-18): user supplied a
-  finished brand palette (Charleston Green, Metallic Seaweed + a darker
-  shade, Azure, Ash Grey, Morning Green, Feldgrau, plus a White→Grey-03
-  neutral ramp) and asked to map it onto the existing section-role system
-  from the third pass (hero / white body / footer / accent). Reviewed via
-  WCAG luminance math before assigning roles — see the two real findings
-  below — rather than guessing from swatches alone.
+  Palette (2026-09-25, second switch that day; replaces "Attachment 3"):
+    Black         #1E1E1E  all text, primary buttons, dark bands
+    Off-white     #F7F1ED  page and card background, text on dark
+    Confianca     #53B154  --brand, the one accent: CTA fills, pills,
+                           dots, hovers, labels and glows on dark
+    Crescimento   #012F22  --deep, brand dark: dark spec plates, icon
+                           chips, and (as tints) the light surfaces
+    Plenitude     #418F55  --brand-ring: focus rings and mid-green lines
+                           (the sheet labels it #53B154 by mistake; the
+                           swatch itself samples as #418F55)
+  Token names are palette-neutral (brand / deep / mist), so a future
+  palette only changes the values here. Tailwind's own `white` and
+  `black` point at these, so every text-off-white / bg-near-black follows.
+  Derived tokens:
+    --brand-800/700/600  Confianca mixed with Off-white (90/70/50%), for
+                         glows and cable liquids on dark.
+    --brand-ink #276941  Confianca darkened for small text and thin
+                         graphics on light surfaces.
+    --mist               Off-white tinted 10% with Crescimento: hero
+                         bands and light spec plate fills.
+    --mist-edge          55% Crescimento: outlines and seams on light.
+  The machine band and every page's closing section stay pure #000000
+  (--void) for now, to match the current server render; they follow the
+  new server design when it lands.
 
-  - `--foreground` (all text): Charleston Green `#192021`, replacing the
-    old near-black `#262626`. 16.6:1 on white, 9.7:1 on Ash Grey, 6:1 on
-    Morning Green — excellent everywhere, minimal visual shift from the
-    prior near-black.
-  - `--hero`: Azure `#E4EFEE`, replacing Light Gray `#E6E6E4` — a cooler,
-    slightly more premium-feeling light tint for hero sections only.
-  - `--background`: unchanged, White `#FFFFFF` — the "in-between" section
-    default.
-  - `--panel` (fill-scale accents — buttons, the Customized services card,
-    highlight cards; always paired with dark `--foreground` text on top,
-    NEVER used as a text/stroke color itself): Morning Green `#87A290`,
-    replacing the pale-yellow-green `#F0FA82`. 6:1 with Charleston Green
-    text.
-  - `--teal` (NEW token, text/stroke-scale accents AND the footer fill):
-    Metallic Seaweed's own darker shade `#376C77` (from the supplied
-    swatch strip, not the lighter `#41818E` "hero" swatch). Finding: the
-    lighter `#41818E` only gives white text 4.4:1 (fails strict AA body
-    text, fine for large/bold only), while the darker `#376C77` hits
-    5.9:1 either direction (white-on-teal for the footer, teal-on-white
-    for small accents) — so ONE teal shade now covers both roles cleanly,
-    unlike the `--panel`/`--teal` split being forced by contrast, not
-    preference. `--panel` (Morning Green, ~2.8:1 on white) is NOT legible
-    as a small text/stroke color — that's exactly why this split exists:
-    `--teal` covers the "Mantis.Studio" logo period, kicker hover-links,
-    the How We Work status dot, and the About Values reveal icon (all
-    previously `--panel`/`text-panel`), plus the footer background itself
-    (previously `--panel`/`bg-panel`) — with the footer's own text classes
-    flipped from `text-foreground/*` to `text-background/*` (white) since
-    Charleston Green on teal is only 3.75:1, below AA for small text.
-  - `--card`/`--popover`/`--secondary`/`--muted`/`--sidebar`/
-    `--sidebar-accent` (shadcn tokens, none rendered directly anywhere):
-    Ash Grey `#BCC9C1` — a literal "card surface" tone distinct from the
-    `--panel` fill-accent role, kept in sync for internal consistency.
-  - `--primary`/`--ring`/`--chart-1`/`--chart-4`/`--sidebar-primary`/
-    `--sidebar-ring`: repointed to `--teal` (the flagship/primary brand
-    statement color) rather than `--panel`.
-  - `--border`/`--input`/`--sidebar-border`/`--muted-foreground`: still
-    derived via `color-mix` from `--foreground`, just against the new
-    Charleston Green base instead of the old charcoal.
-  - `--feldgrau` (NEW token, added for the About Values reveal text):
-    Feldgrau `#43564B`, a dark olive green. `--panel` (Morning Green,
-    ~2.8:1 on white) was the obvious first choice for "a green from the
-    palette" but fails AA for body text at this size; Feldgrau is dark
-    enough to read clearly while still landing as a distinct green next
-    to `--teal`'s blue-green. Grey 01-03 remain unused (borders/muted
-    text already work via `--foreground` opacity classes throughout
-    components).
+  Contrast (WCAG), which decides the roles:
+    - Black on Off-white 14.9:1; on Mist 12.3:1.
+    - Confianca on Black 6.2:1 and on #000 7.8:1: green text, icons and
+      labels are fine on dark.
+    - Confianca on Off-white is 2.4:1, so on light surfaces it is a FILL
+      only (buttons, pills, chips) with Black text on it (6.2:1; white
+      text on it is only 2.4:1, never use it), not text, icons or thin
+      lines. Small text / thin graphics on light use --brand-ink (5.9:1
+      on Off-white, 4.9:1 on Mist).
+    - Mist on Off-white is 1.2:1, so Mist surfaces need an outline:
+      --mist-edge (3.5:1 against Off-white).
+    - Crescimento on Off-white 13.1:1 (either way round); Confianca on
+      Crescimento 5.4:1.
 */
 :root {
-  --background: #ffffff;
-  --hero: #e4efee;
-  --foreground: #192021;
-  --card: #bcc9c1;
-  --card-foreground: #192021;
-  --popover: #bcc9c1;
-  --popover-foreground: #192021;
-  --primary: #376c77;
-  --primary-foreground: #ffffff;
-  --secondary: #bcc9c1;
-  --secondary-foreground: #192021;
-  --muted: #bcc9c1;
-  --muted-foreground: color-mix(in oklab, #192021 65%, transparent);
-  --accent: #87a290;
-  --accent-foreground: #192021;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: color-mix(in oklab, #192021 14%, transparent);
-  --input: color-mix(in oklab, #192021 14%, transparent);
-  --ring: #376c77;
-  --chart-1: #376c77;
-  --chart-2: #192021;
-  --chart-3: #87a290;
-  --chart-4: color-mix(in oklab, #376c77 60%, transparent);
-  --chart-5: color-mix(in oklab, #192021 40%, transparent);
-  --radius: 0.5rem;
-  --sidebar: #bcc9c1;
-  --sidebar-foreground: #192021;
-  --sidebar-primary: #376c77;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #bcc9c1;
-  --sidebar-accent-foreground: #192021;
-  --sidebar-border: color-mix(in oklab, #192021 14%, transparent);
-  --sidebar-ring: #376c77;
+  --off-white: #f7f1ed;
+  --near-black: #1e1e1e;
+  --black-700: color-mix(in srgb, var(--near-black) 67%, var(--off-white));
+  --deep: #012f22;
+  --brand: #53b154;
+  --brand-800: color-mix(in srgb, var(--brand) 90%, var(--off-white));
+  --brand-700: color-mix(in srgb, var(--brand) 70%, var(--off-white));
+  --brand-600: color-mix(in srgb, var(--brand) 50%, var(--off-white));
+  --brand-ink: #276941;
+  /* Focus rings: Plenitude, one colour that shows on light and dark
+     alike (3.5:1 on Off-white, 4.2:1 on Black, 5.3:1 on #000). */
+  --brand-ring: #418f55;
+  /* Deep terracotta: a single warm accent, used only for the Who We Are
+     Our Values hover (components/about/values-list.tsx). 4.9:1 on the
+     off-white. Not a second brand accent: keep it to that one moment. */
+  --terracotta: #b0492a;
+  --mist: color-mix(in srgb, var(--deep) 10%, var(--off-white));
+  --mist-edge: color-mix(in srgb, var(--deep) 55%, var(--off-white));
+  --void: #000000;
 
-  --panel: #87a290;
-  --teal: #376c77;
-  --feldgrau: #43564b;
+  --background: var(--off-white);
+  /* Hero bands: Mist (a light Crescimento tint), so the page opens on
+     the brand green and Off-white stays the main body colour. The
+     floating nav pill is light glass, so heroes must stay light. */
+  --hero: var(--mist);
+  --foreground: var(--near-black);
+  --card: var(--off-white);
+  --card-foreground: var(--near-black);
+  --popover: var(--off-white);
+  --popover-foreground: var(--near-black);
+  --primary: var(--near-black);
+  --primary-foreground: var(--off-white);
+  --secondary: var(--mist);
+  --secondary-foreground: var(--near-black);
+  --muted: var(--mist);
+  --muted-foreground: color-mix(in oklab, var(--near-black) 65%, transparent);
+  --accent: var(--brand);
+  --accent-foreground: var(--near-black);
+  --destructive: var(--brand-ink);
+  --border: color-mix(in oklab, var(--near-black) 14%, transparent);
+  --input: color-mix(in oklab, var(--near-black) 14%, transparent);
+  --ring: var(--brand-ring);
+  --chart-1: var(--brand);
+  --chart-2: var(--near-black);
+  --chart-3: var(--mist);
+  --chart-4: var(--mist-edge);
+  --chart-5: var(--deep);
+  --radius: 0.5rem;
+  --sidebar: var(--off-white);
+  --sidebar-foreground: var(--near-black);
+  --sidebar-primary: var(--near-black);
+  --sidebar-primary-foreground: var(--off-white);
+  --sidebar-accent: var(--mist);
+  --sidebar-accent-foreground: var(--near-black);
+  --sidebar-border: color-mix(in oklab, var(--near-black) 14%, transparent);
+  --sidebar-ring: var(--brand-ring);
 }
 
 @layer base {
@@ -159,6 +178,21 @@
   }
   html {
     @apply font-sans;
+    /* Tap feedback comes from each control's own hover/active states, so
+       the grey WebKit tap flash is switched off deliberately. */
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* No double-tap-to-zoom delay on controls (pinch zoom still works). */
+  a,
+  button,
+  [role="button"],
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+  /* Anchor targets land below the fixed nav (15px + 59px bar). */
+  [id] {
+    scroll-margin-top: 5.5rem;
   }
 }
 
@@ -170,8 +204,8 @@
    reads as "flipping" to an inverted color instead of just gaining a
    background. Two-timing (slower on the way in, snappier out) and the
    scale dip on the live label are both carried over from their CSS.
-   Mantis-specific: adapted to the footer's own teal-on-white pairing
-   (white box, teal label) instead of their light-gray/near-black one. */
+   Mantis-specific: adapted to the footer's own pairing (white box,
+   brand-ink label) instead of their light-gray/near-black one. */
 .footer-link {
   --sweep-ease: cubic-bezier(0.675, 0.15, 0.1, 1);
   --sweep-in: 0.425s;
@@ -213,7 +247,7 @@
   display: inline-block;
   padding-inline: 0.4em;
   pointer-events: none;
-  color: var(--teal);
+  color: var(--brand-ink);
   scale: 0.85;
   clip-path: polygon(0% 50%, 100% 50%, 100% 50%, 0% 50%);
   transition:
@@ -231,6 +265,282 @@
   .footer-link_label,
   .footer-link_dup {
     transition: none;
+  }
+}
+
+/* Idle float for the services LayerStack diamonds, read directly off
+   layer-composition.framer.website's own `ssBob` keyframe (0 to -7px,
+   ease-in-out). Duration/delay per layer are set via --bob-duration/
+   --bob-delay inline custom properties so each layer drifts slightly out
+   of phase with the others, matching the reference's staggered timing. */
+@keyframes layer-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.layer-bob {
+  animation: layer-bob var(--bob-duration, 4s) ease-in-out var(--bob-delay, 0s) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .layer-bob {
+    animation: none;
+  }
+}
+
+/* Touch targets: .tap-target grows a control's hit area to at least
+   44x44px with an invisible ::after, without changing its look or layout.
+   The element must be positioned (add `relative` unless it already is).
+   In the components layer so utilities (e.g. xl:absolute) still win. */
+@layer components {
+  .tap-target::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Skip link (app/layout.tsx): the first Tab stop on every page. Parked
+   above the viewport until focused, then drops in at the top left over
+   the nav. Plain CSS so its focus rule can't lose to utility ordering. */
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transform: translateY(calc(-100% - 2rem));
+}
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid var(--brand-ring);
+  outline-offset: 2px;
+}
+
+/* Home hero statement (components/home/hero.tsx): hidden until the intro
+   overlay leaves (IntroLoader sets html[data-intro="done"]) or was skipped
+   (the head gate sets "skip"), then each [data-reveal] line rises in from
+   a soft blur, staggered by --d. Reduced motion: shown at once; no JS:
+   the noscript rule in app/layout.tsx shows it. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-statement [data-reveal] {
+    opacity: 0;
+  }
+  html[data-intro="skip"] .hero-statement [data-reveal],
+  html[data-intro="done"] .hero-statement [data-reveal] {
+    animation: hero-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Also Available field graphics (components/services/field-graphics.tsx).
+   Static by default; hovering the card (.group) turns the Build ring,
+   pulls the inspection ticks toward their point and sweeps the audit
+   scan across the clauses. */
+.field-spin {
+  animation: field-spin 24s linear infinite paused;
+}
+.group:hover .field-spin {
+  animation-play-state: running;
+}
+@keyframes field-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.field-converge {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .field-converge {
+  transform: translate(var(--tx), var(--ty));
+}
+.field-scan {
+  opacity: 0;
+}
+.group:hover .field-scan {
+  animation: field-scan 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes field-scan {
+  0% {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  12% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(290px);
+  }
+}
+.group:hover .field-ripple {
+  animation: field-ripple 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes field-ripple {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .field-ripple,
+  .field-spin,
+  .group:hover .field-scan {
+    animation: none;
+  }
+  .field-converge {
+    transition: none;
+  }
+}
+
+/* Services "Switch it on" statement (components/services/switch-on.tsx):
+   rises in from a soft blur as the mantis's eyes light. */
+.statement-in {
+  animation: statement-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes statement-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .statement-in {
+    animation: none;
+  }
+}
+
+/* Soft bloom behind the About Values Lottie icons, matching the glow
+   visible around boonglobal.io's own icons on their dark cards — a
+   layered drop-shadow in the icon's own currentColor rather than a
+   fixed color, so it tracks whatever accent the icon is drawn in.
+   (An earlier pass animated these icons with CSS scale/translate;
+   replaced by real Lottie playback — see lottie-icon.tsx and
+   scripts/gen-lottie-icons.py — so only the glow filter remains here.) */
+.orbit-glow {
+  filter:
+    drop-shadow(0 0 3px color-mix(in oklab, currentColor 70%, transparent))
+    drop-shadow(0 0 10px color-mix(in oklab, currentColor 45%, transparent));
+}
+
+
+/* Cable hosts: when a page has cables, every section / footer / bay gets
+   its own stacking context so the cable layer (z-index -10 inside it)
+   sits above the host's background but under all of its content. */
+[data-cables="on"] :is(main > section, footer, [data-cable-host]) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Page cable system (components/cables/cable-harness.tsx): liquid slugs
+   flow along each tube toward the machine. --flow is set per tube to one
+   full dash cycle, so the loop is seamless. */
+@keyframes cable-flow {
+  to {
+    stroke-dashoffset: var(--flow);
+  }
+}
+.cable-flow {
+  animation: cable-flow 8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cable-flow {
+    animation: none;
+  }
+}
+
+/* Intro loader (components/intro-loader.tsx). The gate script in
+   app/layout.tsx sets data-intro="skip" before first paint once the intro
+   has played this session or under reduced motion, so it never flashes. */
+html[data-intro="skip"] .intro-loader {
+  display: none;
+}
+
+/* Toolkit lightbox (components/about/toolkit-lightbox.tsx): the face's
+   light dips like a stuttering tube while the screen changes. One dip per
+   change (WCAG 2.3.1); the small wobble stays dark, it never returns to
+   full brightness mid-dip. */
+@keyframes lightbox-flicker {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.78;
+  }
+  30% {
+    opacity: 0.64;
+  }
+  42% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.lightbox-flicker {
+  animation: lightbox-flicker 480ms ease-out both;
+}
+
+/* The home Who We Are hint's arrow (components/home/role-lightbox.tsx):
+   a slow nod toward the lightbox face. Still under reduced motion. */
+@keyframes hint-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hint-bob {
+    animation: hint-bob 1.6s ease-in-out infinite;
+  }
+}
+
+/* Liquid hero photos (components/liquid-image.tsx): grey from the first
+   paint on devices that get the effect, so the colour photo never flashes
+   before the WebGL layer takes over with the same grey. data-liquid="off"
+   (no WebGL) restores the colour. Touch and reduced motion keep colour. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .liquid-image:not([data-liquid="off"]) {
+    filter: grayscale(1);
   }
 }
 

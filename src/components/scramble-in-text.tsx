@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, Fragment, useEffect, useRef, type ElementType } from "react";
+import { Fragment, useEffect, useRef, type ElementType } from "react";
 import { gsap } from "@/lib/gsap";
 
 type ScrambleInTextProps = {
@@ -24,7 +24,11 @@ type ScrambleInTextProps = {
 // ScrollTrigger's `once: true` and doesn't reverse on scroll-up — matching
 // how sharplink.com's own hero plays its decode once on load and doesn't
 // re-trigger per scroll direction.
-export function ScrambleInText({ text, as: Tag = "span", className }: ScrambleInTextProps) {
+export function ScrambleInText({
+  text,
+  as: Tag = "span",
+  className,
+}: ScrambleInTextProps) {
   const containerRef = useRef<HTMLElement>(null);
   const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const words = text.split(" ");
@@ -32,7 +36,9 @@ export function ScrambleInText({ text, as: Tag = "span", className }: ScrambleIn
 
   useEffect(() => {
     const container = containerRef.current;
-    const letterEls = letterRefs.current.filter((l): l is HTMLSpanElement => !!l);
+    const letterEls = letterRefs.current.filter(
+      (l): l is HTMLSpanElement => !!l,
+    );
     if (!container || letterEls.length !== letterCount) return;
 
     const mm = gsap.matchMedia();
@@ -63,33 +69,35 @@ export function ScrambleInText({ text, as: Tag = "span", className }: ScrambleIn
 
   let index = 0;
 
-  return createElement(
-    Tag,
-    { ref: containerRef, className, "aria-label": text },
-    words.map((word, wordIndex) => (
-      <Fragment key={wordIndex}>
-        {/* See scroll-reveal-text.tsx: adjacent inline-block spans are still
+  // JSX (not createElement) so the ref is passed as a prop, which the
+  // react-hooks/refs lint rule accepts; same element, same output.
+  return (
+    <Tag ref={containerRef} className={className} aria-label={text}>
+      {words.map((word, wordIndex) => (
+        <Fragment key={wordIndex}>
+          {/* See scroll-reveal-text.tsx: adjacent inline-block spans are still
             valid line-break points with no whitespace between them, so this
             wrapper keeps each char-split word atomic. */}
-        <span className="inline-block">
-          {word.split("").map((letter) => {
-            const i = index++;
-            return (
-              <span
-                key={i}
-                aria-hidden="true"
-                ref={(el) => {
-                  letterRefs.current[i] = el;
-                }}
-                className="inline-block"
-              >
-                {letter}
-              </span>
-            );
-          })}
-        </span>
-        {wordIndex < words.length - 1 ? " " : ""}
-      </Fragment>
-    ))
+          <span className="inline-block">
+            {word.split("").map((letter) => {
+              const i = index++;
+              return (
+                <span
+                  key={i}
+                  aria-hidden="true"
+                  ref={(el) => {
+                    letterRefs.current[i] = el;
+                  }}
+                  className="inline-block"
+                >
+                  {letter}
+                </span>
+              );
+            })}
+          </span>
+          {wordIndex < words.length - 1 ? " " : ""}
+        </Fragment>
+      ))}
+    </Tag>
   );
 }
