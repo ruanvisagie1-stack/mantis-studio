@@ -55,13 +55,15 @@ So I started Mantis Studio. Every project begins with research and a clear brief
 
 This isn't just a career switch. It's a passion for design and creativity, and a commitment to keep evolving and pushing myself to be better.
 
-The film above is that idea in 29 seconds, made with AI:
+The film above is that idea in 29 seconds, a collaboration between my creative direction and these AI tools:
 • Stills: Nano Banana Pro
 • Motion: Seedance 2.0 on Higgsfield
 • Narration: Seed Audio
 • Sound design, edit and captions: built with Claude Code
 
 Today I design and build websites, digital products, agentic experiences and 3D visuals, from Johannesburg, South Africa, for clients anywhere.
+
+Explore the new Mantis Studio website: www.mantisstudio.co.za
 
 #WebDesign #ProductDesign #UXDesign #DesignStudio #SouthAfrica #AIVideo
 ```
