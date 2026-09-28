@@ -11,6 +11,10 @@ type ScrambleLinkProps = {
   onClick?: MouseEventHandler<HTMLAnchorElement>;
   /** Render a plain downloadable <a> instead of a Next.js <Link> — for file downloads, not page navigation. */
   download?: boolean | string;
+  /** Off-site link: plain <a> opening in a new tab (mailto: links are plain <a> too). */
+  external?: boolean;
+  /** Marks the link as the current page (aria-current="page"). */
+  current?: boolean;
 };
 
 // Scrambles to random characters then decodes back to the real label —
@@ -23,6 +27,8 @@ export function ScrambleLink({
   className,
   onClick,
   download,
+  external,
+  current,
 }: ScrambleLinkProps) {
   const textRef = useRef<HTMLSpanElement>(null);
 
@@ -44,11 +50,13 @@ export function ScrambleLink({
     });
   };
 
-  if (download) {
+  if (download || external || href.startsWith("mailto:")) {
     return (
       <a
         href={href}
         download={download}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noreferrer" : undefined}
         className={className}
         onClick={onClick}
         onMouseEnter={scramble}
@@ -62,6 +70,7 @@ export function ScrambleLink({
   return (
     <Link
       href={href}
+      aria-current={current ? "page" : undefined}
       className={className}
       onClick={onClick}
       onMouseEnter={scramble}

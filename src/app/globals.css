@@ -334,6 +334,21 @@
   outline-offset: 2px;
 }
 
+/* Nav dropdown (components/site-nav-menu.tsx): drops in from just under
+   the bar's right end. Reduced motion: appears at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-drop {
+    transform-origin: top right;
+    animation: nav-drop 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes nav-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
 /* Home hero statement (components/home/hero.tsx): hidden until the intro
    overlay leaves (IntroLoader sets html[data-intro="done"]) or was skipped
    (the head gate sets "skip"), then each [data-reveal] line rises in from
