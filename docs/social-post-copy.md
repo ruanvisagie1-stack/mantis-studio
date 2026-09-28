@@ -1,126 +1,117 @@
-# "Specimen" social posts: copy (rev 2, 2026-09-28)
+# Mantis Studio social captions (rev 3, 2026-09-28)
 
-Post copy for the hero film social cut (`hero-film/export/social-*-final.mp4`).
-Voiceover as locked in `docs/hero-film-prompts.md`: "The mantis doesn't rush.
-It watches. It studies. It waits. And when it moves, it doesn't miss. That's
-how we design. Mantis Studio."
+Rev 3: fresh caption ideas that stand on their own; none of them refer to the
+film. Three directions per platform; pick one each, or mix lines. Facts come
+from docs/PRODUCT.md and src/lib/content.ts.
 
-Rev 2: sharper hooks, one idea per platform, a question to drive comments,
-"link in bio" on Instagram (caption links aren't clickable there), and a
-LinkedIn story that ties the film to Ruan's QA/QC years.
+## Instagram
 
-Posting plan: 9:16 as an Instagram Reel, 4:5 in the Instagram and LinkedIn
-feeds, 16:9 for YouTube and the website.
-
-AI disclosure: the stills, motion and voice are AI-generated. Turn on
-Instagram's "AI info" label and tick YouTube's "altered or synthetic content"
-box.
-
-## Instagram Reel (9:16)
-
-Idea: the method in four words, plus a find-the-circles challenge that gets
-rewatches.
-
+### A. The introduction
 ```
-Most studios rush. We watch first. 🟢
+New studio. Old obsession with getting it right.
 
-Watch. Study. Wait. Strike.
-That's the whole method, and it's why the work lands the first time.
+Mantis Studio designs and builds websites, products and 3D visuals, one project at a time, from first sketch to final line of code.
 
-Every cut in this film passes through a circle. How many did you catch? 👁️
+Johannesburg-based. Working anywhere.
+Link in bio 🟢
 
-Web design · development · product · 3D
-Made in Johannesburg. Link in bio.
-
-#MantisStudio #WebDesign #CreativeDeveloper #MotionDesign #AIFilm #AIVideo #Higgsfield #UIUXDesign #ProductDesign #3DVisualization #JohannesburgDesign #SouthAfricanDesign
+#MantisStudio #WebDesign #WebDevelopment #ProductDesign #UIUXDesign #3DDesign #CreativeStudio #JohannesburgDesign #SouthAfricanDesign
 ```
 
-Cover frame: the green mantis portrait (shot 1). Pin a comment with the answer
-later ("10 circles: pupil, eye, sphere, well, magnifier, glass sphere, ring of
-lights, lamp, pixel, fingertip gap").
-
-## Instagram feed (4:5)
-
-Idea: precision as patience, with a question people can answer from their own
-work.
-
+### B. The point of view
 ```
-Precision isn't speed. It's patience, then one clean move.
+Your website gets judged before anyone reads a word.
 
-The mantis watches, studies and waits. When it moves, it doesn't miss. We build websites and products the same way: audit first, structure before surface, and nothing ships until it holds up.
+Pretty isn't enough. It has to feel considered: the spacing, the motion, the way it loads, the way it answers the question you came with.
 
-Be honest: what's the last launch you wish someone had slowed down on? 👇
+That's the part we obsess over.
 
-Mantis Studio · Johannesburg · Link in bio
-
-#MantisStudio #WebDesign #CreativeDeveloper #MotionDesign #AIFilm #UIUXDesign #ProductDesign #3DVisualization #JohannesburgDesign #SouthAfricanDesign
+#MantisStudio #WebDesign #UXDesign #InteractionDesign #MotionDesign #CreativeDeveloper #DesignStudio #JohannesburgDesign
 ```
 
-## LinkedIn (4:5, from Ruan's profile)
-
-Idea: the QA/QC career explains the line "it doesn't miss". The film keeps the
-old career out of the picture, but the post can tell it. The first two lines
-show before "…see more".
-
+### C. The one-liner
 ```
-For seven years I worked in quality control, where one missed detail meant a failed audit.
+Designed with patience. Built with precision. 🟢
 
-So when I made a film for my studio, I gave it one line to live by: "When it moves, it doesn't miss."
+Web · Product · UI/UX · 3D
+Link in bio.
 
-Specimen is 29 seconds and 12 shots, with one rule: every cut passes through a circle. A pupil, a lens, a well plate, a ring of light, the gap between two fingertips.
-
-How it was made:
-• Stills: Nano Banana Pro
-• Motion: Seedance 2.0 on Higgsfield
-• Voice: Seed Audio, isolated from its music bed with Demucs
-• Sound design, timing and captions: written in code with Claude Code, then tuned by ear
-
-The AI made the frames fast. The judgement was the slow part: six voice takes to find the right narrator, a one-second pause added after the first line so it could land, every sound timed to the motion in the frame.
-
-Watch. Study. Wait. Strike. It's how I design and build websites, products, agentic experiences and 3D.
-
-What's something you shipped that you'd slow down on if you did it again?
-
-#WebDesign #ProductDesign #AIDesign #CreativeTechnology #MotionDesign
+#MantisStudio #WebDesign #ProductDesign #UIUXDesign #3DVisualization #JohannesburgDesign
 ```
 
-Put the link to mantisstudio.co.za in the first comment, so the post itself
-stays a story.
+## LinkedIn
 
-## YouTube (16:9)
-
-Title (search terms first, under 70 characters):
+### A. The origin story
 ```
-Specimen | AI Short Film for Mantis Studio (Seedance 2.0)
+In 2020 I left a career in quality control to design websites.
+
+For seven years I was a QA/QC manager in energy and mining. I wrote test plans, documented processes, and ran ISO 9001 and ISO 3834 audits on a fabrication floor. The lesson that stuck: nothing ships until it holds up.
+
+It turns out that's also the best rule for design.
+
+Today that's how Mantis Studio works. Audit the goals before touching a pixel. Structure first, then surface. Check every piece before calling it finished.
+
+I design and build websites, digital products, agentic experiences and 3D visuals, from Johannesburg for clients anywhere.
+
+If you've got something that needs to be done properly, I'd like to hear about it.
+
+#WebDesign #ProductDesign #UXDesign #CareerChange #SouthAfrica
 ```
 
-Description:
+### B. The AI point of view
 ```
-The mantis doesn't rush. It watches. It studies. It waits. And when it moves, it doesn't miss. That's how we design.
+Everyone is adding AI to their product. Very few are designing the handoff.
 
-Specimen is a 29-second brand film for Mantis Studio, a Johannesburg design and development studio. Four acts, Observe, Experiment, Build and Connect, joined by one rule: every cut passes through a circle.
+When an AI agent acts on someone's behalf, the questions change. What did it do? Why? Can I stop it? Can I trust it next time?
 
-Made with
-Stills: Nano Banana Pro
-Motion: Seedance 2.0 on Higgsfield
-Voice: Seed Audio 1.0
-Sound design, edit and captions: Mantis Studio, built with Claude Code
+That's agentic experience design: trust, transparency and control, built into the interface instead of bolted on after launch.
 
-Contains AI-generated imagery and voice.
+It's one of the services I offer at Mantis Studio, alongside web design, development, product design and 3D.
 
-Work with the studio: https://www.mantisstudio.co.za
+What's the one thing an AI tool did that made you stop trusting it?
+
+#AgenticAI #UXDesign #ProductDesign #AI #DesignThinking
+```
+
+### C. The studio announcement
+```
+Mantis Studio is open for projects.
+
+A one-person design and development studio, which means the person who designs your site is the person who builds it. Nothing gets lost in the handover, because there isn't one.
+
+What I do:
+• Web design and development
+• Product and UI/UX design
+• Agentic experience design
+• 3D visuals
+
+Based in Johannesburg, working with clients anywhere. Link in the comments.
+
+#WebDesign #WebDevelopment #ProductDesign #Freelance #SouthAfrica
+```
+
+## YouTube
+
+### Title options
+```
+Mantis Studio | Design. Build. Precision.
+```
+```
+Mantis Studio | Web Design & Development Studio, Johannesburg
+```
+```
+Designed with patience. Built with precision. | Mantis Studio
+```
+
+### Description
+```
+Mantis Studio is a Johannesburg design and development studio. We design and build websites, digital products, agentic experiences and 3D visuals, one project at a time, from first sketch to final line of code.
+
+Designed with patience. Built with precision.
+
+Start a project: https://www.mantisstudio.co.za
 Instagram: https://www.instagram.com/mantis_studio_design/
+LinkedIn: https://www.linkedin.com/in/ruan-visagie-607045a3/
 
-#AIFilm #Seedance #BrandFilm
-```
-
-Tags: `AI short film, Seedance 2.0, Higgsfield, Nano Banana Pro, AI brand film, praying mantis, motion design, web design studio, Mantis Studio, Johannesburg`
-
-Optional: upload the 9:16 as a YouTube Short too, titled
-`It doesn't rush. It doesn't miss. #AIFilm #shorts`.
-
-## Alt text (Instagram and LinkedIn)
-
-```
-A 29-second film. A green praying mantis, an extreme close-up of its eye, a fossil, green drops in a lab plate, a lightbox and glass forms, hands finishing a circuit mantis, and two hands almost touching as a green spark jumps between them. A narrator says: "The mantis doesn't rush. It watches. It studies. It waits. And when it moves, it doesn't miss. That's how we design. Mantis Studio."
+#MantisStudio #WebDesign #CreativeStudio
 ```
