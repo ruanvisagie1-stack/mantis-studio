@@ -56,7 +56,7 @@ So I started Mantis Studio. Every project begins with research and a clear brief
 I didn't switch careers to slow down. I switched to build things I'm proud of, and to keep pushing myself to get better.
 
 The film below is that idea in 29 seconds, a collaboration between my creative direction and these AI tools:
-• Stills: Nano Banana Pro
+• Images and videos created: Nano Banana Pro
 • Motion: Seedance 2.0 on Higgsfield
 • Narration: Seed Audio
 • Sound design, edit and captions: built with Claude Code
