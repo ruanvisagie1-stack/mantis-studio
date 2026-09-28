@@ -10,6 +10,11 @@ export const studio = {
   },
 };
 
+/** WhatsApp chat link with a pre-filled enquiry (contact icons, nav menu). */
+export const whatsappHref = `https://wa.me/${studio.phoneHref.replace("+", "")}?text=${encodeURIComponent(
+  "Hi, I’d like to enquire about your services.",
+)}`;
+
 // Role nouns (what the person is), each backed by a service or credential
 // on the site, rather than a mix of roles and service names.
 export const positioningTags = [
