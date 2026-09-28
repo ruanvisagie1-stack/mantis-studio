@@ -41,6 +41,27 @@ Link in bio.
 
 ## LinkedIn
 
+### Final (user's version, 2026-09-28): post this one with the 4:5 film
+```
+In 2026, I left my career in quality control to build products, and to design and develop websites and applications.
+
+For 14 years I worked in QA/QC, later moving into management and running projects across energy, mining and fabrication. I wrote test plans, documented processes, solved problems in high-stakes situations, ran ISO 9001 and ISO 3834 compliance audits, and fixed systems that were broken.
+
+The lesson that stuck: a quality system doesn't slow the build down. It's the reason the build works.
+
+It turns out that's the best rule for design too.
+
+So I started Mantis Studio. Every project begins with research and a clear brief before a single pixel moves. Structure first, then surface. Every detail checked before it's called finished.
+
+This isn't just a career switch. It's a passion for design and creativity, and a commitment to keep evolving and pushing myself to be better.
+
+The film above is that idea in 29 seconds.
+
+Today I design and build websites, digital products, agentic experiences and 3D visuals, from Johannesburg, South Africa, for clients anywhere.
+
+#WebDesign #ProductDesign #UXDesign #DesignStudio #SouthAfrica
+```
+
 ### A. The origin story
 ```
 In 2020 I left a career in quality control to design websites.
