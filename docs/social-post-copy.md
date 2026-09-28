@@ -51,7 +51,7 @@ The lesson that stuck: a quality system doesn't slow the build down. It's the re
 
 It turns out that's the best rule for design too.
 
-So I started Mantis Studio. Every project begins with research and a clear brief before a single pixel moves. Structure first, then surface. Every detail checked before it's called finished.
+So I started Mantis Studio. Every project starts with listening, researching and defining the brief. The design follows. Structure first, then surface. Every detail checked before it's called finished.
 
 I didn't switch careers to slow down. I switched to build things I'm proud of, and to keep pushing myself to get better.
 
