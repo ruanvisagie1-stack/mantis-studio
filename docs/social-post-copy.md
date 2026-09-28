@@ -144,3 +144,20 @@ LinkedIn: https://www.linkedin.com/in/ruan-visagie-607045a3/
 
 #MantisStudio #WebDesign #CreativeStudio
 ```
+
+## Website showcase series (Instagram, 5 posts, 2026-09-28)
+
+Five 1080x1350 screen-recording posts of the site (browser frame for desktop,
+phone frame for mobile), 15-19s each, no audio. Recorded frame by frame from
+a local build, so every scroll and reveal is smooth at 30fps.
+
+| # | File | Page | Caption |
+|---|------|------|---------|
+| 01 | mantis-p1.mp4 | Home | First impressions, designed to last. The new mantisstudio.co.za is live. Link in bio. 🟢 |
+| 02 | mantis-p2.mp4 | Services | Six services. One set of hands. Web, product, UI/UX, agentic experiences and 3D, designed and built by the same person. |
+| 03 | mantis-p3.mp4 | Who We Are | The story behind the studio. 14 years of QA/QC, now applied to pixels instead of steel. |
+| 04 | mantis-p4.mp4 | Process & studio | Align. Design. Build. Support. Built to spec, down to the detail. |
+| 05 | mantis-p5.mp4 | Mobile | Just as sharp in your hand. Designed for every screen. |
+
+Hashtags for the series:
+`#MantisStudio #WebDesign #WebsiteLaunch #UIUXDesign #CreativeDeveloper #WebDevelopment #DesignStudio #JohannesburgDesign #SouthAfricanDesign`
