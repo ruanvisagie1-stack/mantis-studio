@@ -52,22 +52,41 @@ def mark_at(scale):
         _marks[key] = (m, sh)
     return _marks[key]
 
-# soft spotlight: a blurred, darkened disc behind the logo so it always reads
-spot = Image.new('L', (W, H), 0)
-ImageDraw.Draw(spot).ellipse((W / 2 - 430, H / 2 - 430, W / 2 + 430, H / 2 + 430), fill=255)
-spot = spot.filter(ImageFilter.GaussianBlur(150))
-def spotlight(frame):
-    quiet = ImageEnhance.Brightness(frame.filter(ImageFilter.GaussianBlur(10))).enhance(0.42)
-    return Image.composite(quiet, frame, spot)
-
 def with_logo(frame, inverted, scale=1.0):
-    color = JADE if inverted else OFF
-    m, sh = mark_at(scale)
+    m, _ = mark_at(scale)
+    if inverted:
+        color = JADE
+    else:   # off-white, except near-black on very light images so it never vanishes
+        box = frame.crop(((W - MW) // 2, (H - m.height) // 2, (W + MW) // 2, (H + m.height) // 2))
+        color = INK if np.asarray(box.convert('L').resize((40, 40))).mean() > 170 else OFF
     x, y = (W - m.width) // 2, (H - m.height) // 2
-    frame = spotlight(frame)
-    frame.paste(Image.new('RGB', m.size, (0, 0, 0)), (x, y + 10), sh)
+    frame = frame.copy()
     frame.paste(Image.new('RGB', m.size, color), (x, y), m)
     return frame
+
+# ---- revision 4 effects ----------------------------------------------------
+import numpy as np, random
+random.seed(4); np_rng = np.random.default_rng(4)
+def zoomed(im, z, dx=0, dy=0):
+    """Scale about the centre by z (>=1) with an optional pixel offset (shake)."""
+    if z == 1 and dx == 0 and dy == 0: return im
+    cw, ch = W / z, H / z
+    x0 = (W - cw) / 2 - dx / z; y0 = (H - ch) / 2 - dy / z
+    return im.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+def rgb_split(im, px):
+    if px < 1: return im
+    a = np.asarray(im); out = a.copy(); px = int(px)
+    out[:, px:, 0] = a[:, :-px, 0]; out[:, :-px, 2] = a[:, px:, 2]
+    return Image.fromarray(out)
+_grain = [np_rng.normal(0, 6, (H // 2, W // 2, 1)).astype(np.int16).repeat(2, 0).repeat(2, 1) for _ in range(6)]
+_gi = [0]
+def grain(im):
+    """Fine film grain from a small pool of patterns, changed every 2 frames."""
+    _gi[0] += 1
+    a = np.asarray(im).astype(np.int16) + _grain[(_gi[0] // 2) % len(_grain)]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+def flash(im, k):
+    return Image.blend(im, Image.new('RGB', (W, H), (255, 255, 255)), k) if k > 0 else im
 
 timeline = []  # (image number or None, inverted?, section)
 for n in REVEAL:                                   # 10 beats
@@ -97,10 +116,35 @@ p = subprocess.Popen([ff, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fm
                       '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16',
                       '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 import math
+starts = {}
 for i, (n, inv, sec) in enumerate(timeline):
-    pulse = 1 + 0.07 * math.exp(-(i % 15) / 3.0)   # punch-in on every beat
-    frame = end_card(inv) if n is None else with_logo(img(n)[1 if inv else 0], inv, pulse)
-    p.stdin.write(frame.tobytes())
+    starts.setdefault(sec, i)
+seg_start = 0
+for i, (n, inv, sec) in enumerate(timeline):
+    if i == 0 or timeline[i - 1][0] != n: seg_start = i
+    pulse = 1 + 0.07 * math.exp(-(i % 15) / 3.0)          # logo bounce on every beat
+    if n is None:
+        frame = end_card(inv)
+    else:
+        base = img(n)[1 if inv else 0]
+        z, dx, dy, split = 1.0, 0, 0, 0
+        if sec == 'reveal':                                  # zoom punch into each image
+            k = (i - seg_start) / 14
+            z = 1 + 0.09 * (1 - k) ** 2.2
+        elif sec == 'build':
+            z = 1.02
+            if i - starts['build'] < 8: split = 18 * (1 - (i - starts['build']) / 8)
+        elif sec == 'strobe':                                # shake + RGB split
+            d = i - starts['strobe']
+            z = 1.06
+            amp = 26 if d < 8 else 12
+            dx, dy = random.uniform(-amp, amp), random.uniform(-amp, amp)
+            split = (28 * (1 - d / 8) if d < 8 else 0) + (10 if inv else 0)
+        frame = rgb_split(zoomed(base, z, dx, dy), split)
+        frame = with_logo(frame, inv, pulse)
+        for s0 in (starts['build'], starts['strobe']):      # white flash at section changes
+            if 0 <= i - s0 < 3: frame = flash(frame, [0.85, 0.45, 0.15][i - s0])
+    p.stdin.write(grain(frame).tobytes())
 p.stdin.close(); p.wait()
 # cut list for syncing audio
 cuts, prev = [], None

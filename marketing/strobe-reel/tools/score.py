@@ -97,6 +97,24 @@ add(tink(note(81 + 12)), end_t + 0.05, 0.3); add(tink(note(76 + 12)), end_t + 0.
 sw = hp(rng.standard_normal(int(SR * 0.5)), 4000) * np.linspace(0, 1, int(SR * 0.5)) ** 3
 add(sw, end_t - 0.5, 0.25)
 
+# ---- revision 4 sound effects ------------------------------------------------
+def swish(d=0.22, f0=800, f1=5000):
+    n = int(SR * d); x = rng.standard_normal(n)
+    out = np.zeros(n); blk = 480
+    for i in range(0, n, blk):
+        fc = f0 + (f1 - f0) * (i / n)
+        out[i:i+blk] = hp(x[max(0, i-960):i+blk], fc)[-len(x[i:i+blk]):]
+    return out * np.sin(np.pi * np.linspace(0, 1, n)) ** 2
+# zoom punch: short swish into every reveal image
+for k, c in enumerate([c for c in cuts if c['section'] == 'reveal' and not c['inverted']]):
+    add(swish(0.18, 1500, 6000), c['t'] - 0.09, 0.10, 0.4 * (-1) ** k)
+# whoosh into the build + impact on the white flash
+add(swish(0.6, 300, 7000), build_t - 0.6, 0.30); add(kick(1.2), build_t, 0.6)
+add(hp(rng.standard_normal(int(SR * 0.4)), 3000) * env(int(SR * 0.4), 0.001, 0.12), build_t, 0.2)
+# glitch burst on the RGB-split drop
+for j in range(8):
+    add(blip(), strobe_t + j / 30, 0.14, 0.6 * (-1) ** j)
+
 mix = np.stack([L, R], 1)
 mix = np.tanh(mix * 1.4) / np.tanh(1.4)
 mix /= np.max(np.abs(mix)) / 0.89
