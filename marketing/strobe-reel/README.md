@@ -1,6 +1,6 @@
 # Strobe reel (Mantis Studio)
 
-A 6-8 second 9:16 Instagram Reel in the style of the reference the user
+A 15 second 9:16 Instagram Reel in the style of the reference the user
 shared on 2026-09-29: ~16 campaign stills flashed at 2 frames each, each
 followed by a 2-frame inverted copy, with the Mantis logomark fixed in
 the centre on a Difference blend, ending on the logo.
@@ -31,3 +31,14 @@ the centre on a Difference blend, ending on the logo.
 - **Composition:** subject centred (the logo sits on top in the edit), strong
   contrast, big flat colour areas so the Difference blend reads.
 - **No readable body text**, except short all-caps labels.
+
+## Timing (15 s, 30 fps, user asked for at least 15 s on 2026-09-29)
+
+| Section | Time | Per image |
+|---|---|---|
+| 1. Reveal | 0-5.0 s | 10 hero images, 12 frames + 3 inverted (0.5 s) |
+| 2. Build | 5.0-10.6 s | all 21 images, 5 frames + 3 inverted |
+| 3. Strobe | 10.6-13.4 s | all 21 images, 2 frames + 2 inverted |
+| 4. End card | 13.4-15.0 s | logo alone on black |
+
+Logo centred on a Difference blend throughout sections 1-3. Suits a ~120 BPM track.
