@@ -161,3 +161,24 @@ a local build, so every scroll and reveal is smooth at 30fps.
 
 Hashtags for the series:
 `#MantisStudio #WebDesign #WebsiteLaunch #UIUXDesign #CreativeDeveloper #WebDevelopment #DesignStudio #JohannesburgDesign #SouthAfricanDesign`
+
+## Strobe reel (Instagram Reel, 2026-09-29)
+
+File: `mantis-strobe-rev6.mp4` (17.5 s, 9:16, starts with a flashing warning card).
+Cover: `mantis-strobe-cover-stained-glass.jpg` (alternatives: eye, mantis strike).
+
+```
+⚠️ Flashing images
+
+Observe. Evolve. Strike. 🟢
+
+25 images, one idea: nature builds with precision, and so do we.
+Every frame designed, generated and edited in-house at Mantis Studio.
+
+Web · Product · UI/UX · 3D
+Link in bio.
+
+#MantisStudio #AIArt #AIFilm #MotionDesign #CreativeDirection #WebDesign #DesignStudio #PrayingMantis #NanoBananaPro #Higgsfield #JohannesburgDesign #SouthAfricanDesign
+```
+
+Turn on the "AI info" label: the images are AI-generated. Keep "Also share to feed" on.
