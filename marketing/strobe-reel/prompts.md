@@ -1,7 +1,7 @@
 # Strobe reel: Nano Banana Pro prompts (2026-09-29)
 
 Settings for every image: Nano Banana Pro, 9:16, attach the matching
-reference image. Save the result as the number shown (01.png ... 16.png)
+reference image. Save the result as the number shown (01.png ... 21.png)
 and put it in `marketing/strobe-reel/images/`.
 
 Palette: jade green #53B154, deep green #012F22, black #1E1E1E, off-white #F7F1ED.
@@ -53,3 +53,18 @@ Hyper-realistic studio fashion portrait of a young man, head and shoulders, faci
 
 ## 16: Quilled mantis anatomy
 Hyper-realistic macro photograph of a paper-quilling artwork: a sagittal cross-section of a praying mantis head and upper thorax, shown in side profile facing left, vertical 9:16, subject centred against a pure black background. The entire anatomy is built from thousands of tightly rolled and coiled paper strips standing on edge: the large compound eye as a dome of tiny concentric paper coils, the brain and nerve cord as flowing ribbons of folded strips, the mandibles and mouthparts as layered crescents, the muscles of the neck and raptorial foreleg as long parallel bands of paper, and the exoskeleton outlined by a crisp double border of rolled paper. Palette limited to jade green (#53B154), deep bottle green (#012F22), soft mint, cream, off-white (#F7F1ED) and a touch of warm gold, with honeycomb-like paper-coil fill textures in the thorax. Lighting: soft raking light from the upper left, revealing the depth and edges of every paper coil, gentle shadows between the strips, 100mm macro sharpness, museum art-photography quality. No text, no watermark, no red or pink flesh tones.
+
+## 17: Coded deep-sea creature
+Hyper-realistic macro photograph of a translucent deep-sea creature like a spiny sea slug, oriented vertically with its head at the top, vertical 9:16, centred against a pure black background. Its glassy, semi-transparent body branches into many long tapering spines and tendrils with fine hair-like tips, curving outward symmetrically. Running down the centre of its body, as if written into its tissue, are dense rows of tiny glowing monospace code characters in pale jade green, too small to read. Faint bioluminescent veins in jade green (#53B154) and deep green (#012F22) trace through the spines, with a few warm-white speckles. Lighting: dark-field microscope illumination, edges of the body glowing softly against the black, extreme detail, fine grain, scientific-imaging meets digital art. No readable words, no orange, no watermark.
+
+## 18: Pixel mantis panel
+Hyper-realistic photograph of a contemporary art object hanging on a clean off-white gallery wall (#F7F1ED), seen in a three-quarter angle, vertical 9:16, object centred. A thick clear acrylic block made of hundreds of small square acid-green (#53B154) pixel tiles sits proud of a printed photograph of dark jungle foliage behind it; the pixels form a bold, low-resolution pixelated image of a praying mantis head and raised forelegs in deep green and black, with some tiles left clear so the foliage print shows through. Crisp shadow of the block on the wall, subtle reflections along the acrylic edges. Lighting: soft even gallery light from the upper left, clean minimal museum photography, fine grain. No text, no watermark, no purple.
+
+## 19: Jewel case archive
+Hyper-realistic top-down flat-lay photograph of a grid of clear plastic CD jewel cases on a pure black background, vertical 9:16, filling the frame in neat rows with a few gaps left empty. Each case holds a translucent disc printed with a different green-toned image: four-leaf clover, a field of white daisies, green stained glass, a DNA double helix, dense clover leaves, a praying mantis silhouette, a circuit board, a monstera leaf shadow. Palette limited to jade green (#53B154), deep green (#012F22), off-white and clear plastic. Lighting: soft even overhead light with crisp reflections on the plastic cases and disc hubs, high-resolution product scan look, fine grain. No animals other than the mantis, no text, no watermark.
+
+## 20: Resin ink macro
+Hyper-realistic extreme macro photograph of the domed edge of a glossy clear resin form on a white surface, vertical 9:16. Along the top edge of the dome, a thick band of translucent jade green (#53B154) deepening to bottle green (#012F22), with four small round cells embedded in it like eyes, each holding a pale off-white core with tiny bubbles. Below the edge, smoky swirls of dark green-black ink billow and curl through milky off-white resin (#F7F1ED) like smoke frozen in glass. Lighting: bright soft studio light from above, wet glossy highlights on the dome, very shallow depth of field, fine grain, luxury materials photography. No text, no brown or orange tones, no watermark.
+
+## 21: Holographic mantis poster
+Graphic poster illustration of a praying mantis head and raised foreleg in three-quarter view, vertical 9:16, head centred, on a pure black background. The head and body are rendered in glossy black chrome with sculpted exoskeleton plates and fine hairs, lit by a cool rim light. The huge compound eyes and the edges of the foreleg are holographic and iridescent, shifting through jade green (#53B154), mint, pale silver and a hint of soft violet, with a fine visible halftone dot pattern. A thin column of tiny, unreadable poster typography and a small barcode runs vertically along the left edge. Print-poster texture with subtle grain and slight misregistration, high-contrast, editorial streetwear aesthetic. No readable words, no watermark.
