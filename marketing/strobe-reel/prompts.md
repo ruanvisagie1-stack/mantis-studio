@@ -1,7 +1,7 @@
 # Strobe reel: Nano Banana Pro prompts (2026-09-29)
 
 Settings for every image: Nano Banana Pro, 9:16, attach the matching
-reference image. Save the result as the number shown (01.png ... 21.png)
+reference image. Save the result as the number shown (01.png ... 26.png)
 and put it in `marketing/strobe-reel/images/`.
 
 Palette: jade green #53B154, deep green #012F22, black #1E1E1E, off-white #F7F1ED.
@@ -68,3 +68,18 @@ Hyper-realistic extreme macro photograph of the domed edge of a glossy clear res
 
 ## 21: Holographic mantis poster
 Graphic poster illustration of a praying mantis head and raised foreleg in three-quarter view, vertical 9:16, head centred, on a pure black background. The head and body are rendered in glossy black chrome with sculpted exoskeleton plates and fine hairs, lit by a cool rim light. The huge compound eyes and the edges of the foreleg are holographic and iridescent, shifting through jade green (#53B154), mint, pale silver and a hint of soft violet, with a fine visible halftone dot pattern. A thin column of tiny, unreadable poster typography and a small barcode runs vertically along the left edge. Print-poster texture with subtle grain and slight misregistration, high-contrast, editorial streetwear aesthetic. No readable words, no watermark.
+
+## 22: The crowning
+Baroque oil painting in the style of the 17th-century Italian masters, vertical 9:16, dramatic chiaroscuro on a near-black background. Two elegant human hands, softly lit, lower an ornate antique gold crown with scrolled points and small pearls onto the head of a large jade-green praying mantis (#53B154), which sits upright in the lower half of the frame, its huge compound eyes lowered calmly. The crown's central jewel is a single deep emerald (#012F22) instead of a ruby. Visible brushwork, cracked varnish, warm candlelit highlights on the gold and the mantis's glossy head, deep shadow everywhere else. Museum masterpiece quality, crown centred in the upper half. No text, no signature, no watermark.
+
+## 23: Porous specimen
+Hyper-realistic macro 3D render of an organic porous structure, like a cross between coral, bone and a sea sponge, vertical 9:16, filling most of the frame against a pure black background. Smooth, waxy, pearlescent off-white surface (#F7F1ED) riddled with rounded holes and tunnels, branching into soft finger-like protrusions with translucent tips. Inside the holes and in the shadowed hollows, the colour deepens into mint, jade green (#53B154) and bottle green (#012F22), with fine frosty crystalline sparkle on the surface. Lighting: soft studio key from the upper left with subsurface scattering through the thin edges, glossy wet highlights, fine grain, scientific-specimen meets luxury product render. No orange or brown, no text, no watermark.
+
+## 24: Mantis machine pavilion
+Hyper-realistic architectural photograph inside a minimalist glass pavilion at blue-hour dawn, vertical 9:16. Standing among white café tables and chairs is a giant walking machine shaped like a praying mantis: a large rectangular body clad in glowing jade-green LED panels (#53B154), hundreds of bright pixels, raised on six long black articulated mechanical legs with hydraulic joints, and two folded raptorial arms at the front. Floor-to-ceiling glass walls reveal a misty forest and a calm lake outside; a dark metal mesh ceiling above. The machine is centred, its green glow reflecting on the polished grey floor and the glass. Lighting: cool blue ambient dawn light against the warm-green LED glow, shot on a 24mm lens, crisp detail, cinematic, fine grain. No text, no people, no watermark, no yellow.
+
+## 25: Circuit glass hand
+Hyper-realistic studio photograph of a transparent glass human hand raised with the palm facing the camera and fingers spread, vertical 9:16, hand centred against a clean off-white background (#F7F1ED). Inside the clear hand, a complete miniature electronic nervous system: thin wires in jade green (#53B154), deep green (#012F22), black and white running from the wrist into every finger, tiny circuit boards, microchips, resistors and glowing green LEDs at each fingertip. Glass surface with soft specular highlights and subtle refraction of the wires. Lighting: bright even softbox light, crisp shadows, high-end product photography, fine detail. No red, blue or yellow wires, no text, no watermark, no stock-photo marks.
+
+## 26: Specimen frames poster
+Graphic poster, vertical 9:16, on a near-black background with heavy risograph print texture and grain. Layered, overlapping monochrome X-ray images of praying mantis exoskeletons and skeletal forelegs in bright jade green (#53B154), repeated and offset at different scales and angles, some faded and semi-transparent, forming a dense, dynamic collage centred in the frame. A solid flat band of deep green (#012F22) runs along the bottom sixth of the poster. In the lower left of that band, small off-white lowercase text "specimen frames"; in the lower right, small text "mantis studio". Weathered photocopy aesthetic, slight misregistration, editorial poster design. No other text, no watermark.
