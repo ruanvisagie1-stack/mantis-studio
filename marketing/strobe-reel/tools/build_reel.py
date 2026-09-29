@@ -31,17 +31,37 @@ def img(n):
         cache[n] = (im, ImageOps.invert(im))
     return cache[n]
 
-logo = Image.open(f'{S}/strobe/logo-white.png').convert('RGBA')
+logo = Image.open(f'{S}/strobe/logo-white.png').convert('RGBA')   # mark + wordmark, end card
 LW = 380
 logo = logo.resize((LW, round(logo.height * LW / logo.width)), Image.LANCZOS)
 LX, LY = (W - LW) // 2, (H - logo.height) // 2
 mask = logo.split()[3]
 
-def with_logo(frame):
-    # Difference with white = invert, only where the logo is
-    region = frame.crop((LX, LY, LX + logo.width, LY + logo.height))
+mark = Image.open(f'{S}/strobe/mark-white.png').convert('RGBA')   # mark only, flashes
+MW = 480
+mark = mark.resize((MW, round(mark.height * MW / mark.width)), Image.LANCZOS)
+MX, MY = (W - MW) // 2, (H - mark.height) // 2
+mmask = mark.split()[3]
+from PIL import ImageFilter
+shadow_mask = mmask.filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.35))
+
+OFF, INK, JADE = (247, 241, 237), (20, 20, 20), (83, 177, 84)
+def solid(color):
+    return Image.new('RGB', mark.size, color)
+
+def with_logo(frame, inverted):
+    """Solid mark: jade on inverted flashes; otherwise off-white or near-black,
+    whichever contrasts with the image behind it."""
+    if inverted:
+        color = JADE
+    else:
+        region = frame.crop((MX, MY, MX + MW, MY + mark.height)).convert('L').resize((32, 32))
+        lum = sum(region.tobytes()) / 1024
+        color = INK if lum > 140 else OFF
+    shade = INK if color != INK else OFF
     frame = frame.copy()
-    frame.paste(ImageOps.invert(region), (LX, LY), mask)
+    frame.paste(solid(shade), (MX, MY + 6), shadow_mask)
+    frame.paste(solid(color), (MX, MY), mmask)
     return frame
 
 timeline = []  # (image number or None, inverted?, section)
@@ -72,7 +92,7 @@ p = subprocess.Popen([ff, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fm
                       '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16',
                       '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 for n, inv, sec in timeline:
-    frame = end_card(inv) if n is None else with_logo(img(n)[1 if inv else 0])
+    frame = end_card(inv) if n is None else with_logo(img(n)[1 if inv else 0], inv)
     p.stdin.write(frame.tobytes())
 p.stdin.close(); p.wait()
 # cut list for syncing audio
