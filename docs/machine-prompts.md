@@ -357,6 +357,68 @@ Second 2-3: everything settles: the profile heads and the frame swing smoothly b
 Quiet, intelligent, precise, photoreal. Seamless loop: the last frame matches the first frame exactly. The faces never change expression, open their eyes or speak, no heads detach, no new objects, no cable appears, no smoke, no sparks, no lens flare, no people, no text.
 ```
 
+## Direction 10: LED dream cube (prompts ready 2026-09-29)
+
+Candidate to replace the Direction 7 lightbox in the footer. From the
+user's installation photo: a large freestanding LED-screen cube on a low
+black plinth in a dark hall, every face showing one continuous pastel
+dreamscape (sky blue, cream and blush sculptural forms, a pale mannequin
+figure), throwing a blue-violet glow on the floor. Kept: form, proportions,
+low corner-on camera, screen content style and glow. Changes: the hall,
+trusses, doors and the seated visitor are removed; pure black #000000
+background with a glossy black floor; three clear acrylic tubes carrying
+Confianca green liquid (#53B154) leave the plinth's right side and run
+out of the right edge of the frame, so the site's tubes join them end to
+end (`approach: "right"`, as for Direction 7).
+
+Higgsfield: Nano Banana Pro, 4:3 landscape, 4K, reference uploaded.
+Seedance 2.0, image to video, 4:3, 1080p, 8s, sound off. Clip A with the
+still as first AND last frame (loop); clip B with the still as first
+frame only (plays once as the cables arrive, then holds; `wake`).
+
+Site wiring after it's chosen: measure the three tube exit points on clip
+frame 0 into `server` in src/lib/cables/machines.ts.
+
+Flashing: the screens are a large bright area; the prompts keep the
+overall brightness steady, with no cuts or flashes on the screens.
+
+### Still
+```
+A hyper-realistic 8K photograph of one art installation, seen from one angle only. This is not a collage: no multiple views, no insets, no second copy of the installation. Use the reference image for the cube's form, proportions, camera angle, screen content style and glow. Do not copy the hall, the ceiling trusses, the doors, the walls or the person.
+
+THE CUBE: a large freestanding cube built from seamless LED video panels, about 3 metres wide, 3 metres deep and 2.6 metres tall, standing on a low, recessed matte black plinth about 10 centimetres high, so the cube seems to float just above the floor. The panels meet at crisp, almost invisible corner seams. Two faces are visible, the front left and the front right, meeting at the corner nearest the camera.
+
+THE SCREENS: both visible faces show one continuous image that wraps around the corner, exactly in the style of the reference: a soft, luminous, surreal pastel dreamscape under a pale sky-blue and aqua sky, with huge flowing sculptural forms like melted white plaster, cream porcelain and blush-pink clay drifting and floating through it, broken smooth white slabs hovering like islands, small white petals and fragments suspended in the air, and in the middle of the right-hand face a tall, pale, smooth, featureless mannequin-like figure standing still on a reflective pale surface, with a smaller pale figure far away on the left-hand face. Colours: sky blue #9FD3E6, aqua #7FC8D6, cream #F2E9E1, blush #E7C4C8, soft lilac shadows, a few tiny accents of green. Dreamlike, soft focus in the depth of the image but crisp on the screen surface, with the fine pixel texture of an LED wall barely visible up close.
+
+THE TUBES: exactly three clear, glossy acrylic tubes about 3 centimetres across, each filled with glowing green liquid (#53B154), leave the right-hand side of the black plinth low down, a few centimetres apart, through three polished steel collars. They run out across the floor to the right in three gently curving, slightly separated, almost parallel lines, each with a soft natural sag and one lazy S-bend, and leave the frame at the right-hand edge. They catch highlights and throw faint green reflections on the floor.
+
+CAMERA AND FRAMING: the same camera as the reference: a low, corner-on three-quarter view, the camera at about one third of the cube's height, looking very slightly up, the nearest corner just left of the centre of the cube, 28 mm lens, verticals straight. The cube stands left of centre and fills about 70% of the frame height, with black space above it and glossy floor below. The tubes fill the floor to its right. 4:3 landscape.
+
+LIGHT AND BACKGROUND: the background is completely pure black #000000 from edge to edge: a black void with no hall, no ceiling, no trusses, no walls, no doors, no gradient and no haze. The cube's screens are the only light source. They throw a soft, wide blue-violet and pale aqua glow across a glossy dark floor around the cube, with a blurred mirror reflection of the screens directly in front of the plinth, fading into pure black toward the frame edges, as in the reference. A faint green spill lights the tubes. Nothing else is lit.
+
+STYLE: hyper-realistic 8K photograph, indistinguishable from a real exhibition photo of a physical LED installation, shot on a full-frame camera. Sharp focus, fine detail: the crisp panel edges and corner seam, the faint LED pixel texture, the soft glow falloff on the floor, the gloss of the tubes and the liquid inside them. Physically accurate light. No CGI look, no illustration, no over-smoothing, no lens flare. No text, no logos, no watermark, no people in the room, no other objects.
+```
+
+### Clip A: the dream drifts (seamless loop, plays before the cables arrive)
+```
+Use the reference image as the exact first frame AND the exact last frame of the video: same framing, cube, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The cube, its plinth, its edges and the three tubes never move; only the image on the screens moves.
+
+On the screens, the pastel dreamscape drifts slowly and continuously across both faces and around the corner, like a slow camera float inside the dream: the white, cream and blush sculptural forms turn and flow gently like slow liquid, the white slabs float, the small petals and fragments drift upward, the pale sky shifts softly. The tall pale figure stands still, only its reflection rippling slightly. The glow on the floor shifts softly with the images. The green liquid in the tubes shimmers faintly.
+
+Calm, weightless, hypnotic, photoreal. The overall brightness of the screens stays steady. Seamless loop: the last frame matches the first frame. No cuts on the screens, no flashing, no text, no new objects, no people in the room.
+```
+
+### Clip B: the dream answers (plays once when the cables arrive, recommended)
+```
+Use the reference image as the exact first frame of the video: same framing, cube, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time and the overall exposure stays constant. The cube, its plinth, its edges and the three tubes stay completely rigid and motionless; only the image on the screens and the light change.
+
+Second 0-2: the dreamscape drifts calmly. Then three pulses of brighter green light travel along the three tubes from the right edge of the frame toward the cube, one after another, and disappear into the plinth. A thin line of soft green light runs up the corner seam of the cube.
+Second 2-5: on the screens the dream responds: the flowing white, cream and blush forms gather and swirl together around the corner, like liquid plaster pulled by a current, and slowly shape themselves into one huge, calm, sculpted white praying mantis head, smooth and porcelain-like, its two large compound eyes catching a faint green light, its antennae curving up across both faces. The tall pale figure turns its head slowly to look up at it.
+Second 5-8: everything settles: the petals drift, the sky stays soft and bright, the mantis head hovers serenely across the corner of the cube. End on this still, calm image, the glow on the floor steady.
+
+Photoreal, dreamlike, elegant, awe-inspiring, not frightening. The overall brightness of the screens stays steady: no flashes, no cuts, no glitch effects. No text, no logos, no new objects outside the screens, no people in the room.
+```
+
 ## Direction 9: Pixel acrylic block (prompts ready 2026-09-29)
 
 Candidate to replace the Direction 7 lightbox in the footer. From the
