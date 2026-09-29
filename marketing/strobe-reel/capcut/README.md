@@ -1,11 +1,11 @@
-# Mantis strobe reel: CapCut package (revision 13)
+# Mantis strobe reel: CapCut package (revision 14)
 
 ## What's in the package
 
 | File | What it is |
 |---|---|
-| `mantis-strobe-rev13.mp4` | The finished reel with the melodic techno score. Post this as-is if you don't want to change anything. |
-| `mantis-strobe-rev8-video-only.mp4` | The same video with no sound. Use this as the base in CapCut. |
+| `mantis-strobe-rev14.mp4` | The finished reel with the melodic techno score. Post this as-is if you don't want to change anything. |
+| `mantis-strobe-rev14-video-only.mp4` | The same video with no sound. Use this as the base in CapCut. |
 | `mantis-strobe-score-full.wav` | The full soundtrack (music + sound effects), exactly as in the finished reel. |
 | `mantis-strobe-score-music.wav` | Music only (picture-synced melodic techno, 128.57 BPM, Am-F-C-G: the hook plays one note per image in the reveal, 8ths in the build, and a gated pad stutters on every flash in the drop; heavy kick, rumble, sub, rolling bass, claps, hats, riser, end hit). |
 | `mantis-strobe-score-sfx.wav` | Sound effects only: low thuds and swishes on the reveal cuts, whooshes, noise riser, drop impact, glitch crackles (no bells). |
@@ -21,7 +21,7 @@ Specs: 1080 x 1920 (9:16), 30 fps, 16.8 s (36 beats at 128.57 BPM, 14 frames per
 
 | Time | Moment |
 |---|---|
-| 0.00 s | Flashing warning card |
+| 0.00 s | Flashing warning card (glitches in, small glitch on the third beat) |
 | 1.40 s | Reveal: 10 images, one per beat |
 | 6.07 s | Build: kick in, flash, light leak; images every half-beat |
 | 9.80 s | Riser into the drop |
@@ -32,7 +32,7 @@ Specs: 1080 x 1920 (9:16), 30 fps, 16.8 s (36 beats at 128.57 BPM, 14 frames per
 
 1. Put all the files in one folder, e.g. `Movies/Mantis Strobe`. Don't move or rename them after
    importing, because CapCut links to them where they are.
-2. New project → **Import** → add `mantis-strobe-rev8-video-only.mp4` and the three WAV files.
+2. New project → **Import** → add `mantis-strobe-rev14-video-only.mp4` and the three WAV files.
 3. Drag the video onto the main track at 0:00. Check the project ratio is **9:16** and 30 fps.
 4. Drag `mantis-strobe-score-music.wav` and `mantis-strobe-score-sfx.wav` onto audio tracks, both at
    0:00 (or just `mantis-strobe-score-full.wav` if you won't separate them).

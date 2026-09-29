@@ -169,7 +169,13 @@ for i, (n, inv, sec) in enumerate(timeline):
     if i == 0 or timeline[i - 1][0] != n: seg_start = i
     pulse = 1 + 0.07 * math.exp(-(i % BF) / 3.0)          # logo bounce on every beat
     if n == 'warn':
-        p.stdin.write(grain(warn_card(i)).tobytes()); continue
+        wf = warn_card(i)
+        if 3 <= i < 12:                                       # glitch-in as the card appears
+            k_ = 1 - (i - 3) / 9
+            wf = rgb_split(slice_glitch(wf, 0.6 * k_, i), 16 * k_)
+        elif BF * 2 <= i < BF * 2 + 3:                        # one small glitch on the third beat
+            wf = rgb_split(slice_glitch(wf, 0.35, i), 8)
+        p.stdin.write(grain(wf).tobytes()); continue
     if n is None:
         k = (i - starts['end']) / (len(timeline) - starts['end'] - 1)
         frame = end_card(inv, 1 + 0.07 * (1 - (1 - k) ** 2))          # slow zoom-in on the logo
