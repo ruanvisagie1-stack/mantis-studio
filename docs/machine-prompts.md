@@ -357,6 +357,76 @@ Second 2-3: everything settles: the profile heads and the frame swing smoothly b
 Quiet, intelligent, precise, photoreal. Seamless loop: the last frame matches the first frame exactly. The faces never change expression, open their eyes or speak, no heads detach, no new objects, no cable appears, no smoke, no sparks, no lens flare, no people, no text.
 ```
 
+## Direction 8: Aquarium vending machine (prompts ready 2026-09-29)
+
+Candidate to replace the Direction 7 lightbox in the footer. From the
+user's reference photo: a glass vending machine that is also a fish tank,
+with teal water filling the whole cabinet, shelves of drinks bottles
+floating inside it, fish, gravel and plants, a steel keypad and payment
+panel on the right, and a glass dispensing tray low on the front. Kept
+exactly: form, proportions, camera, materials and the teal glass look.
+Changes: every brand name, logo and label on the bottles is removed (plain
+coloured labels and caps in the reference's colours); pure black #000000
+background with a glossy black floor instead of the mall; three clear
+acrylic tubes carrying Confianca green liquid (#53B154) leave the lower
+right side of the cabinet, run along the floor and out of the right edge
+of the frame, so the site's tubes (clear tubes with the same liquid,
+presets.ts) join them end to end like the lightbox's (`approach: "right"`).
+
+Higgsfield: Nano Banana Pro, 4:3 landscape, 4K, reference uploaded.
+Seedance 2.0, image to video, 4:3, 1080p, sound off. Clip A 8s with the
+still as first AND last frame (loop). Clip B 8s with the still as first
+frame only (plays once as the cables arrive, then holds; `wake` in
+machines.ts).
+
+Site wiring after it's chosen: measure the three tube exit points on clip
+frame 0 into `server` in src/lib/cables/machines.ts, as for Direction 7.
+
+Flashing: the display and the water glow are small or gentle; no more than
+three flashes in any one second.
+
+### Still
+```
+A hyper-realistic 8K product photograph of one object, seen from one angle only. This is not a collage: no multiple views, no insets, no second copy of the object. Use the reference image for the machine's design, materials, proportions, camera angle and colours. Do not copy any brand names, logos, readable text or the room from the reference.
+
+THE MACHINE: a full-size freestanding vending machine, about 1.9 metres tall, 1.2 metres wide and 0.8 metres deep, built entirely as a thick-walled glass aquarium exactly like the reference. The whole cabinet is filled to the top with clear, luminous teal-aquamarine water (#3FB8A8 at the edges, deeper #1E8C82 in the thickest glass), the glass edges glowing a pale mint green where the light runs through them. The front and the left-hand side are visible. On the left side, a school of small silver fish and a few orange, red-and-white and striped tropical fish swim through the water. On the floor of the tank a bed of pale aqua gravel and smooth grey-green stones rises in low mounds, with tall green aquatic plants and a few red plants in the front left corner and small orange fish near the gravel.
+
+THE SHELVES: behind the front glass, four horizontal clear glass shelves hold neat rows of plastic drinks bottles standing upright, submerged in the water: 330 ml and 500 ml bottles with caps and wrap labels in the same colours as the reference: red, orange, green, blue, white, black and amber drinks, with some clear bottles of water. Every label is a plain band of colour with no text, no logo, no brand mark and no readable writing. Tiny bubbles cling to the bottles and rise slowly from the gravel.
+
+THE PANEL: on the right front, a narrow vertical brushed-steel payment column exactly like the reference: a small dark display screen near the top, a small card reader, a square keypad with steel buttons, a coin slot and a coin return, all set into the glass. The display is dark with a faint teal glow and shows no text. No stickers, no labels, no readable text anywhere.
+
+THE TRAY: low on the front, a wide glass dispensing tray with a dark flap, like the reference, empty.
+
+THE TUBES: exactly three clear, glossy acrylic tubes about 2.5 centimetres across, each filled with glowing green liquid (#53B154), leave the lower right-hand side of the cabinet near the base, a few centimetres apart, through three polished steel collars. They drop to the floor and run out to the right in three gently curving, slightly separated, almost parallel lines along the floor, each with a soft natural sag and one lazy S-bend, and leave the frame at the right-hand edge. They catch highlights and throw faint green reflections on the floor.
+
+CAMERA AND FRAMING: the same camera as the reference: a three-quarter view from the front left, so the left side and the front are both visible, at eye level about halfway up the machine, 35 mm lens, verticals straight. The machine stands left of centre and fills about 85% of the frame height, with even black space above and below it. The tubes fill the black space to its right. 4:3 landscape.
+
+LIGHT AND BACKGROUND: the background is completely pure black #000000 from edge to edge: a black void with no room, no ceiling, no wall, no tiles, no windows, no gradient and no haze. The machine stands on a glossy black floor. The machine is lit from within: soft cool light glows up through the water, with gentle rippling caustic patterns on the gravel, the shelves and the inside of the glass. A soft teal glow and a blurred teal reflection of the machine pool on the glossy floor directly in front of and around its base, fading into pure black within a short distance. A faint green spill lights the tubes nearest the machine. Nothing else is lit.
+
+STYLE: hyper-realistic 8K product photograph, indistinguishable from a real photo of a physical installation, shot on a medium-format camera. Ultra-sharp focus, fine detail: the thickness and green edge glow of the glass, refraction and reflections in the water, the scales and fins of the fish, bubbles, the grain of the gravel, the brushed steel of the panel, the gloss of the tubes and the liquid inside them. Physically accurate glass, water and light. No CGI look, no illustration, no over-smoothing, no blur, no lens flare. No text, no logos, no brand names, no watermark, no people, no other objects.
+```
+
+### Clip A: tank at rest (seamless loop, plays before the cables arrive)
+```
+Use the reference image as the exact first frame AND the exact last frame of the video: same framing, machine, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The glass cabinet, the shelves, the bottles, the steel panel, the tray and the three tubes never move; only the water and the life inside it move.
+
+The fish swim calmly: the school of small silver fish drifts slowly across the left side of the tank and turns back, the orange and striped tropical fish glide between the plants and near the gravel. The aquatic plants sway gently in a slow current. Fine streams of tiny bubbles rise from the gravel and from behind the shelves. Soft caustic light ripples slowly across the gravel, the bottles and the inside of the glass. The green liquid in the tubes glows steadily, with a faint slow shimmer. The dark display screen glows faintly and steadily.
+
+Calm, quiet, hypnotic, photoreal. Seamless loop: the last frame matches the first frame, with the fish back in the same positions. No new objects, no people, no text, no bottles move, no lens flare.
+```
+
+### Clip B: the vend (plays once when the cables arrive, recommended)
+```
+Use the reference image as the exact first frame of the video: same framing, machine, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time and the overall exposure stays constant. The glass cabinet, the shelves, the steel panel and the three tubes stay completely rigid and motionless.
+
+Second 0-2: the tank at rest, fish swimming calmly, bubbles rising. Then three slow pulses of brighter green light travel along the three tubes from the right edge of the frame toward the machine, one after another, and disappear into the steel collars at its base.
+Second 2-4: power arrives: a soft wave of brighter teal light rises up through the water from the gravel to the top of the tank, the caustic patterns brighten, and the small display on the steel panel lights up with a steady soft green glow. The fish sense it: the school of silver fish swirls once in a tight, fast circle and regroups.
+Second 4-7: one red bottle on the second shelf tips forward off the front edge of the shelf and sinks slowly and gracefully down through the water, turning a little, trailing a stream of tiny bubbles, past the lower shelves, and settles gently into the glass dispensing tray at the bottom. A few fish dart out of its way and return.
+Second 7-8: the water settles, the light eases back to a calm glow slightly brighter than at the start, the display stays softly lit. End on the calm tank with the bottle resting in the tray and one empty gap on the second shelf.
+
+Photoreal, playful, precise, satisfying. No strobing, no flashing, no sparks, no splashes out of the tank, no cracks in the glass, no new objects, no people, no hands, no text.
+```
+
 ## Direction 7: Green lightbox server (prompts ready 2026-09-26)
 
 Replaces the Direction 6 cabinet in the footer, at the user's request. From
