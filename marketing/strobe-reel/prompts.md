@@ -1,7 +1,7 @@
 # Strobe reel: Nano Banana Pro prompts (2026-09-29)
 
 Settings for every image: Nano Banana Pro, 9:16, attach the matching
-reference image. Save the result as the number shown (01.png ... 41.png)
+reference image. Save the result as the number shown (01.png ... 43.png)
 and put it in `marketing/strobe-reel/images/`.
 
 Palette: jade green #53B154, deep green #012F22, black #1E1E1E, off-white #F7F1ED.
@@ -128,3 +128,9 @@ Magazine cover design, vertical 9:16, photographed flat. Huge bold geometric san
 
 ## 41: The android craftsman
 Renaissance oil painting in the manner of a 16th-century court portrait, vertical 9:16, figure centred. A contemplative android with a calm, finely painted human face in profile, looking down at its work; the back of its skull and neck open to reveal polished brass clockwork, coiled gold wires and a round sensor at the ear. It wears cracked off-white porcelain armour panels (#F7F1ED) with gold seams under a draped cream cloak, and its mechanical brass hands carefully assemble a small green circuit board (#53B154) on a wooden workbench. Beside it, a vase of white roses, pale peonies and jade-green foliage with one small praying mantis perched on a leaf. Background: heavy deep bottle-green velvet curtains (#012F22) and a dim gilded fresco panel. Visible brushwork, soft chiaroscuro window light from the left, rich varnished old-master finish, museum quality. No red, no text, no signature, no watermark.
+
+## 42: Pigment petri macro
+Hyper-realistic top-down macro photograph of a shallow glass petri dish filled with a dark, glossy oil-and-ink mixture, vertical 9:16, the dish centred and filling most of the frame. Hundreds of round oil bubbles of different sizes cluster across the surface, some with tiny clumps of vivid jade-green pigment powder (#53B154) floating inside them, and a larger mound of loose green pigment sits just off-centre. Smoky swirls of deep bottle green (#012F22), charcoal black and pearly off-white marble through the liquid, and the curved rim of the dish catches a thin line of light. Lighting: soft low-angle key light creating reflections on every bubble dome, very shallow depth of field, rich texture, fine grain, experimental lab-macro aesthetic. No orange, red or purple, no text, no watermark.
+
+## 43: Annotated helix
+Scientific editorial 3D render of a DNA double helix standing vertically through the centre of the frame, vertical 9:16, on a pure black background. The helix is built from soft, lumpy, clay-like molecular blobs in a gradient of jade green (#53B154), mint, deep bottle green (#012F22) and pale off-white (#F7F1ED), with the base-pair rungs spanning between the two strands. Thin off-white annotation lines and rectangular callout boxes frame sections of the helix, in a clean scientific-infographic style. Labels in a small clean sans-serif, off-white: at top right "HELIX DIAMETER 23Å"; along the left edge, vertical text "MAJOR GROOVE" and "MINOR GROOVE" with bracket lines; the letters "T", "A", "C" and "G" at the ends of two boxed base pairs; a key at the lower right reading "A — ADENINE", "T — THYMINE", "C — CYTOSINE", "G — GUANINE"; and at the bottom right "A-FORM DNA". Soft studio lighting with subtle subsurface glow on the blobs, crisp detail. No red, orange or blue, no other text, no watermark.
