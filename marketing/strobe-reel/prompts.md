@@ -1,7 +1,7 @@
 # Strobe reel: Nano Banana Pro prompts (2026-09-29)
 
 Settings for every image: Nano Banana Pro, 9:16, attach the matching
-reference image. Save the result as the number shown (01.png ... 28.png)
+reference image. Save the result as the number shown (01.png ... 29.png)
 and put it in `marketing/strobe-reel/images/`.
 
 Palette: jade green #53B154, deep green #012F22, black #1E1E1E, off-white #F7F1ED.
@@ -89,3 +89,6 @@ Editorial graphic poster, vertical 9:16. Background: a soft painted sky of pale 
 
 ## 28: Ceiling of the gods
 Hyper-realistic photograph looking straight up at an ornate Baroque palace ceiling fresco, vertical 9:16, filling the frame: gods, goddesses and cherubs lounging on billowing clouds against a pale sky, with an eagle, trumpeting angels and a marble column at the edges. Faithful old-master painting detail with visible age and craquelure, but the draperies are recoloured into jade green (#53B154), deep bottle green (#012F22), cream and muted gold instead of red and blue. Hidden among the figures in the centre, a goddess holds out her hand to a large jade-green praying mantis perched on her finger. In the lower third, a clean lowercase off-white wordmark "mantis studio" in a bold rounded geometric sans-serif, small and centred. Soft natural light, slight low-angle perspective, fine grain. No other text, no watermark.
+
+## 29: Data archive corridor
+Hyper-realistic architectural photograph looking straight down a narrow aisle of a vast data-tape archive, vertical 9:16, strong one-point perspective with the vanishing point at the exact centre. Towering walls of thousands of stacked data cartridges rise on both sides into darkness, their labels tiny and unreadable, many cartridges glowing jade green (#53B154) and deep teal-green (#012F22) along their edges, with a few off-white labels catching the light. A single line of bright white ceiling lights runs down the centre toward the vanishing point, and a slim robotic retrieval arm on a vertical rail stands at the far end of the aisle. Polished dark floor reflecting the green glow. Lighting: low-key, cool and precise, deep blacks, shot on a 24mm lens at f/8, razor-sharp, fine grain, the look of an industrial data-centre photo essay. No red lights, no readable text, no people, no watermark.
