@@ -1,7 +1,7 @@
 # Strobe reel: Nano Banana Pro prompts (2026-09-29)
 
 Settings for every image: Nano Banana Pro, 9:16, attach the matching
-reference image. Save the result as the number shown (01.png ... 40.png)
+reference image. Save the result as the number shown (01.png ... 41.png)
 and put it in `marketing/strobe-reel/images/`.
 
 Palette: jade green #53B154, deep green #012F22, black #1E1E1E, off-white #F7F1ED.
@@ -125,3 +125,6 @@ Hyper-realistic top-down photograph of an open editorial magazine lying on a fla
 
 ## 40: Wrapped cover
 Magazine cover design, vertical 9:16, photographed flat. Huge bold geometric sans-serif letters in jade green (#53B154) stacked down the full height of the cover in three rows: "MA", "NT", "IS". The whole cover is wrapped in crinkled, translucent clear plastic film that catches white highlights and softens the letters beneath, as if seen through shrink-wrap. In the top left, a crisp black masthead "MANTIS STUDIO" sits on top of the plastic, with three tiny lines of black text beside it: "Design", "Build", "Evolve". A small barcode block in the bottom left corner. Bright, soft, even studio lighting on an off-white background (#F7F1ED). No red, no other readable text, no watermark.
+
+## 41: The android craftsman
+Renaissance oil painting in the manner of a 16th-century court portrait, vertical 9:16, figure centred. A contemplative android with a calm, finely painted human face in profile, looking down at its work; the back of its skull and neck open to reveal polished brass clockwork, coiled gold wires and a round sensor at the ear. It wears cracked off-white porcelain armour panels (#F7F1ED) with gold seams under a draped cream cloak, and its mechanical brass hands carefully assemble a small green circuit board (#53B154) on a wooden workbench. Beside it, a vase of white roses, pale peonies and jade-green foliage with one small praying mantis perched on a leaf. Background: heavy deep bottle-green velvet curtains (#012F22) and a dim gilded fresco panel. Visible brushwork, soft chiaroscuro window light from the left, rich varnished old-master finish, museum quality. No red, no text, no signature, no watermark.
