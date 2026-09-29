@@ -1,7 +1,7 @@
 # Strobe reel: Nano Banana Pro prompts (2026-09-29)
 
 Settings for every image: Nano Banana Pro, 9:16, attach the matching
-reference image. Save the result as the number shown (01.png ... 29.png)
+reference image. Save the result as the number shown (01.png ... 34.png)
 and put it in `marketing/strobe-reel/images/`.
 
 Palette: jade green #53B154, deep green #012F22, black #1E1E1E, off-white #F7F1ED.
@@ -92,3 +92,18 @@ Hyper-realistic photograph looking straight up at an ornate Baroque palace ceili
 
 ## 29: Data archive corridor
 Hyper-realistic architectural photograph looking straight down a narrow aisle of a vast data-tape archive, vertical 9:16, strong one-point perspective with the vanishing point at the exact centre. Towering walls of thousands of stacked data cartridges rise on both sides into darkness, their labels tiny and unreadable, many cartridges glowing jade green (#53B154) and deep teal-green (#012F22) along their edges, with a few off-white labels catching the light. A single line of bright white ceiling lights runs down the centre toward the vanishing point, and a slim robotic retrieval arm on a vertical rail stands at the far end of the aisle. Polished dark floor reflecting the green glow. Lighting: low-key, cool and precise, deep blacks, shot on a 24mm lens at f/8, razor-sharp, fine grain, the look of an industrial data-centre photo essay. No red lights, no readable text, no people, no watermark.
+
+## 30: Specimen dish
+Hyper-realistic 3D product render, vertical 9:16, seen from a high three-quarter angle: a clear glass petri dish sitting on a round brushed-steel platform, surrounded by out-of-focus frosted and ribbed glass panels. Inside the dish, a bed of fine black sand and a swirl of glossy translucent jade-green gel (#53B154 deepening to #012F22) that curls like a wave. Lying curled in the gel is a smooth matte white segmented creature, a stylised mantis nymph, its body segments printed with bold black geometric graphic shapes like a technical livery. Tiny white spec text printed along the dish rim, unreadable except for "MANTIS STUDIO". Lighting: soft, clean, cool studio light, crisp reflections on the glass and steel, shallow depth of field, fine grain, premium tech-product aesthetic. No teal-blue, no other readable text, no watermark.
+
+## 31: The window in the eye
+Extreme close-up of a human eye in grainy black-and-white, like a heavily enlarged photocopy with coarse noise and film grain, vertical 9:16, the pupil exactly centred. In the middle of the pupil sits a small, sharp, perfectly square window of full colour, like a pasted photo, showing a vivid close-up of a jade-green praying mantis head (#53B154) staring out. The contrast between the soft, noisy monochrome eye and the crisp colour square is striking. Minimal, editorial collage aesthetic, high-contrast, subtle paper texture. No text, no watermark, no fire or orange.
+
+## 32: Mechanical predator
+Hyper-realistic 3D render of a mechanical big-cat predator stalking low toward the camera in a three-quarter front view, vertical 9:16, subject centred against a pure black background, standing on a glossy reflective floor. Its body is an exposed robotic skeleton of polished steel rods, pistons, springs and cables, partly clad in cracked bone-white ceramic armour plates, with a skull-like head and bared mechanical jaws. Small indicator lights glow jade green (#53B154) inside the chest and joints. Lighting: dramatic low-key studio light from above and behind, a strong rim light on the armour edges, soft reflection on the floor, cinematic, ultra-detailed, fine grain. No red lights, no text, no watermark.
+
+## 33: Mantis green machine
+Hyper-realistic automotive photograph from a high rear three-quarter angle of a mid-engine hypercar painted in deep metallic jade green (#53B154 shifting to #012F22 in the shadows), vertical 9:16, the rear deck centred. The engine cover is exposed forged carbon fibre with a fine herringbone weave, sculpted air vents and a single polished centre exhaust, with a small embossed praying mantis emblem in the carbon. Slim horizontal off-white LED light bars instead of red tail lights. Parked in a clean pit garage with a concrete floor and a white roller door in the soft-focus background. Lighting: soft overcast daylight with long reflections flowing across the glossy paint, shot on a 50mm lens, crisp detail, fine grain, luxury car campaign. No brand names, no licence plate text, no red, no watermark.
+
+## 34: Dissolving portrait
+Hyper-realistic fine-art photograph of a man in a dark navy suit and tie, head and shoulders, vertical 9:16, face centred, against a pale off-white background (#F7F1ED). The photographic emulsion across his face and one shoulder is dissolving as if the film were melting: bubbling, blistered, iridescent chemical blooms in jade green (#53B154), deep green (#012F22), pearl white and black, with tiny glittering particles and scattered bubbles floating off into the background, while the rest of the portrait stays sharp. Only fragments of the face remain visible through the chemical bloom. Lighting: soft even studio light, rich detail in the emulsion texture, analogue film grain, experimental fashion-art aesthetic. No rainbow, purple or yellow tones, no text, no watermark.
