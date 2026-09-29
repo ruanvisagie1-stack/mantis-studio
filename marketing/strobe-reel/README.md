@@ -42,3 +42,16 @@ the centre on a Difference blend, ending on the logo.
 | 4. End card | 13.4-15.0 s | logo alone on black |
 
 Logo centred on a Difference blend throughout sections 1-3. Suits a ~120 BPM track.
+
+## Draft 1 (2026-09-29)
+
+Order (numbers = position of `images/hf_*.jpg` sorted by name, i.e. generation time):
+- Reveal (1 beat each): 1, 18, 5, 2, 11, 14, 9, 16, 21, 10
+- Build (13 beats): 3, 7, 15, 8, 4, 12, 19, 24, 13, 25, 20, 23, 17, 6, then the Reveal ten again
+- Strobe (6 beats): all 25, ending on 22 (the MANTIS cover)
+- End card (3 beats): logo on black with a 2-frame inverted flash, then mantisstudio.co.za
+
+480 frames at 30 fps = 16 s = 32 beats at 120 BPM. Rebuild with
+`tools/build_reel.py <workdir> out.mp4` (workdir holds `strobe/logo-white.png` and
+`fonts/Fragment_Mono_Regular.ttf`); it also writes `out-cuts.json`, which
+`tools/guide_audio.py` uses to sync the temporary guide track.
