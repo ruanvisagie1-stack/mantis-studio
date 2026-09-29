@@ -1,7 +1,7 @@
 # Strobe reel: Nano Banana Pro prompts (2026-09-29)
 
 Settings for every image: Nano Banana Pro, 9:16, attach the matching
-reference image. Save the result as the number shown (01.png ... 35.png)
+reference image. Save the result as the number shown (01.png ... 36.png)
 and put it in `marketing/strobe-reel/images/`.
 
 Palette: jade green #53B154, deep green #012F22, black #1E1E1E, off-white #F7F1ED.
@@ -110,3 +110,6 @@ Hyper-realistic fine-art photograph of a man in a dark navy suit and tie, head a
 
 ## 35: Glass thorn forest
 Hyper-realistic 3D render of a misty ancient forest clearing, vertical 9:16. A gnarled pine tree with a mossy trunk rises on the right; wrapped around and through it, and spreading across the whole scene, is an enormous sculpture of clear liquid glass: looping, coiling tendrils and rings studded with curved glass thorns, like mantis foreleg spines, their edges tinted faintly jade green (#53B154) where light passes through. The coils weave between the branches and hover above a floor of dense moss, ferns and low grasses in deep greens (#012F22). Soft white fog fills the background, silhouetting more trees. A single large glass ring sits at the centre of the frame. Lighting: diffuse overcast morning light, delicate refractions and caustics through the glass, crisp detail, fine grain, surreal nature-meets-technology installation photography. No text, no people, no watermark.
+
+## 36: Stained glass guardian
+Hyper-realistic photograph of a tall Gothic arched stained-glass church window glowing against a dark stone interior, vertical 9:16, window centred and filling most of the frame. The window depicts a praying mantis standing upright like a saint-knight: its jade-green exoskeleton (#53B154) rendered as painted glass panels shaped like polished armour, raptorial forelegs folded calmly over the hilt of a long sword pointing down, a luminous halo of pale jade and off-white glass behind its triangular head, and a flowing cloak of deep bottle-green glass (#012F22) patterned with small mantis emblems. Behind it, a background of dark green foliage-patterned glass; above, a pointed tracery of off-white leaf motifs; the border is a frame of small clear and off-white textured glass squares. At the base, a single plaque panel with the words "MANTIS STUDIO" in classic stained-glass lettering. Black lead lines throughout, light glowing through the glass with rich saturation, fine texture in the painted details, sharp architectural photography. No other text or names, no red or orange glass, no watermark.
