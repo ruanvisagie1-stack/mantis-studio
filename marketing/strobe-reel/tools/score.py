@@ -8,7 +8,10 @@ from scipy.signal import butter, sosfilt
 SR = 48000; DUR = 16.0; BEAT = 0.5; S16 = BEAT / 4
 cuts = json.load(open(sys.argv[1])); out = sys.argv[2]
 N = int(SR * DUR); t = np.arange(N) / SR
-L = np.zeros(N); R = np.zeros(N)
+BUSES = {'music': [np.zeros(N), np.zeros(N)], 'sfx': [np.zeros(N), np.zeros(N)]}
+BUS = ['music']
+import os
+ONLY = os.environ.get('ONLY')
 rng = np.random.default_rng(3)
 build_t = next(c['t'] for c in cuts if c['section'] == 'build')
 strobe_t = next(c['t'] for c in cuts if c['section'] == 'strobe')
@@ -17,6 +20,7 @@ end_t = next(c['t'] for c in cuts if c['section'] == 'end')
 def add(sig, at, g=1.0, pan=0.0):
     i = int(round(at * SR)); n = min(len(sig), N - i)
     if n <= 0 or i < 0: return
+    L, R = BUSES[BUS[0]]
     L[i:i+n] += sig[:n] * g * (1 - max(pan, 0)); R[i:i+n] += sig[:n] * g * (1 + min(pan, 0))
 def env(n, a=0.002, d=0.2):
     tt = np.arange(n) / SR; return np.minimum(tt / a, 1) * np.exp(-tt / d)
@@ -58,9 +62,11 @@ add(padf * pad_env, 0, 0.22, -0.1); add(padf * pad_env, 0, 0.22, 0.1)
 pent = [69, 72, 74, 76, 79, 81]
 b = 0.0
 while b < build_t - 1e-6: heartbeat(b); b += BEAT
+BUS[0] = 'sfx'
 for k, c in enumerate([c for c in cuts if c['section'] == 'reveal' and not c['inverted']]):
     add(tink(note(pent[k % len(pent)] + 12)), c['t'], 0.18, 0.3 * (-1) ** k)
 
+BUS[0] = 'music'
 # build: kick 4/4, off-beat hats, 16th bassline, riser
 bass_pat = [45, 45, 57, 45, 45, 48, 45, 43] * 2  # A1-ish figure, 16ths
 b = build_t; step = 0
@@ -87,16 +93,17 @@ for k, c in enumerate([c for c in cuts if c['section'] == 'strobe']):
     d = 0.06
     x = sum(osc(note(n), d, 'saw') for n in chord) / 4 * env(int(SR * d), 0.001, 0.03)
     add(lp(x, 4000), c['t'], 0.35, 0.4 * (-1) ** k)
-    add(blip(), c['t'], 0.12 if c['inverted'] else 0.07, -0.5 * (-1) ** k)
+    BUS[0] = 'sfx'; add(blip(), c['t'], 0.12 if c['inverted'] else 0.07, -0.5 * (-1) ** k); BUS[0] = 'music'
 
 # end: big impact, long sub drop, glass ring, reverse swell into it
 add(kick(1.5), end_t, 1.0)
 tt = np.arange(int(SR * 1.5)) / SR
 add(np.sin(2 * np.pi * np.cumsum(60 * np.exp(-tt * 1.2) + 30) / SR) * np.exp(-tt * 1.8), end_t, 0.9)
-add(tink(note(81 + 12)), end_t + 0.05, 0.3); add(tink(note(76 + 12)), end_t + 0.05, 0.2, 0.3)
+BUS[0] = 'sfx'; add(tink(note(81 + 12)), end_t + 0.05, 0.3); add(tink(note(76 + 12)), end_t + 0.05, 0.2, 0.3); BUS[0] = 'music'
 sw = hp(rng.standard_normal(int(SR * 0.5)), 4000) * np.linspace(0, 1, int(SR * 0.5)) ** 3
 add(sw, end_t - 0.5, 0.25)
 
+BUS[0] = 'sfx'
 # ---- revision 4 sound effects ------------------------------------------------
 def swish(d=0.22, f0=800, f1=5000):
     n = int(SR * d); x = rng.standard_normal(n)
@@ -115,9 +122,11 @@ add(hp(rng.standard_normal(int(SR * 0.4)), 3000) * env(int(SR * 0.4), 0.001, 0.1
 for j in range(8):
     add(blip(), strobe_t + j / 30, 0.14, 0.6 * (-1) ** j)
 
-mix = np.stack([L, R], 1)
-mix = np.tanh(mix * 1.4) / np.tanh(1.4)
-mix /= np.max(np.abs(mix)) / 0.89
+full = np.stack([BUSES['music'][0] + BUSES['sfx'][0], BUSES['music'][1] + BUSES['sfx'][1]], 1)
+gain = 0.89 / np.max(np.abs(np.tanh(full * 1.4) / np.tanh(1.4)))   # same gain for all exports
+sel = {'music': ['music'], 'sfx': ['sfx']}.get(ONLY, ['music', 'sfx'])
+mix = np.stack([sum(BUSES[b][0] for b in sel), sum(BUSES[b][1] for b in sel)], 1)
+mix = np.tanh(mix * 1.4) / np.tanh(1.4) * gain
 fade = np.ones(N); fade[-int(SR * 0.3):] = np.linspace(1, 0, int(SR * 0.3))
 mix *= fade[:, None]
 wavfile.write(out, SR, (mix * 32767).astype(np.int16))
