@@ -357,6 +357,70 @@ Second 2-3: everything settles: the profile heads and the frame swing smoothly b
 Quiet, intelligent, precise, photoreal. Seamless loop: the last frame matches the first frame exactly. The faces never change expression, open their eyes or speak, no heads detach, no new objects, no cable appears, no smoke, no sparks, no lens flare, no people, no text.
 ```
 
+## Direction 9: Pixel acrylic block (prompts ready 2026-09-29)
+
+Candidate to replace the Direction 7 lightbox in the footer. From the
+user's gallery photo: a thick block of small clear acrylic cubes hung on
+the wall in front of a photo print of tropical leaves, most cubes painted
+neon lime and the rest left clear, so the leaves show through in pixel
+patches; a few clear cubes at the bottom right. Kept exactly: the block,
+the print behind it, the lime, the camera and the clear-cube pattern.
+Changes: pure black #000000 wall and background instead of the white
+gallery wall; three clear acrylic tubes carrying Confianca green liquid
+(#53B154) leave the underside of the block at the clear cubes on the
+bottom right, hang down and sweep out of the right edge of the frame, so
+the site's tubes join them end to end (`approach: "right"`, as for
+Direction 7). The user preferred a generated render to the code-built
+version of this idea (2026-09-29).
+
+Higgsfield: Nano Banana Pro, 4:3 landscape, 4K, reference uploaded.
+Seedance 2.0, image to video, 4:3, 1080p, 8s, sound off. Clip A with the
+still as first AND last frame (loop); clip B with the still as first
+frame only (plays once as the cables arrive, then holds; `wake`).
+
+Site wiring after it's chosen: measure the three tube exit points on clip
+frame 0 into `server` in src/lib/cables/machines.ts.
+
+Flashing: the block is a large, bright, saturated area; any change in its
+brightness stays slow, never more than three flashes in any one second.
+
+### Still
+```
+A hyper-realistic 8K photograph of one wall-mounted artwork, seen from one angle only. This is not a collage: no multiple views, no insets, no second copy of the artwork. Use the reference image for the artwork's design, materials, proportions, colours, pixel pattern and camera angle exactly. Do not copy the white wall or the room.
+
+THE PRINT: mounted flat against the wall is a rectangular photographic print on a thin rigid aluminium panel, portrait format, about 90 by 120 centimetres: a lush close-up photograph of tropical foliage exactly like the reference, broad glossy leaves in bright lime, mid and deep greens, violet-purple leaves and shadows, a few thin pinkish-lilac stems, with deep dark gaps between the leaves. The print sits slightly up and to the left of the block in front of it, so a band of the photograph shows along its top and left edges.
+
+THE BLOCK: standing about 4 centimetres off the print, a thick slab of crystal-clear acrylic about 5 centimetres deep, slightly smaller than the print, built from a precise grid of small identical acrylic cubes, about 45 across and 60 down, bonded together, with fine pale lines at every seam. Most cubes are painted from behind in a flat, opaque, fluorescent neon lime (#D2F55B), matte, bright and even, so the front reads as a vivid lime surface of pixels. The remaining cubes are left completely clear, and through them the leaf photograph shows as pixel-edged patches, exactly like the reference: a scatter of small clear clusters in the upper half, and larger connected clear areas in the lower middle forming a dark pixel pattern of leaves and shadows, with a few larger clear rectangles of cubes on the lower right edge and the bottom right corner, where the block is fully transparent. The block's edges show the stacked cube grid in the thickness of the acrylic, glowing faintly green where the light runs through, the side and bottom edges catching crisp highlights.
+
+THE TUBES: exactly three clear, glossy acrylic tubes about 1.5 centimetres across, each filled with glowing green liquid (#53B154), leave the underside of the block through three small polished steel collars at the clear cubes in the bottom right corner, a few centimetres apart. They hang down in soft, slightly separated curves below the block and sweep out to the right in three gently curving, almost parallel lines, and leave the frame at the right-hand edge. They catch highlights and cast faint green reflections.
+
+CAMERA AND FRAMING: the same camera as the reference: a three-quarter view from the front left, so the front of the block and its left and bottom edges are visible, at the height of the middle of the artwork, 50 mm lens, verticals straight. The artwork hangs left of centre and fills about 80% of the frame height, with even black space above and below it. The tubes fill the black space below and to its right. 4:3 landscape.
+
+LIGHT AND BACKGROUND: the wall and the whole background are completely pure black #000000 from edge to edge: a flat black void with no visible wall texture, no room, no floor, no gradient, no vignette and no haze. The artwork is lit by a single soft gallery spotlight from the upper left, which makes the neon lime glow intensely and the acrylic sparkle, and throws a soft dark shadow of the block onto the print. The light falls only on the artwork and the tubes; the black around them stays pure black.
+
+STYLE: hyper-realistic 8K photograph, indistinguishable from a real gallery photo of a physical artwork, shot on a medium-format camera. Ultra-sharp focus, fine detail: the seams between the cubes, the flat fluorescent paint, refraction and slight distortion of the leaves seen through the clear cubes, the polished acrylic edges, the photographic grain of the print, the gloss of the tubes and the liquid inside them. Physically accurate acrylic, paint and light. No CGI look, no illustration, no over-smoothing, no blur, no lens flare. No text, no logos, no watermark, no people, no other objects.
+```
+
+### Clip A: gallery at rest (seamless loop, plays before the cables arrive)
+```
+Use the reference image as the exact first frame AND the exact last frame of the video: same framing, artwork, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The print, the block and the tubes never move, and the pattern of painted and clear cubes never changes.
+
+Only light moves: a soft, slow glint of light slides diagonally across the acrylic from the upper left to the lower right, catching the seams between the cubes one row after another. The green liquid in the three tubes shimmers faintly, with small slow bright specks drifting through it toward the block. The fluorescent lime glows steadily.
+
+Calm, quiet, precise, photoreal. Seamless loop: the last frame matches the first frame exactly. No flicker, no flashing, no new objects, no people, no text.
+```
+
+### Clip B: the reveal (plays once when the cables arrive, recommended)
+```
+Use the reference image as the exact first frame of the video: same framing, artwork, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time and the overall exposure stays constant. The print, the block and the tubes stay completely rigid and motionless; the grid of cubes keeps exactly its size, shape and seams.
+
+Second 0-2: the artwork at rest. Then three pulses of brighter green light travel along the three tubes from the right edge of the frame toward the block, one after another, and disappear into the steel collars under its bottom right corner. The clear cubes in that corner fill with a soft green glow.
+Second 2-6: the signal spreads through the block cube by cube: from the bottom right corner a wave moves up and across the grid, and as it passes, painted cubes one by one lose their lime paint and turn perfectly clear, like pixels switching off, each cube flipping cleanly on its own. The clear areas grow outward along the dark shapes of the leaves in the photograph behind, so more and more of the tropical leaves appear through the block in sharp pixel edges.
+Second 6-8: the wave slows and stops. About half of the block is now clear, showing the leaf photograph through a large pixelated window, the rest still bright neon lime. End on the still artwork, the green glow in the bottom right cubes steady.
+
+Photoreal, precise, satisfying, like a screen made of real acrylic. The cubes switch cleanly, one at a time; the whole block never flashes or changes brightness at once. No strobing, no sparks, no glitch artefacts, no melting or morphing of the grid, no new objects, no people, no text.
+```
+
 ## Direction 8: Aquarium vending machine (prompts ready 2026-09-29)
 
 Candidate to replace the Direction 7 lightbox in the footer. From the
