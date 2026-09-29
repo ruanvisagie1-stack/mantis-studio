@@ -357,6 +357,65 @@ Second 2-3: everything settles: the profile heads and the frame swing smoothly b
 Quiet, intelligent, precise, photoreal. Seamless loop: the last frame matches the first frame exactly. The faces never change expression, open their eyes or speak, no heads detach, no new objects, no cable appears, no smoke, no sparks, no lens flare, no people, no text.
 ```
 
+## Direction 11: Three lava lamps (prompts ready 2026-09-29)
+
+Candidate to replace the Direction 7 lightbox in the footer. From the
+user's lava lamp photo: a tall brushed-steel rocket lava lamp (domed steel
+cap, clear liquid in a slim glass cylinder, glowing yellow wax blobs,
+flared steel base). The user asked for three lamps in the same yellow
+style. One lamp per site cable: each lamp's clear tube of Confianca green
+liquid (#53B154) leaves the back of its base and runs out of the right
+edge of the frame, so the site's tubes join them end to end
+(`approach: "right"`, as for Direction 7). Background pure black #000000
+on a glossy black surface; the room, scroll painting, vase, table and
+cushions are removed, as is the small brand text on the base.
+
+Higgsfield: Nano Banana Pro, 4:3 landscape, 4K, reference uploaded.
+Seedance 2.0, image to video, 4:3, 1080p, 8s, sound off, the still as
+first AND last frame for both clips (both loop; clip B can also play
+once as the cables arrive and hand back to clip A on the same frame).
+
+Site wiring after it's chosen: measure the three tube exit points on clip
+frame 0 into `server` in src/lib/cables/machines.ts, one per lamp.
+
+Flashing: the glow may swell but never flicker faster than three times a
+second.
+
+### Still
+```
+A hyper-realistic 8K product photograph of one group of three objects, seen from one angle only. This is not a collage: no multiple views, no insets, no split panels. Use the reference image for the lava lamp's design, materials, proportions, glow and yellow colour exactly. Do not copy the room, the painting, the vase, the table, the cushions or any text on the lamp.
+
+THE LAMPS: three identical-design tall rocket lava lamps standing in a loose row, exactly like the reference: a polished brushed-steel domed cap on top, a slim, perfectly clear glass cylinder in the middle filled with water-clear liquid, and a tall brushed-steel base that flares out in a smooth trumpet curve to a wide round foot. The three lamps are different heights: the tallest on the left, about 80 centimetres, a medium one in the middle, about 68 centimetres, and the shortest on the right, about 58 centimetres, spaced about 25 centimetres apart, the middle one standing slightly further back. Inside each glass, glowing warm yellow wax (#FFD21F, brighter #FFE66B where it is thinnest) floats in round, soft-edged blobs exactly like the reference: a large pooled blob resting on the bottom of each glass, a few round blobs of different sizes floating at different heights, one small blob near the top, each lamp with its own arrangement. The wax glows from within, warm and saturated, lighting the clear liquid around it with a soft yellow haze, and the steel caps and bases reflect the yellow glow. No text, no logos and no labels on any lamp.
+
+THE TUBES: exactly three clear, glossy acrylic tubes about 1.5 centimetres across, each filled with glowing green liquid (#53B154), one leaving the back of each lamp's base at floor level through a small polished steel collar. They run behind the lamps and out to the right across the surface in three gently curving, slightly separated, almost parallel lines, each with a soft natural sag, and leave the frame at the right-hand edge, the tube from the tallest lamp highest, the one from the shortest lamp lowest. They catch highlights and throw faint green reflections on the surface.
+
+CAMERA AND FRAMING: the same camera as the reference: a straight-on, very slightly three-quarter view from the front left, at the height of the lamps' glass, 85 mm lens, verticals straight. The three lamps stand left of centre, the tallest filling about 80% of the frame height, with black space above them. The tubes fill the black space to their right. 4:3 landscape.
+
+LIGHT AND BACKGROUND: the background is completely pure black #000000 from edge to edge: a black void with no room, no wall, no gradient and no haze. The lamps stand on a glossy black surface. The glowing yellow wax is the main light source: it throws soft warm yellow reflections onto the brushed steel, and each lamp casts a soft yellow glow and a blurred mirror reflection onto the glossy surface around its foot, fading into pure black within a short distance. A single faint soft key light from the upper left draws a thin highlight down the steel caps and bases. A faint green spill lights the tubes. Nothing else is lit.
+
+STYLE: hyper-realistic 8K product photograph, indistinguishable from a real studio photo of physical lava lamps, shot on a medium-format camera. Ultra-sharp focus, fine detail: the brushed grain of the steel, the clarity and refraction of the glass and liquid, the soft waxy surfaces of the glowing blobs, the gloss of the tubes and the liquid inside them. Physically accurate glass, liquid, wax and light. No CGI look, no illustration, no over-smoothing, no blur, no lens flare. No text, no logos, no watermark, no people, no other objects.
+```
+
+### Clip A: slow lava (seamless loop, plays before the cables arrive)
+```
+Use the reference image as the exact first frame AND the exact last frame of the video: same framing, lamps, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The three lamps, their steel caps and bases, and the three tubes never move; only the wax, the liquid and the light move.
+
+Inside each lamp the glowing yellow wax moves like real lava lamp wax, slowly and heavily: blobs rise lazily from the pool at the bottom, stretch into soft teardrop shapes, drift upward, round off, cool slightly near the top and sink back down, some blobs gently merging and splitting. Each lamp moves at its own slow pace. The yellow glow on the steel and the reflections on the glossy surface shift softly as the wax moves. The green liquid in the tubes shimmers faintly.
+
+Calm, warm, hypnotic, photoreal. Real, slow lava lamp physics. Seamless loop: the last frame matches the first frame, every blob back in its starting place. No flicker, no new objects, no people, no text.
+```
+
+### Clip B: power surge (plays once when the cables arrive, recommended)
+```
+Use the reference image as the exact first frame AND the exact last frame of the video: same framing, lamps, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The three lamps, their steel caps and bases, and the three tubes stay completely rigid and motionless; only the wax, the liquid and the light change.
+
+Second 0-3: a pulse of brighter green light travels along each tube from the right edge of the frame to the base of its lamp, one after another: first to the shortest lamp, then the middle one, then the tallest. As each pulse reaches its lamp, that lamp's yellow glow swells smoothly brighter and warmer, and a big round blob of wax lifts off the pool at the bottom and rises quickly up the glass.
+Second 3-6: all three lamps glow at their brightest, the rising blobs reaching the tops of the glasses at about the same moment, stretching, splitting into smaller round blobs, the warm yellow reflections swelling on the steel and on the glossy surface.
+Second 6-8: the glow eases smoothly back to its starting level and the blobs drift back down to where they started, ending exactly as the first frame.
+
+Warm, joyful, satisfying, photoreal. Real lava lamp physics, only faster during the surge. The glow swells smoothly; no flicker, no flashing, no bubbles boiling, no sparks, no new objects, no people, no text.
+```
+
 ## Direction 10: LED dream cube (prompts ready 2026-09-29)
 
 Candidate to replace the Direction 7 lightbox in the footer. From the
