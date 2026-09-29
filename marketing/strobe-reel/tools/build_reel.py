@@ -85,6 +85,26 @@ def grain(im):
     _gi[0] += 1
     a = np.asarray(im).astype(np.int16) + _grain[(_gi[0] // 2) % len(_grain)]
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+def light_leak(im, k, amt):
+    """Jade/white light band sweeping left to right (k = 0..1), screen-blended."""
+    if amt <= 0: return im
+    x = np.linspace(-1, 1, W)[None, :] - (k * 2.6 - 1.3)
+    y = np.linspace(-1, 1, H)[:, None] * 0.35
+    band = np.exp(-((x + y) ** 2) / 0.08) * amt
+    col = np.array([200, 255, 210], dtype=np.float32)
+    a = np.asarray(im).astype(np.float32)
+    out = 255 - (255 - a) * (1 - band[..., None] * col / 255)
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+def slice_glitch(im, strength, seed):
+    """Tear the image into horizontal bands shifted sideways."""
+    if strength <= 0: return im
+    r = random.Random(seed); a = np.asarray(im).copy(); y = 0
+    while y < H:
+        h = r.randint(24, 140)
+        if r.random() < 0.55:
+            a[y:y + h] = np.roll(a[y:y + h], int(r.uniform(-1, 1) * 140 * strength), axis=1)
+        y += h
+    return Image.fromarray(a)
 def flash(im, k):
     return Image.blend(im, Image.new('RGB', (W, H), (255, 255, 255)), k) if k > 0 else im
 
@@ -101,13 +121,15 @@ timeline += [(None, i < 2, 'end') for i in range(END)]
 assert len(timeline) == 480, len(timeline)
 
 font = ImageFont.truetype(f'{S}/fonts/Fragment_Mono_Regular.ttf', 30)
-def end_card(flash):
+def end_card(flash, scale=1.0):
     bg, fg = ((247, 241, 237), (30, 30, 30)) if flash else ((0, 0, 0), (247, 241, 237))
     f = Image.new('RGB', (W, H), bg)
-    tint = Image.new('RGBA', logo.size, fg + (255,)); tint.putalpha(mask)
-    f.paste(tint, (LX, LY), tint)
+    lg = logo if scale == 1.0 else logo.resize((round(logo.width * scale), round(logo.height * scale)), Image.LANCZOS)
+    lx, ly = (W - lg.width) // 2, (H - lg.height) // 2
+    tint = Image.new('RGBA', lg.size, fg + (255,)); tint.putalpha(lg.split()[3])
+    f.paste(tint, (lx, ly), tint)
     d = ImageDraw.Draw(f); t = 'MANTISSTUDIO.CO.ZA'
-    tw = d.textlength(t, font=font); d.text(((W - tw) / 2, LY + logo.height + 90), t, font=font, fill=fg)
+    tw = d.textlength(t, font=font); d.text(((W - tw) / 2, ly + lg.height + 90), t, font=font, fill=fg)
     return f
 
 ff = imageio_ffmpeg.get_ffmpeg_exe()
@@ -124,7 +146,8 @@ for i, (n, inv, sec) in enumerate(timeline):
     if i == 0 or timeline[i - 1][0] != n: seg_start = i
     pulse = 1 + 0.07 * math.exp(-(i % 15) / 3.0)          # logo bounce on every beat
     if n is None:
-        frame = end_card(inv)
+        k = (i - starts['end']) / (len(timeline) - starts['end'] - 1)
+        frame = end_card(inv, 1 + 0.07 * (1 - (1 - k) ** 2))          # slow zoom-in on the logo
     else:
         base = img(n)[1 if inv else 0]
         z, dx, dy, split = 1.0, 0, 0, 0
@@ -132,7 +155,8 @@ for i, (n, inv, sec) in enumerate(timeline):
             k = (i - seg_start) / 14
             z = 1 + 0.09 * (1 - k) ** 2.2
         elif sec == 'build':
-            z = 1.02
+            creep = max(0, i - (starts['strobe'] - 60)) / 60          # 9.5-11.5 s tension creep
+            z = 1.02 + 0.07 * creep ** 2
             if i - starts['build'] < 8: split = 18 * (1 - (i - starts['build']) / 8)
         elif sec == 'strobe':                                # shake + RGB split
             d = i - starts['strobe']
@@ -141,6 +165,10 @@ for i, (n, inv, sec) in enumerate(timeline):
             dx, dy = random.uniform(-amp, amp), random.uniform(-amp, amp)
             split = (28 * (1 - d / 8) if d < 8 else 0) + (10 if inv else 0)
         frame = rgb_split(zoomed(base, z, dx, dy), split)
+        if sec == 'strobe' and i - starts['strobe'] < 15:            # drop: slice glitch ~0.5 s
+            frame = slice_glitch(frame, 1 - (i - starts['strobe']) / 15, i)
+        if sec == 'build' and i - starts['build'] < 12:               # light leak at 5.0 s
+            frame = light_leak(frame, (i - starts['build']) / 11, 0.75 * (1 - (i - starts['build']) / 14))
         frame = with_logo(frame, inv, pulse)
         for s0 in (starts['build'], starts['strobe']):      # white flash at section changes
             if 0 <= i - s0 < 3: frame = flash(frame, [0.85, 0.45, 0.15][i - s0])

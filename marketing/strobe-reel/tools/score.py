@@ -122,6 +122,29 @@ add(hp(rng.standard_normal(int(SR * 0.4)), 3000) * env(int(SR * 0.4), 0.001, 0.1
 for j in range(8):
     add(blip(), strobe_t + j / 30, 0.14, 0.6 * (-1) ** j)
 
+# ---- revision 5 sound -----------------------------------------------------------
+BUS[0] = 'music'
+# riser 9.5-11.5 s: rising detuned tone with speeding tremolo + accelerating hat roll
+d = 2.0; n = int(SR * d); tt = np.arange(n) / SR
+f = 220 * 2 ** (3 * (tt / d) ** 1.6)
+tone = (osc(f, d, 'saw') + osc(f * 1.01, d, 'saw')) / 2
+trem = 0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(2 + 14 * (tt / d) ** 2) / SR)
+add(lp(tone, 5000) * trem * (tt / d) ** 2, strobe_t - d, 0.10)
+k = 0.0
+while k < d - 0.02:
+    step = 0.125 * (1 - 0.75 * k / d)
+    add(hat(), strobe_t - d + k, 0.10 + 0.12 * k / d, 0.3 * np.sin(k * 9)); k += step
+BUS[0] = 'sfx'
+# bigger drop impact: reverse swell into a sub boom and a noise crack
+sw = hp(rng.standard_normal(int(SR * 0.8)), 2500) * np.linspace(0, 1, int(SR * 0.8)) ** 3
+add(sw, strobe_t - 0.8, 0.22)
+tt = np.arange(int(SR * 1.8)) / SR
+boom = np.sin(2 * np.pi * np.cumsum(38 + 70 * np.exp(-tt * 9)) / SR) * np.exp(-tt * 2.2)
+add(boom, strobe_t, 0.9)
+add(hp(rng.standard_normal(int(SR * 0.5)), 1000) * env(int(SR * 0.5), 0.0005, 0.09), strobe_t, 0.35)
+# whoosh into the end card
+add(swish(0.55, 400, 8000), end_t - 0.5, 0.28)
+
 full = np.stack([BUSES['music'][0] + BUSES['sfx'][0], BUSES['music'][1] + BUSES['sfx'][1]], 1)
 gain = 0.89 / np.max(np.abs(np.tanh(full * 1.4) / np.tanh(1.4)))   # same gain for all exports
 sel = {'music': ['music'], 'sfx': ['sfx']}.get(ONLY, ['music', 'sfx'])

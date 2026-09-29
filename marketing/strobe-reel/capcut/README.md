@@ -1,11 +1,11 @@
-# Mantis strobe reel: CapCut package (revision 4)
+# Mantis strobe reel: CapCut package (revision 5)
 
 ## What's in the package
 
 | File | What it is |
 |---|---|
-| `mantis-strobe-rev4.mp4` | The finished reel with sound. Post this as-is if you don't want to change anything. |
-| `mantis-strobe-rev4-video-only.mp4` | The same video with no sound. Use this as the base in CapCut. |
+| `mantis-strobe-rev5.mp4` | The finished reel with sound. Post this as-is if you don't want to change anything. |
+| `mantis-strobe-rev5-video-only.mp4` | The same video with no sound. Use this as the base in CapCut. |
 | `mantis-strobe-score-full.wav` | The full soundtrack (music + sound effects), exactly as in the finished reel. |
 | `mantis-strobe-score-music.wav` | Music only: heartbeat, drone, kick, bassline, riser, strobe chords, end hit. |
 | `mantis-strobe-score-sfx.wav` | Sound effects only: glass chimes, zoom swishes, whoosh, impact, glitch blips, end ring. |
@@ -30,7 +30,7 @@ Specs: 1080 x 1920 (9:16), 30 fps, 16.0 s, 120 BPM. Audio 48 kHz stereo WAV.
 
 1. Put all the files in one folder, e.g. `Movies/Mantis Strobe`. Don't move or rename them after
    importing, because CapCut links to them where they are.
-2. New project → **Import** → add `mantis-strobe-rev4-video-only.mp4` and the three WAV files.
+2. New project → **Import** → add `mantis-strobe-rev5-video-only.mp4` and the three WAV files.
 3. Drag the video onto the main track at 0:00. Check the project ratio is **9:16** and 30 fps.
 4. Drag `mantis-strobe-score-music.wav` and `mantis-strobe-score-sfx.wav` onto audio tracks, both at
    0:00 (or just `mantis-strobe-score-full.wav` if you won't separate them).

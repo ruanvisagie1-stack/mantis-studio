@@ -7,9 +7,10 @@
 | Timecode | Seconds | Marker |
 |---|---|---|
 | 00:00:00 | 0.0 | Reveal starts (10 hero images, one per beat) |
-| 00:05:00 | 5.0 | Build starts: white flash, whoosh, beat doubles |
-| 00:11:15 | 11.5 | DROP: strobe starts (RGB split, shake, glitch burst) |
-| 00:14:15 | 14.5 | End card: logo lands, sub hit |
+| 00:05:00 | 5.0 | Build starts: white flash, light leak, whoosh, beat doubles |
+| 00:09:15 | 9.5 | Riser and accelerating hat roll; images creep in |
+| 00:11:15 | 11.5 | DROP: strobe starts (slice glitch, RGB split, shake, big impact) |
+| 00:14:15 | 14.5 | End card: whoosh, logo lands, sub hit, slow zoom-in |
 | 00:16:00 | 16.0 | End |
 
 ## Beats
