@@ -108,7 +108,8 @@ def slice_glitch(im, strength, seed):
 def flash(im, k):
     return Image.blend(im, Image.new('RGB', (W, H), (255, 255, 255)), k) if k > 0 else im
 
-timeline = []  # (image number or None, inverted?, section)
+WARN = 45                                          # 3 beats: flashing warning
+timeline = [('warn', False, 'warn')] * WARN  # (image number or None, inverted?, section)
 for n in REVEAL:                                   # 10 beats
     timeline += [(n, False, 'reveal')] * 12 + [(n, True, 'reveal')] * 3
 for n, k in zip(BUILD, spread(len(BUILD), 13 * 15)):   # 13 beats
@@ -118,9 +119,29 @@ for n, k in zip(STROBE, spread(len(STROBE), 6 * 15)):  # 6 beats
     timeline += [(n, False, 'strobe')] * a + [(n, True, 'strobe')] * (k - a)
 END = 3 * 15                                        # 3 beats
 timeline += [(None, i < 2, 'end') for i in range(END)]
-assert len(timeline) == 480, len(timeline)
+assert len(timeline) == 480 + WARN, len(timeline)
 
 font = ImageFont.truetype(f'{S}/fonts/Fragment_Mono_Regular.ttf', 30)
+font_big = ImageFont.truetype(f'{S}/fonts/Fragment_Mono_Regular.ttf', 72)
+font_small = ImageFont.truetype(f'{S}/fonts/Fragment_Mono_Regular.ttf', 38)
+def warn_card(k):
+    """Black card: jade warning triangle, FLASHING IMAGES, one line of detail. k = 0..WARN-1."""
+    a = min(1, k / 6) * min(1, max(0, (WARN - 6 - k) / 6))      # fade in, hold, fade out, 3 black frames
+    f = Image.new('RGB', (W, H), (0, 0, 0))
+    if a <= 0: return f
+    d = ImageDraw.Draw(f)
+    def c(rgb): return tuple(int(v * a) for v in rgb)
+    cx, cy = W // 2, H // 2 - 150
+    tri = [(cx, cy - 135), (cx - 155, cy + 135), (cx + 155, cy + 135)]
+    d.polygon(tri, outline=c(JADE), width=11)
+    d.line([(cx, cy - 40), (cx, cy + 50)], fill=c(JADE), width=14)
+    d.ellipse([cx - 10, cy + 78, cx + 10, cy + 98], fill=c(JADE))
+    for txt, fnt, y, col in [('FLASHING IMAGES', font_big, cy + 230, OFF),
+                             ('This reel contains rapid flashing', font_small, cy + 360, (170, 170, 170)),
+                             ('and strobe effects.', font_small, cy + 415, (170, 170, 170))]:
+        tw = d.textlength(txt, font=fnt); d.text(((W - tw) / 2, y), txt, font=fnt, fill=c(col))
+    return f
+
 def end_card(flash, scale=1.0):
     bg, fg = ((247, 241, 237), (30, 30, 30)) if flash else ((0, 0, 0), (247, 241, 237))
     f = Image.new('RGB', (W, H), bg)
@@ -145,6 +166,8 @@ seg_start = 0
 for i, (n, inv, sec) in enumerate(timeline):
     if i == 0 or timeline[i - 1][0] != n: seg_start = i
     pulse = 1 + 0.07 * math.exp(-(i % 15) / 3.0)          # logo bounce on every beat
+    if n == 'warn':
+        p.stdin.write(grain(warn_card(i)).tobytes()); continue
     if n is None:
         k = (i - starts['end']) / (len(timeline) - starts['end'] - 1)
         frame = end_card(inv, 1 + 0.07 * (1 - (1 - k) ** 2))          # slow zoom-in on the logo
@@ -172,6 +195,10 @@ for i, (n, inv, sec) in enumerate(timeline):
         frame = with_logo(frame, inv, pulse)
         for s0 in (starts['build'], starts['strobe']):      # white flash at section changes
             if 0 <= i - s0 < 3: frame = flash(frame, [0.85, 0.45, 0.15][i - s0])
+    fade = 1.0
+    if 0 <= i - starts['reveal'] < 6: fade = (i - starts['reveal'] + 1) / 7     # up from black after the warning
+    if n is None and len(timeline) - i <= 12: fade = (len(timeline) - i - 1) / 12  # end card to black: seamless loop
+    if fade < 1: frame = Image.eval(frame, lambda v, f=fade: int(v * f))
     p.stdin.write(grain(frame).tobytes())
 p.stdin.close(); p.wait()
 # cut list for syncing audio
