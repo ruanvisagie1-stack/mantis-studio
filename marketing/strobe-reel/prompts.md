@@ -1,7 +1,7 @@
 # Strobe reel: Nano Banana Pro prompts (2026-09-29)
 
 Settings for every image: Nano Banana Pro, 9:16, attach the matching
-reference image. Save the result as the number shown (01.png ... 15.png)
+reference image. Save the result as the number shown (01.png ... 16.png)
 and put it in `marketing/strobe-reel/images/`.
 
 Palette: jade green #53B154, deep green #012F22, black #1E1E1E, off-white #F7F1ED.
@@ -50,3 +50,6 @@ Hyper-realistic macro photograph of a jade-green praying mantis (#53B154) perche
 
 ## 15: Circuit visor portrait
 Hyper-realistic studio fashion portrait of a young man, head and shoulders, facing the camera straight on, vertical 9:16, face centred. His eyes are completely covered by a rectangular visor made from a real printed circuit board: jade-green solder mask (#53B154), fine gold and copper traces, tiny chips and components, chrome edges, catching the light. His skin and neck are dusted with speckled body paint in jade green, deep green (#012F22), black and off-white, densest on the neck and shoulders and fading toward the lips. Glossy dark hair with a faint green iridescent sheen. Calm, neutral expression, lips closed. Background: flat seamless off-white-grey. Lighting: large softbox from the front, crisp skin texture and pores, subtle specular highlights on the visor, shot on an 85mm lens at f/5.6, editorial fashion-campaign quality, fine grain. No text, no watermark, no rainbow colours.
+
+## 16: Quilled mantis anatomy
+Hyper-realistic macro photograph of a paper-quilling artwork: a sagittal cross-section of a praying mantis head and upper thorax, shown in side profile facing left, vertical 9:16, subject centred against a pure black background. The entire anatomy is built from thousands of tightly rolled and coiled paper strips standing on edge: the large compound eye as a dome of tiny concentric paper coils, the brain and nerve cord as flowing ribbons of folded strips, the mandibles and mouthparts as layered crescents, the muscles of the neck and raptorial foreleg as long parallel bands of paper, and the exoskeleton outlined by a crisp double border of rolled paper. Palette limited to jade green (#53B154), deep bottle green (#012F22), soft mint, cream, off-white (#F7F1ED) and a touch of warm gold, with honeycomb-like paper-coil fill textures in the thorax. Lighting: soft raking light from the upper left, revealing the depth and edges of every paper coil, gentle shadows between the strips, 100mm macro sharpness, museum art-photography quality. No text, no watermark, no red or pink flesh tones.
