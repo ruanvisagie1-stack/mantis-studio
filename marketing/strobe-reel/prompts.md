@@ -1,7 +1,7 @@
 # Strobe reel: Nano Banana Pro prompts (2026-09-29)
 
 Settings for every image: Nano Banana Pro, 9:16, attach the matching
-reference image. Save the result as the number shown (01.png ... 36.png)
+reference image. Save the result as the number shown (01.png ... 40.png)
 and put it in `marketing/strobe-reel/images/`.
 
 Palette: jade green #53B154, deep green #012F22, black #1E1E1E, off-white #F7F1ED.
@@ -113,3 +113,15 @@ Hyper-realistic 3D render of a misty ancient forest clearing, vertical 9:16. A g
 
 ## 36: Stained glass guardian
 Hyper-realistic photograph of a tall Gothic arched stained-glass church window glowing against a dark stone interior, vertical 9:16, window centred and filling most of the frame. The window depicts a praying mantis standing upright like a saint-knight: its jade-green exoskeleton (#53B154) rendered as painted glass panels shaped like polished armour, raptorial forelegs folded calmly over the hilt of a long sword pointing down, a luminous halo of pale jade and off-white glass behind its triangular head, and a flowing cloak of deep bottle-green glass (#012F22) patterned with small mantis emblems. Behind it, a background of dark green foliage-patterned glass; above, a pointed tracery of off-white leaf motifs; the border is a frame of small clear and off-white textured glass squares. At the base, a single plaque panel with the words "MANTIS STUDIO" in classic stained-glass lettering. Black lead lines throughout, light glowing through the glass with rich saturation, fine texture in the painted details, sharp architectural photography. No other text or names, no red or orange glass, no watermark.
+
+## 37: Anatomy collage
+Editorial mixed-media collage illustration, vertical 9:16, on a textured pale sage-grey paper background (#F7F1ED with a faint green tint). Centred, an arrangement of cut-out fragments fitted together like a puzzle: a vintage engraved cross-section diagram of a praying mantis head with small numbered anatomical labels, a black-and-white crop of a human eye, a partial clock dial with numbers 9 to 1, a strip of an old paper ruler, a torn scrap of printed paper with a large number "07", and a halftone black-and-white photo of a raised mantis foreleg. Scattered around: small jade-green (#53B154) triangles and dots, thin jade-green lines ending in circles, a jade-green grid square, and a deep green (#012F22) circle with a fine grid texture. Risograph and photocopy textures, slight misregistration, crisp magazine-illustration quality. No red, orange or blue, no other text, no watermark.
+
+## 38: Engraved archive
+Graphic sheet of vintage stippled halftone engravings arranged in a loose grid, vertical 9:16, black ink on a pale mint off-white background (#F7F1ED with a soft green tint). The engravings: a classical Greek marble bust, a fluted Ionic column, a water droplet splashing into concentric ripples, a winged angel, a lightning bolt, a large detailed praying mantis in profile at the centre of the sheet, a bearded philosopher's head, a Greek temple facade, a radiating sunburst and a small boat on stormy waves. Each rendered in fine stipple and line-engraving dot work, like an old encyclopedia plate. A few elements get a subtle jade-green (#53B154) halftone overprint, the mantis most strongly. Crisp, high-resolution print texture, generous spacing. No text, no watermark.
+
+## 39: Magazine spread
+Hyper-realistic top-down photograph of an open editorial magazine lying on a flat mid-grey surface, the magazine rotated so the spread runs from top to bottom to fill a vertical 9:16 frame, with a soft drop shadow. Across both off-white pages (#F7F1ED), an enormous black-and-white macro photograph of a single praying mantis raptorial foreleg with its sharp serrated spines and hooked tip, sweeping across the gutter like a sculpture, printed in rich deep blacks with fine texture. A small bold condensed headline "BUILT BY NATURE" beside it, followed by a line of tiny italic serif body text that is too small to read, and a small credit line. The single colour accent is a thin jade-green (#53B154) rule under the headline. Clean luxury-magazine layout, lots of white space, soft even light. No other readable text, no watermark.
+
+## 40: Wrapped cover
+Magazine cover design, vertical 9:16, photographed flat. Huge bold geometric sans-serif letters in jade green (#53B154) stacked down the full height of the cover in three rows: "MA", "NT", "IS". The whole cover is wrapped in crinkled, translucent clear plastic film that catches white highlights and softens the letters beneath, as if seen through shrink-wrap. In the top left, a crisp black masthead "MANTIS STUDIO" sits on top of the plastic, with three tiny lines of black text beside it: "Design", "Build", "Evolve". A small barcode block in the bottom left corner. Bright, soft, even studio lighting on an off-white background (#F7F1ED). No red, no other readable text, no watermark.
