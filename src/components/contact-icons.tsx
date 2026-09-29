@@ -1,5 +1,5 @@
 import { EmailIcon, WhatsAppIcon } from "@/components/icons";
-import { studio } from "@/lib/content";
+import { studio, whatsappHref } from "@/lib/content";
 import { iconButtonClassName, iconButtonLightClassName, iconGlyphClassName } from "@/lib/icon-button";
 
 // A short line plus icon-only Email / WhatsApp buttons, in the same square
@@ -7,8 +7,6 @@ import { iconButtonClassName, iconButtonLightClassName, iconGlyphClassName } fro
 // black) and the Services closing contact card (on white). The button labels live
 // in aria-label since the buttons show only icons.
 
-const whatsappEnquiry = `Hi, I’d like to enquire about your services.`;
-const whatsappHref = `https://wa.me/${studio.phoneHref.replace("+", "")}?text=${encodeURIComponent(whatsappEnquiry)}`;
 
 type ContactIconsProps = {
   /** dark = on black, light = on a light surface. */

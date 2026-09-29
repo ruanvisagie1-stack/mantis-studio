@@ -531,6 +531,23 @@
   dashes reworded to a colon / new sentences, "ad-retargeting" -> "ad
   retargeting"). Meaning unchanged.
 
+- 2026-09-28: Nav four-square icon now opens a dropdown menu at every
+  width (was a Home link; the phone-only "Menu" text button and its list
+  are gone). components/site-nav-menu.tsx: Menu (Home, Services, Who We
+  Are, Portfolio PDF; current page = green dot + aria-current), Contact
+  (Email, WhatsApp), Follow (LinkedIn, Instagram), Johannesburg clock.
+  320px right-aligned from sm, bar width on phones; rgba(52,52,52,0.96) +
+  30px blur, rendered as a sibling of the bar (a child could not blur the
+  page behind the bar's own backdrop-filter). Toggle: aria-expanded /
+  "Open menu"/"Close menu", pill + pulled-in squares while open; Escape,
+  outside tap, toggle and any link close it; focus goes to Home on open.
+  .nav-drop entrance in globals.css. whatsappHref moved to lib/content.ts.
+  Then restyled to match the bar exactly (user's call): every link and
+  label in the bar's type (Fragment Mono 14px uppercase -1.12px, white;
+  labels/clock at 60%), bar hover pill + scramble via ScrambleLink (new
+  `external` and `current` props). Nav classes moved to
+  components/nav-styles.ts, shared by bar and dropdown.
+
 ## Discovered During Work
 - 2026-09-27 open items (session handoff):
   - Services page overflows at phone width (389px content on a 375px
