@@ -1,5 +1,5 @@
 """Mantis strobe reel: images flash, each followed by an inverted copy, under the
-logo on a Difference blend; ends on the logo. 30 fps, 120 BPM grid (15 frames/beat)."""
+logo on a Difference blend; ends on the logo. 30 fps, 128.57 BPM grid (14 frames/beat)."""
 import glob, json, subprocess, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 import imageio_ffmpeg
@@ -108,18 +108,20 @@ def slice_glitch(im, strength, seed):
 def flash(im, k):
     return Image.blend(im, Image.new('RGB', (W, H), (255, 255, 255)), k) if k > 0 else im
 
-WARN = 45                                          # 3 beats: flashing warning
-timeline = [('warn', False, 'warn')] * WARN  # (image number or None, inverted?, section)
-for n in REVEAL:                                   # 10 beats
-    timeline += [(n, False, 'reveal')] * 12 + [(n, True, 'reveal')] * 3
-for n, k in zip(BUILD, spread(len(BUILD), 13 * 15)):   # 13 beats
-    timeline += [(n, False, 'build')] * (k - 3) + [(n, True, 'build')] * 3
-for n, k in zip(STROBE, spread(len(STROBE), 6 * 15)):  # 6 beats
-    a = (k + 1) // 2
-    timeline += [(n, False, 'strobe')] * a + [(n, True, 'strobe')] * (k - a)
-END = 3 * 15                                        # 3 beats
+BF = 14                                            # frames per beat: 30 fps / 14 = 128.57 BPM
+WARN = 3 * BF                                      # 3 beats: flashing warning
+timeline = [('warn', False, 'warn')] * WARN        # (image number or None, inverted?, section)
+for n in REVEAL:                                   # 10 beats: one image per beat
+    timeline += [(n, False, 'reveal')] * 11 + [(n, True, 'reveal')] * 3
+for n in BUILD:                                    # 12 beats: one image per half-beat
+    timeline += [(n, False, 'build')] * 5 + [(n, True, 'build')] * 2
+for j, n in enumerate(STROBE[:-1]):                # 6 beats: one image per 16th (4,3,4,3 frames)
+    k = 4 if j % 2 == 0 else 3
+    timeline += [(n, False, 'strobe')] * 2 + [(n, True, 'strobe')] * (k - 2)
+timeline += [(STROBE[-1], False, 'strobe')] * 10 + [(STROBE[-1], True, 'strobe')] * 4   # 1 beat on the MANTIS cover
+END = 4 * BF                                       # 4 beats
 timeline += [(None, i < 2, 'end') for i in range(END)]
-assert len(timeline) == 480 + WARN, len(timeline)
+assert len(timeline) == 36 * BF, len(timeline)
 
 font = ImageFont.truetype(f'{S}/fonts/Fragment_Mono_Regular.ttf', 30)
 font_big = ImageFont.truetype(f'{S}/fonts/Fragment_Mono_Regular.ttf', 72)
@@ -165,7 +167,7 @@ for i, (n, inv, sec) in enumerate(timeline):
 seg_start = 0
 for i, (n, inv, sec) in enumerate(timeline):
     if i == 0 or timeline[i - 1][0] != n: seg_start = i
-    pulse = 1 + 0.07 * math.exp(-(i % 15) / 3.0)          # logo bounce on every beat
+    pulse = 1 + 0.07 * math.exp(-(i % BF) / 3.0)          # logo bounce on every beat
     if n == 'warn':
         p.stdin.write(grain(warn_card(i)).tobytes()); continue
     if n is None:
@@ -178,7 +180,7 @@ for i, (n, inv, sec) in enumerate(timeline):
             k = (i - seg_start) / 14
             z = 1 + 0.09 * (1 - k) ** 2.2
         elif sec == 'build':
-            creep = max(0, i - (starts['strobe'] - 60)) / 60          # 9.5-11.5 s tension creep
+            creep = max(0, i - (starts['strobe'] - 4 * BF)) / (4 * BF)   # last 4 beats before the drop
             z = 1.02 + 0.07 * creep ** 2
             if i - starts['build'] < 8: split = 18 * (1 - (i - starts['build']) / 8)
         elif sec == 'strobe':                                # shake + RGB split
@@ -188,8 +190,8 @@ for i, (n, inv, sec) in enumerate(timeline):
             dx, dy = random.uniform(-amp, amp), random.uniform(-amp, amp)
             split = (28 * (1 - d / 8) if d < 8 else 0) + (10 if inv else 0)
         frame = rgb_split(zoomed(base, z, dx, dy), split)
-        if sec == 'strobe' and i - starts['strobe'] < 15:            # drop: slice glitch ~0.5 s
-            frame = slice_glitch(frame, 1 - (i - starts['strobe']) / 15, i)
+        if sec == 'strobe' and i - starts['strobe'] < BF:            # drop: slice glitch ~0.5 s
+            frame = slice_glitch(frame, 1 - (i - starts['strobe']) / BF, i)
         if sec == 'build' and i - starts['build'] < 12:               # light leak at 5.0 s
             frame = light_leak(frame, (i - starts['build']) / 11, 0.75 * (1 - (i - starts['build']) / 14))
         frame = with_logo(frame, inv, pulse)
