@@ -1,7 +1,7 @@
 # Strobe reel: Nano Banana Pro prompts (2026-09-29)
 
 Settings for every image: Nano Banana Pro, 9:16, attach the matching
-reference image. Save the result as the number shown (01.png ... 26.png)
+reference image. Save the result as the number shown (01.png ... 28.png)
 and put it in `marketing/strobe-reel/images/`.
 
 Palette: jade green #53B154, deep green #012F22, black #1E1E1E, off-white #F7F1ED.
@@ -83,3 +83,9 @@ Hyper-realistic studio photograph of a transparent glass human hand raised with 
 
 ## 26: Specimen frames poster
 Graphic poster, vertical 9:16, on a near-black background with heavy risograph print texture and grain. Layered, overlapping monochrome X-ray images of praying mantis exoskeletons and skeletal forelegs in bright jade green (#53B154), repeated and offset at different scales and angles, some faded and semi-transparent, forming a dense, dynamic collage centred in the frame. A solid flat band of deep green (#012F22) runs along the bottom sixth of the poster. In the lower left of that band, small off-white lowercase text "specimen frames"; in the lower right, small text "mantis studio". Weathered photocopy aesthetic, slight misregistration, editorial poster design. No other text, no watermark.
+
+## 27: Fresco fragment poster
+Editorial graphic poster, vertical 9:16. Background: a soft painted sky of pale mint-grey and off-white clouds (#F7F1ED tones with a faint green cast). Centred on it, an irregular torn-edge fragment cut from a Baroque ceiling fresco: angels in flowing drapery swooping above a group of robed philosophers reading books beneath a tree, painted in rich oil tones where the robes and drapery are shifted into jade green (#53B154), deep green (#012F22), cream and muted gold, and a single jade-green praying mantis perches on the open book of the central scholar. Layered over the fresco in large off-white type, three words stacked down the poster: "BUILT" at the top, "TO" in the middle and "OUTLAST" at the bottom, each word mixing a clean bold geometric sans-serif with one or two swash calligraphic serif letters. Small off-white text "MANTIS STUDIO" in the lower right corner. Crisp print quality, subtle paper grain. No other text, no watermark.
+
+## 28: Ceiling of the gods
+Hyper-realistic photograph looking straight up at an ornate Baroque palace ceiling fresco, vertical 9:16, filling the frame: gods, goddesses and cherubs lounging on billowing clouds against a pale sky, with an eagle, trumpeting angels and a marble column at the edges. Faithful old-master painting detail with visible age and craquelure, but the draperies are recoloured into jade green (#53B154), deep bottle green (#012F22), cream and muted gold instead of red and blue. Hidden among the figures in the centre, a goddess holds out her hand to a large jade-green praying mantis perched on her finger. In the lower third, a clean lowercase off-white wordmark "mantis studio" in a bold rounded geometric sans-serif, small and centred. Soft natural light, slight low-angle perspective, fine grain. No other text, no watermark.
