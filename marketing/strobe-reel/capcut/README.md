@@ -1,13 +1,13 @@
-# Mantis strobe reel: CapCut package (revision 9)
+# Mantis strobe reel: CapCut package (revision 10)
 
 ## What's in the package
 
 | File | What it is |
 |---|---|
-| `mantis-strobe-rev9.mp4` | The finished reel with the melodic techno score. Post this as-is if you don't want to change anything. |
+| `mantis-strobe-rev10.mp4` | The finished reel with the melodic techno score. Post this as-is if you don't want to change anything. |
 | `mantis-strobe-rev8-video-only.mp4` | The same video with no sound. Use this as the base in CapCut. |
 | `mantis-strobe-score-full.wav` | The full soundtrack (music + sound effects), exactly as in the finished reel. |
-| `mantis-strobe-score-music.wav` | Music only (dark techno, 128.57 BPM, A minor, minor chords only: low rolling arpeggio, pads, rolling bass, rumble, riser, acid riff and stabs in the drop, end hit). |
+| `mantis-strobe-score-music.wav` | Music only (uplifting melodic techno, 128.57 BPM, Am-F-C-G: supersaw pads, rolling arpeggio, rolling bass, rumble, pitch-rising riser, soaring supersaw lead in the drop, end hit). |
 | `mantis-strobe-score-sfx.wav` | Sound effects only: low thuds and swishes on the reveal cuts, whooshes, noise riser, drop impact, glitch crackles (no bells). |
 | `markers.md` | Section times, every beat and every image cut. |
 
