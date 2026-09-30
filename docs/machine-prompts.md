@@ -357,6 +357,72 @@ Second 2-3: everything settles: the profile heads and the frame swing smoothly b
 Quiet, intelligent, precise, photoreal. Seamless loop: the last frame matches the first frame exactly. The faces never change expression, open their eyes or speak, no heads detach, no new objects, no cable appears, no smoke, no sparks, no lens flare, no people, no text.
 ```
 
+## Direction 17: Modular cube frame (prompts ready 2026-09-30)
+
+Candidate to replace the Direction 7 lightbox in the footer. From the
+user's product render: a floating cluster of open, bolted aluminium cube
+frames seen from below, fitted with coloured moulded plastic panels
+(cobalt blue, lime), an orange-and-blue framed square screen and a second
+screen hanging open underneath, both showing monospace readouts. Kept:
+form, materials, camera and composition. Change asked by the user: the
+colours follow the site palette. Mapping: cobalt blue -> Crescimento
+#012F22 (brand dark), lime -> Confianca #53B154 (accent), orange ->
+Off-white #F7F1ED, black parts -> Black #1E1E1E, aluminium stays
+aluminium; screen readouts are Confianca green blocks and lines with no
+readable text. Also: pure black #000000 background instead of pale grey;
+three clear acrylic tubes carrying Confianca green liquid leave the lower
+right of the cluster and run out of the right edge, so the site's tubes
+join them end to end (`approach: "right"`, as for Direction 7).
+
+Higgsfield: Nano Banana Pro, 4:3 landscape, 4K, reference uploaded.
+Seedance 2.0, image to video, 4:3, 1080p, 8s, sound off. Clip A with the
+still as first AND last frame (loop); clip B with the still as first
+frame only (plays once as the cables arrive, then holds; `wake`).
+
+Site wiring after it's chosen: measure the three tube exit points on clip
+frame 0 into `server` in src/lib/cables/machines.ts.
+
+### Still
+```
+A hyper-realistic 8K product photograph of one object, seen from one angle only. This is not a collage: no multiple views, no insets, no second copy of the object. Use the reference image for the object's design, construction, proportions, materials, lighting and camera exactly, but change every colour as described below. Do not copy the pale grey background, the original blue, lime or orange colours, or any text on the screens.
+
+THE OBJECT: a floating modular device about 40 centimetres across, exactly like the reference: a cluster of four open cube frames joined together, each frame made of machined, bead-blasted silver aluminium extrusion with rows of small black hex screws along every edge, rounded inner corners and precise black rubber gaskets. The open faces show glimpses of black internal rails and brackets. The frames are fitted with thick, matte, moulded plastic panels and trims with soft rounded edges, recessed pockets and small clip tabs, exactly as in the reference, in these colours:
+- every panel and frame that is cobalt blue in the reference is deep forest green (#012F22), matte, almost black-green, with soft highlights on its rounded edges;
+- every panel and trim that is lime in the reference is bright leaf green (#53B154), matte;
+- the part of the screen frame that is orange in the reference is warm off-white (#F7F1ED), matte;
+- the black internal parts stay near-black (#1E1E1E);
+- the aluminium stays silver.
+On the right face, a square screen set in a thick two-tone frame (deep forest green on the left, warm off-white on the right) with screws at the corners. Hanging open on its hinge underneath the cluster, a second, larger flat screen in a black and aluminium frame with a small off-white tab. Both screens are black and show a sharp, glowing leaf-green (#53B154) monospace-style readout made only of short horizontal bars, dots, blocks and lines arranged like columns of data, with no letters, no numbers and no readable text.
+
+THE TUBES: exactly three clear, glossy acrylic tubes about 1.5 centimetres across, each filled with glowing green liquid (#53B154), leave the underside of the lower right cube frame through three small polished steel collars, a few centimetres apart. They hang down in soft, slightly separated curves and sweep out to the right in three gently curving, almost parallel lines, and leave the frame at the right-hand edge. They catch highlights and cast faint green reflections.
+
+CAMERA AND FRAMING: the same camera as the reference: a low three-quarter view looking up at the object from below and to the front left, 85 mm lens, the object floating in the air. The object floats left of centre and fills about 80% of the frame height. The tubes cross the black space below and to its right. 4:3 landscape.
+
+LIGHT AND BACKGROUND: the background is completely pure black #000000 from edge to edge: a black void with no grey backdrop, no floor, no gradient and no haze. Soft, even studio light like the reference, a large soft key from above left and gentle fill, so the aluminium shows fine bead-blasted texture and crisp edge highlights and the matte plastics show their true colours. The screens glow softly. A faint green spill lights the tubes. Nothing lights the background.
+
+STYLE: hyper-realistic 8K product photograph, indistinguishable from a real studio photo of a physical industrial-design prototype, shot on a medium-format camera. Ultra-sharp detail: the screws, the machined aluminium, the gaskets, the moulded plastic with its fine texture and parting lines, the screen pixels, the gloss of the tubes and the liquid inside them. Physically accurate materials and light. No CGI look, no illustration, no over-smoothing, no blur, no lens flare. No text, no letters, no numbers, no logos, no watermark, no people, no other objects.
+```
+
+### Clip A: idle (seamless loop, plays before the cables arrive)
+```
+Use the reference image as the exact first frame AND the exact last frame of the video: same framing, object, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The object hangs perfectly still in the air: it does not float, bob, rotate or drift; the frames, panels, the hanging screen and the three tubes never move.
+
+Only the screens change: the green bars and blocks on both screens scroll slowly upward like a quiet data readout, a small green cursor block blinks slowly, and a faint soft reflection slides across the glass of the square screen. The green liquid in the tubes shimmers faintly.
+
+Calm, precise, quietly working, photoreal. Seamless loop: the last frame matches the first frame exactly. No flashing, no letters or numbers appear, no new objects, no people.
+```
+
+### Clip B: boot (plays once when the cables arrive, recommended)
+```
+Use the reference image as the exact first frame of the video: same framing, object, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time and the overall exposure stays constant. The object stays perfectly still in the air; the frames, panels, the hanging screen and the three tubes stay completely rigid and motionless.
+
+Second 0-2: the device idling. Then three pulses of brighter green light travel along the three tubes from the right edge of the frame toward the device, one after another, and disappear into the steel collars under the lower right frame.
+Second 2-5: power runs through the cluster: a thin line of green light traces along the black gaskets of each cube frame in turn, from the lower right cube to the upper left one, and small green indicator lights switch on in the recesses of the leaf-green panels.
+Second 5-8: both screens reboot: they clear to black, then fill smoothly from top to bottom with fresh rows of bright leaf-green bars and blocks, and a large green progress bar on the square screen fills from left to right and holds. End on the fully powered device, the screens steady, the gasket lines softly lit.
+
+Precise, satisfying, industrial, photoreal. Smooth changes in light, no flashing, no letters or numbers, no sparks, no smoke, no new objects, no people.
+```
+
 ## Direction 16: Acrylic glow box (prompts ready 2026-09-30)
 
 Candidate to replace the Direction 7 lightbox in the footer. From the
