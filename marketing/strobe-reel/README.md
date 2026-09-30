@@ -70,3 +70,7 @@ Timings are in `capcut/markers.md`.
 
 Same as revision 18, but the images keep their original colours (no black-and-white grade), so the
 rich greens stay. The negatives flip brightness only, so colours carry through. Timing and score unchanged.
+
+## Revision 20 (2026-09-30)
+
+Same as revision 19 with the centre logo 20% bigger (190 → 228 px wide).

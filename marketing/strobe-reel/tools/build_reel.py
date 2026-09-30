@@ -1,4 +1,4 @@
-"""Mantis strobe reel, revision 19: the Aurea / Ecwora look.
+"""Mantis strobe reel, revision 20: the Aurea / Ecwora look.
 Images in their original colours, every image shown positive then negative
 (brightness inverted, greens stay green), a small static logo that flips ink with the frame,
 hairline crosshairs and mono labels, and three brand cards (app icon, wordmark, browser bar).
@@ -59,7 +59,7 @@ def img(n):
 mark_src = Image.open(f'{S}/strobe/mark-white.png').convert('RGBA')
 def mark_mask(w):
     return mark_src.resize((w, round(mark_src.height * w / mark_src.width)), Image.LANCZOS).split()[3]
-MW = 190
+MW = 228                                    # rev 20: 20% bigger than rev 19 (190)
 MARK = mark_mask(MW)
 CX, CY = W // 2, H // 2
 

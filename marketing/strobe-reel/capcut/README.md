@@ -1,11 +1,11 @@
-# Mantis strobe reel: CapCut package (revision 19)
+# Mantis strobe reel: CapCut package (revision 20)
 
 ## What's in the package
 
 | File | What it is |
 |---|---|
-| `mantis-strobe-rev19.mp4` | The finished reel with the melodic techno score. Post this as-is if you don't want to change anything. |
-| `mantis-strobe-rev19-video-only.mp4` | The same video with no sound. Use this as the base in CapCut. |
+| `mantis-strobe-rev20.mp4` | The finished reel with the melodic techno score. Post this as-is if you don't want to change anything. |
+| `mantis-strobe-rev20-video-only.mp4` | The same video with no sound. Use this as the base in CapCut. |
 | `mantis-strobe-score-full.wav` | The full soundtrack (music + sound effects), exactly as in the finished reel. |
 | `mantis-strobe-score-music.wav` | Music only (melodic techno, 128.57 BPM, Am-G-F-E: warm saw arpeggio with octave jumps, low pads, rumble, rolling bass, claps and hats, riser, gliding dark lead in the drop, end hit). |
 | `mantis-strobe-score-sfx.wav` | Sound effects only: low thuds and swishes on the reveal cuts, whooshes, noise riser, drop impact, glitch crackles, thuds on the brand cards (no bells). |
@@ -15,7 +15,7 @@ The two videos are sent in the chat (too large for the repo). The WAVs and marke
 the `claude/retry-imx3tn` branch. Together the music and SFX files sound like the full file; use them
 separately when you want to swap or rebalance one side.
 
-Look (after the Aurea and Ecwora reference reels): every image in its original colours (rich greens kept), shown positive then negative (brightness flipped, colours kept, so greens stay green). A small static logo sits in the centre and flips between off-white and near-black with the frame, with hairline crosshairs or frames and small mono labels (index number, studio name, Johannesburg coordinates). Three brand cards: an app icon with a jade glow, the "mantis studio" wordmark, and a browser bar with mantisstudio.co.za. No RGB split, shake or light leaks: clean cuts only.
+Look (after the Aurea and Ecwora reference reels): every image in its original colours (rich greens kept), shown positive then negative (brightness flipped, colours kept, so greens stay green). A small static logo (228 px wide) sits in the centre and flips between off-white and near-black with the frame, with hairline crosshairs or frames and small mono labels (index number, studio name, Johannesburg coordinates). Three brand cards: an app icon with a jade glow, the "mantis studio" wordmark, and a browser bar with mantisstudio.co.za. No RGB split, shake or light leaks: clean cuts only.
 
 Specs: 1080 x 1920 (9:16), 30 fps, 21.00 s (45 beats at 128.57 BPM, 14 frames per beat). Audio 48 kHz stereo WAV.
 
@@ -37,7 +37,7 @@ Specs: 1080 x 1920 (9:16), 30 fps, 21.00 s (45 beats at 128.57 BPM, 14 frames pe
 
 1. Put all the files in one folder, e.g. `Movies/Mantis Strobe`. Don't move or rename them after
    importing, because CapCut links to them where they are.
-2. New project → **Import** → add `mantis-strobe-rev19-video-only.mp4` and the three WAV files.
+2. New project → **Import** → add `mantis-strobe-rev20-video-only.mp4` and the three WAV files.
 3. Drag the video onto the main track at 0:00. Check the project ratio is **9:16** and 30 fps.
 4. Drag `mantis-strobe-score-music.wav` and `mantis-strobe-score-sfx.wav` onto audio tracks, both at
    0:00 (or just `mantis-strobe-score-full.wav` if you won't separate them).
