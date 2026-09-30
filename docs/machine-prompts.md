@@ -357,6 +357,69 @@ Second 2-3: everything settles: the profile heads and the frame swing smoothly b
 Quiet, intelligent, precise, photoreal. Seamless loop: the last frame matches the first frame exactly. The faces never change expression, open their eyes or speak, no heads detach, no new objects, no cable appears, no smoke, no sparks, no lens flare, no people, no text.
 ```
 
+## Direction 13: Wired mind (prompts ready 2026-09-30)
+
+Candidate to replace the Direction 7 lightbox in the footer. From the
+user's retro illustration: a woman in profile, facing left, the back and
+top of her head replaced by an exposed machine (steel chassis, two small
+pale-teal screens, valves, connectors, hoses), a coiled orange
+intestine-like tube on top, a fan of fine orange nerve filaments, and
+thin wires hanging down past her face. Kept: composition, machine,
+colours and mood, as a hyper-realistic photo with the reference's faded
+1970s print colour. Changes: pure black #000000 background instead of
+sage green; all writing (the headband and screens) removed, since image
+models garble it; the loose wires and filaments end inside the frame; three
+clear acrylic tubes carrying Confianca green liquid (#53B154) leave the
+back of the machine and run out of the right edge, so the site's tubes
+join them end to end (`approach: "right"`, as for Direction 7).
+
+Higgsfield: Nano Banana Pro, 4:3 landscape, 4K, reference uploaded.
+Seedance 2.0, image to video, 4:3, 1080p, 8s, sound off. Clip A with the
+still as first AND last frame (loop); clip B with the still as first
+frame only (plays once as the cables arrive, then holds; `wake`).
+
+Site wiring after it's chosen: measure the three tube exit points on clip
+frame 0 into `server` in src/lib/cables/machines.ts.
+
+### Still
+```
+A hyper-realistic 8K photograph of one person seen from one angle only. This is not a collage: no multiple views, no insets, no second person. Use the reference image for the composition, the machine, the orange tube and wires, the colours and the mood exactly, but make it a real photograph, not an illustration. Do not copy the sage-green background or any writing.
+
+THE WOMAN: a young East Asian woman in exact side profile, facing left, calm and absorbed, eyes half-lowered, lips closed, as in the reference. Warm natural skin with real pores and fine texture, a faint warm-yellow cast as in the reference. Long straight dark hair falls from under the machine along her cheek and neck, a few strands loose. She wears a pale, high-collared off-white shirt; her shoulder and upper back are in frame at the bottom right, fading into the black.
+
+THE MACHINE: from her brow line up and back, the top and back of her head are replaced by an exposed machine exactly like the reference: a flat, worn olive-grey steel band around the head at brow height with a plain faded orange strip along its front edge; above and behind it a dense steel chassis of small motors, valves, pipe fittings, screws, knurled knobs and connectors; on the side of the head, a boxy steel frame holding two small stacked screens glowing a soft pale teal with faint horizontal scan lines and no text; below it, where the back of the skull and the nape would be, small brass and steel connectors, a little spark-plug-like valve and grey braided hoses wrapping down around the back of her neck into her collar. The metal is worn, oily and real, with scratches and dull patina.
+
+THE ORANGE TUBE AND NERVES: coiled across the top of the machine, a thick, glossy, segmented orange-red tube (#F0602A) like a living intestine, looping over itself exactly like the reference, wet and slightly translucent, with fine orange capillaries on its surface. From it and from the machine, a fan of very fine orange nerve filaments and thin orange and red wires spreads up and back into the air and curls down behind her, and thin dark and orange wires hang down past her face and chin. All of these loose wires and filaments end or curl back within the frame; none of them leaves the frame.
+
+THE TUBES: exactly three clear, glossy acrylic tubes about 1.5 centimetres across, each filled with glowing green liquid (#53B154), plug into the back of the machine through three small polished steel collars, one above another at the back of the head, and run out to the right in three gently curving, slightly separated, almost parallel lines, each with a soft natural sag, leaving the frame at the right-hand edge at three different heights. They catch highlights and cast faint green reflections.
+
+CAMERA AND FRAMING: the same framing as the reference: a straight side profile at eye level, 85 mm lens, from the top of the orange coil down to her shoulder, her face left of centre, the machine in the middle, the three tubes crossing the black space to the right. 4:3 landscape, with black space on the left in front of her face and above the orange coil.
+
+LIGHT AND BACKGROUND: the background is completely pure black #000000 from edge to edge: a black void with no wall, no gradient and no haze. Soft, warm, diffused studio light from the front left lights her face, the metal and the orange tube evenly, like the flat, soft light of the reference; the teal screens glow softly; the orange coil has wet highlights. Her shoulder and the bottom of the frame fall off gently into black. The colour has the faded, warm, slightly desaturated tone of a 1970s print, as in the reference. A faint green spill lights the tubes. Nothing lights the background.
+
+STYLE: hyper-realistic 8K photograph, indistinguishable from a real editorial photo of a physical practical-effects piece, shot on a medium-format film camera, fine film grain. Ultra-sharp detail: skin texture, individual hair strands, worn metal, wet orange tube, fine filaments, the gloss of the tubes and the liquid inside them. No CGI look, no illustration or painting style, no over-smoothing, no lens flare. No text, no letters, no characters, no logos, no watermark, no other people, no other objects.
+```
+
+### Clip A: the mind idles (seamless loop, plays before the cables arrive)
+```
+Use the reference image as the exact first frame AND the exact last frame of the video: same framing, woman, machine, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The woman's head and body stay still in exact profile; the machine and the three green tubes never move.
+
+Small, quiet life: the orange coil on top slowly pulses, a gentle wave running along its segments like peristalsis; the fine orange filaments sway slightly as if in water; the hanging wires drift a little; faint scan lines roll slowly down the two teal screens; a small valve on the machine ticks once. She breathes slowly, her shoulder rising and falling slightly, and blinks once. A few loose strands of hair move gently. The green liquid in the tubes shimmers faintly.
+
+Quiet, hypnotic, slightly uncanny, photoreal. Seamless loop: the last frame matches the first frame exactly. No speaking, no head turning, no change of expression, no new objects, no text, no flashing.
+```
+
+### Clip B: the signal arrives (plays once when the cables arrive, recommended)
+```
+Use the reference image as the exact first frame of the video: same framing, woman, machine, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time and the overall exposure stays constant. The woman's head stays in exact profile; the machine and the three green tubes stay rigid and motionless.
+
+Second 0-2: calm, as in the first frame. Then three pulses of brighter green light travel along the three tubes from the right edge of the frame toward the back of her head, one after another, and disappear into the steel collars.
+Second 2-5: the machine wakes: the two teal screens brighten and fill with fast rolling lines of soft green light, small valves open with a puff of steam, and a strong wave of motion runs along the orange coil from back to front. The fine orange nerve filaments light up one after another from their roots to their tips, glowing warm orange like neurons firing, spreading outward in a slow bloom.
+Second 5-8: she lifts her eyes and raises her chin very slightly, as if an idea has arrived, and lets out a slow breath. The filaments keep a soft warm glow, the screens settle to a steady green, the coil pulses calmly. End on this still, awake moment.
+
+Photoreal, cinematic, awe-inspiring, not frightening. Smooth changes in light, never flashing. No speaking, no smiling, no head turning, no sparks, no smoke other than the small puffs of steam, no new objects, no text.
+```
+
 ## Direction 12: Mantis head cabinet (prompts ready 2026-09-30)
 
 Candidate to replace the Direction 7 lightbox in the footer. From the
