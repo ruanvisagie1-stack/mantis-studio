@@ -1,5 +1,5 @@
-"""Mantis strobe reel, revision 18: the Aurea / Ecwora look.
-Black-and-white grade with green as the only colour, every image shown positive then negative
+"""Mantis strobe reel, revision 19: the Aurea / Ecwora look.
+Images in their original colours, every image shown positive then negative
 (brightness inverted, greens stay green), a small static logo that flips ink with the frame,
 hairline crosshairs and mono labels, and three brand cards (app icon, wordmark, browser bar).
 30 fps, 128.57 BPM grid (14 frames per beat).
@@ -51,7 +51,7 @@ cache = {}
 def img(n):
     if n not in cache:
         im = ImageOps.fit(Image.open(IMGS[n - 1]).convert('RGB'), (W, H), Image.LANCZOS)
-        g = grade(im)
+        g = im                                   # rev 19: original colours, no grade
         cache[n] = (g, negative(g))
     return cache[n]
 

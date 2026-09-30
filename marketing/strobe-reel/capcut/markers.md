@@ -1,4 +1,4 @@
-# Mantis strobe reel: cut and beat markers (revision 18)
+# Mantis strobe reel: cut and beat markers (revision 19)
 
 30 fps, 128.57 BPM (one beat = 14 frames = 0.467 s), 21.00 s total, 45 beats. Timecode = seconds:frames.
 

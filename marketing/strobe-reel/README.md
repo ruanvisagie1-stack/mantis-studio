@@ -65,3 +65,8 @@ crosshairs and mono labels, and app-icon, wordmark and browser-bar cards. 630 fr
 `strobe/mark-white.png` and `fonts/Switzer_Variable_Regular.ttf`), then
 `tools/score_v18.py out-cuts.json score.wav` (`ONLY=music` / `ONLY=sfx` for stems).
 Timings are in `capcut/markers.md`.
+
+## Revision 19 (2026-09-30)
+
+Same as revision 18, but the images keep their original colours (no black-and-white grade), so the
+rich greens stay. The negatives flip brightness only, so colours carry through. Timing and score unchanged.
