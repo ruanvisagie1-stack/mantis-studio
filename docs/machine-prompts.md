@@ -357,6 +357,64 @@ Second 2-3: everything settles: the profile heads and the frame swing smoothly b
 Quiet, intelligent, precise, photoreal. Seamless loop: the last frame matches the first frame exactly. The faces never change expression, open their eyes or speak, no heads detach, no new objects, no cable appears, no smoke, no sparks, no lens flare, no people, no text.
 ```
 
+## Direction 18: Glass nervous system torso (prompts ready 2026-09-30)
+
+Candidate to replace the Direction 7 lightbox in the footer. From the
+user's photo: a crystal-clear cast resin human torso seen from behind,
+with a vivid blue and teal nerve network branching from the spine across
+the back, shoulders and arms, a lime-green and yellow spinal cord,
+darker red organs faint inside, and tiny trapped air bubbles in the resin.
+Kept: the object, colours and close, tactile photographic feel. Changes:
+pure black #000000 background instead of the pale gallery; framed wider
+(full torso bust on a clear base) so it sits in the 4:3 footer frame;
+three clear acrylic tubes carrying Confianca green liquid (#53B154)
+leave the back of the base at the bottom of the spine and run out of the
+right edge, so the site's tubes join them end to end (`approach:
+"right"`, as for Direction 7).
+
+Higgsfield: Nano Banana Pro, 4:3 landscape, 4K, reference uploaded.
+Seedance 2.0, image to video, 4:3, 1080p, 8s, sound off. Clip A with the
+still as first AND last frame (loop); clip B with the still as first
+frame only (plays once as the cables arrive, then holds; `wake`).
+
+Site wiring after it's chosen: measure the three tube exit points on clip
+frame 0 into `server` in src/lib/cables/machines.ts.
+
+### Still
+```
+A hyper-realistic 8K photograph of one object, seen from one angle only. This is not a collage: no multiple views, no insets, no second copy of the object. Use the reference image for the object's material, anatomy, colours and surface detail exactly. Do not copy the pale background or the room.
+
+THE OBJECT: a life-size anatomical sculpture of a human torso, cast in solid, crystal-clear, glossy resin, exactly like the reference: the head and neck, broad shoulders, the upper arms cut off above the elbows, and the torso down to the waist, where it stands on a short, clear resin block base. We see it from behind. The resin surface is smooth and glossy with bright specular highlights following the muscles of the back and shoulders, and tiny trapped air bubbles and faint frosted patches scattered through it, exactly like the reference. Suspended inside, exactly like the reference: a bright lime-green and yellow spinal cord running down the centre of the back; from it, a dense, vivid network of nerves in cobalt blue, electric blue and teal (#1F4FD8, #1FA0E0, #2EC4C4) branching out in symmetrical rib-like pairs across the back, then sweeping up over the shoulders, down the upper arms and around the sides, dividing into finer and finer glossy branches; fainter lime and yellow-green nerves at the waist; dark red and plum organ shapes softly visible deep inside, blurred by the thick resin.
+
+THE TUBES: exactly three clear, glossy acrylic tubes about 2 centimetres across, each filled with glowing green liquid (#53B154), leave the back of the clear base, directly below the bottom of the spinal cord, through three small polished steel collars set into the resin, a few centimetres apart. Inside the resin, each continues as a thin green line up to the base of the spinal cord. Outside, they run out to the right across the surface in three gently curving, slightly separated, almost parallel lines, each with a soft natural sag, and leave the frame at the right-hand edge. They catch highlights and throw faint green reflections.
+
+CAMERA AND FRAMING: a three-quarter back view from behind and slightly to the left, at shoulder-blade height, 85 mm lens, like the reference but wider, so the whole sculpture is in frame from the top of the head to the base. It stands left of centre and fills about 90% of the frame height. The tubes cross the black space to the right. 4:3 landscape.
+
+LIGHT AND BACKGROUND: the background is completely pure black #000000 from edge to edge: a black void with no wall, no room, no gradient and no haze. The sculpture stands on a glossy black surface with a soft dark reflection of the base. Crisp studio light: a soft key from the upper left and bright rim lights from behind on both sides, tracing the contours of the back, shoulders and arms in thin white lines and passing through the resin so the blue nerves and the green spinal cord glow vividly from within. A faint green spill lights the tubes. Nothing lights the background.
+
+STYLE: hyper-realistic 8K photograph, indistinguishable from a real photo of a physical clear resin sculpture, shot on a medium-format camera. Ultra-sharp detail: the glossy nerve branches, the tiny bubbles and frosted patches in the resin, refraction and internal reflections, the gloss of the tubes and the liquid inside them. Physically accurate resin, colour and light. No CGI look, no illustration, no over-smoothing, no blur, no lens flare. No text, no logos, no watermark, no people, no other objects.
+```
+
+### Clip A: resting nerves (seamless loop, plays before the cables arrive)
+```
+Use the reference image as the exact first frame AND the exact last frame of the video: same framing, sculpture, nerves, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The resin torso, the nerves inside it and the three tubes never move or change shape.
+
+Only light moves, slowly: faint soft pulses of lighter blue light drift outward along a few of the nerve branches, like slow resting signals, now on the left, now on the right; the green spinal cord glows gently brighter and dimmer; a soft glint of light slides slowly down the curve of the back. The green liquid in the tubes shimmers faintly.
+
+Calm, clinical, beautiful, photoreal. Seamless loop: the last frame matches the first frame exactly. No flashing, no new objects, no people, no text.
+```
+
+### Clip B: the nervous system wakes (plays once when the cables arrive, recommended)
+```
+Use the reference image as the exact first frame of the video: same framing, sculpture, nerves, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time and the overall exposure stays constant. The resin torso, the nerves inside it and the three tubes stay completely rigid; nothing changes shape.
+
+Second 0-2: calm, as in the first frame. Then three pulses of bright green light travel along the three tubes from the right edge of the frame, one after another, through the steel collars and along the thin green lines inside the base to the bottom of the spinal cord.
+Second 2-4: the green light climbs the spinal cord from the waist to the neck, the cord glowing bright lime as it passes.
+Second 4-8: from the spine the light spreads outward along every nerve: pair by pair, from the bottom of the back to the top, bright pulses race out along the blue branches to the sides, then sweep up over the shoulders and down the arms, the finest branches lighting last, until the whole nerve network glows with a living blue and green light inside the clear resin, the tiny bubbles sparkling. End on the fully glowing nervous system, calm and steady.
+
+Precise, awe-inspiring, beautiful, photoreal. Smooth, flowing light, never flashing. No sparks, no smoke, no change in the shape of anything, no new objects, no people, no text.
+```
+
 ## Direction 17: Modular cube frame (prompts ready 2026-09-30)
 
 Candidate to replace the Direction 7 lightbox in the footer. From the
