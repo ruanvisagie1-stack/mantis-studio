@@ -357,6 +357,70 @@ Second 2-3: everything settles: the profile heads and the frame swing smoothly b
 Quiet, intelligent, precise, photoreal. Seamless loop: the last frame matches the first frame exactly. The faces never change expression, open their eyes or speak, no heads detach, no new objects, no cable appears, no smoke, no sparks, no lens flare, no people, no text.
 ```
 
+## Direction 12: Mantis head cabinet (prompts ready 2026-09-30)
+
+Candidate to replace the Direction 7 lightbox in the footer. From the
+user's sculpture photo: a matte black human head in profile whose back
+opens on a hinged cobalt-blue door, revealing five lit miniature rooms
+(bakery, barber, classroom, clothing rail, workshop), with three glass
+capsules on brass hinges on the door (croissant, lipstick, sprig and red
+object). Change asked by the user: the human head becomes a praying
+mantis head; everything else stays. Background pure black #000000 (footer
+band) instead of cream. For the site cables: a clear acrylic tube of
+Confianca green liquid (#53B154) leaves the rounded outer end of each of
+the three capsules and runs out of the right edge of the frame, so the
+site's tubes join them end to end (`approach: "right"`, as for
+Direction 7). The door must stay still in the clips, since the tubes hang
+off it. Reference is portrait; the still is 4:3 landscape to fit the
+footer frame.
+
+Higgsfield: Nano Banana Pro, 4:3 landscape, 4K, reference uploaded.
+Seedance 2.0, image to video, 4:3, 1080p, 8s, sound off. Clip A with the
+still as first AND last frame (loop); clip B with the still as first
+frame only (plays once as the cables arrive, then holds; `wake`).
+
+Site wiring after it's chosen: measure the three tube exit points on clip
+frame 0 into `server` in src/lib/cables/machines.ts, one per capsule.
+
+### Still
+```
+A hyper-realistic 8K photograph of one sculpture, seen from one angle only. This is not a collage: no multiple views, no insets, no second copy of the sculpture. Use the reference image for the sculpture's design, materials, colours, miniature rooms, door, capsules, lighting and camera exactly. Change only the head: it is a praying mantis head, not a human head. Do not copy the cream background.
+
+THE HEAD: a large sculpted praying mantis head in exact side profile, facing left, about 50 centimetres tall, made of the same matte black material as the reference, with the same fine leathery, stone-like surface texture and soft satin highlights. It is an anatomically true praying mantis head, stylised as a smooth sculpture: a large bulging compound eye at the top front of the head, its surface showing a very fine hexagonal facet pattern in the black material, calm and serene; a smaller simple eye just behind it; the face tapering down and forward to the pointed tip with carefully sculpted mandibles and two short segmented palps at the bottom, where the human chin and lips were; two long, thin, segmented antennae rising from the top front of the head between the eyes and sweeping up and back in elegant curves. The head sits on a smooth black stand shaped like the mantis's slender neck and the top of its thorax, flaring slightly to a flat base, in the place of the human neck in the reference.
+
+THE CABINET: exactly like the reference, the back half of the head opens: a rounded, deep cobalt-blue (#1F3FBF) glossy frame lines the opening, divided by blue walls into five small rooms, all lit from above by thin glowing green strip lights (#7BE35A) that wash the green walls: top left, a tiny bakery with shelves of bread rolls, a wooden counter and a glass cake case under a red pendant lamp; top right, a tiny barber shop with a red barber chair, an oval mirror and shelves of little bottles; middle left, a tiny classroom with a green chalkboard, a wooden desk, a chair, books, a globe and a pencil pot; middle right, a tiny clothing boutique with a rail of red, cream and navy garments, a standing mirror, a red hatbox and a potted plant; along the bottom, a tiny workshop with a pegboard of hanging spanners and tools, a red tool chest, a workbench with a red desk lamp and a stool. Everything is miniature, detailed and real, like a high-end dollhouse. The rounded shape of the opening follows the back of the mantis head.
+
+THE DOOR: the back of the head swings open to the right on brass hinges, exactly like the reference: a curved cobalt-blue door shell, its outer face matte black like the head, standing open at the right side of the head. Mounted on the door's right edge, one above another, are three horizontal clear glass capsules on brass bracket hinges, exactly like the reference: the top one holds a golden croissant, the middle one a red lipstick in a gold case, the bottom one a small green sprig with a red round object.
+
+THE TUBES: from the rounded outer (right) end of each of the three glass capsules, through a small polished brass collar, one clear glossy acrylic tube about 1.5 centimetres across, filled with glowing green liquid (#53B154), curves gently out to the right: three tubes in three gently curving, slightly separated, almost parallel lines, each with a soft natural sag, leaving the frame at the right-hand edge at three different heights, the top capsule's tube highest. They catch highlights and throw faint green reflections.
+
+CAMERA AND FRAMING: the same camera as the reference: a straight-on side view of the head in profile, at the height of the cabinet, 85 mm lens, perfectly level. The sculpture stands left of centre and fills about 85% of the frame height, the open door and the capsules just right of centre. The tubes fill the black space to the right. 4:3 landscape.
+
+LIGHT AND BACKGROUND: the background is completely pure black #000000 from edge to edge: a black void with no backdrop colour, no wall, no gradient and no haze. The sculpture stands on an invisible black floor with only a faint soft contact shadow and a faint dark reflection under its base. Hard, warm studio light from the upper right as in the reference, carving crisp highlights along the mantis's eye, antennae, mandibles and the top of the blue frame; the black material stays deep and matte. The green strip lights make the rooms glow, spilling a soft green light onto the blue frame and the inner edge of the door. A faint green spill lights the tubes. Nothing lights the background.
+
+STYLE: hyper-realistic 8K photograph, indistinguishable from a real studio photo of a physical sculpture, shot on a medium-format camera. Ultra-sharp focus, extreme fine detail: the facets of the compound eye, the texture of the black material, the glossy blue lacquer, the tiny objects in each room, the brass hinges, the clear glass capsules and their contents, the gloss of the tubes and the liquid inside them. Physically accurate materials and light. No CGI look, no illustration, no over-smoothing, no blur, no lens flare. No text, no logos, no watermark, no people, no other objects.
+```
+
+### Clip A: the rooms at work (seamless loop, plays before the cables arrive)
+```
+Use the reference image as the exact first frame AND the exact last frame of the video: same framing, sculpture, rooms, door, capsules, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The mantis head, its stand, the blue frame, the open door, the three capsules and the three tubes never move.
+
+Only small things inside the miniature rooms move: the red pendant lamp over the bakery sways very slightly, the garments on the boutique rail swing gently, the barber chair turns a few degrees and back, the red desk lamp in the workshop flickers softly once, a tiny spanner on the pegboard sways, the green strip lights hum with a very faint steady shimmer. The two mantis antennae twitch slowly once, lifting slightly and settling back. The green liquid in the tubes shimmers faintly.
+
+Quiet, curious, miniature-world charm, photoreal. Seamless loop: the last frame matches the first frame exactly. No new objects, no people or figures in the rooms, no text, no flashing.
+```
+
+### Clip B: the mind switches on (plays once when the cables arrive, recommended)
+```
+Use the reference image as the exact first frame of the video: same framing, sculpture, rooms, door, capsules, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time and the overall exposure stays constant. The mantis head, its stand, the blue frame, the open door, the three capsules and the three tubes stay completely rigid and motionless; the door does not swing.
+
+Second 0-2: the sculpture at rest. Then three pulses of brighter green light travel along the three tubes from the right edge of the frame toward the door, one after another, top to bottom, each disappearing into its glass capsule, and each capsule lights up softly from within as its pulse arrives, the croissant, the lipstick and the sprig glowing warm.
+Second 2-5: the light passes from the door into the head: the green strip lights in the five rooms brighten one room after another, from the workshop at the bottom up to the bakery and barber at the top, and each room comes to life as it lights: the bakery lamp glows, the barber chair spins a half turn, the globe in the classroom turns, the garments swing, the workshop desk lamp switches on.
+Second 5-8: a soft green glint runs across the facets of the mantis's compound eye and its antennae lift slowly and settle, as if it has woken with an idea. End on the fully lit, calm cabinet, every room glowing a little brighter than at the start, the capsules softly lit.
+
+Charming, precise, satisfying, photoreal. The rooms brighten smoothly, never flash. No sparks, no smoke, no new objects, no people or figures in the rooms, no text.
+```
+
 ## Direction 11: Three lava lamps (prompts ready 2026-09-29)
 
 Candidate to replace the Direction 7 lightbox in the footer. From the
