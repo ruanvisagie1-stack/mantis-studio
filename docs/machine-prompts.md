@@ -357,6 +357,67 @@ Second 2-3: everything settles: the profile heads and the frame swing smoothly b
 Quiet, intelligent, precise, photoreal. Seamless loop: the last frame matches the first frame exactly. The faces never change expression, open their eyes or speak, no heads detach, no new objects, no cable appears, no smoke, no sparks, no lens flare, no people, no text.
 ```
 
+## Direction 16: Acrylic glow box (prompts ready 2026-09-30)
+
+Candidate to replace the Direction 7 lightbox in the footer. From the
+user's photo: a small clear acrylic box device with thick corner
+brackets, a black front control panel with small knobs and jacks, two
+silver threaded connectors, a ribbed yellow-green glowing element inside,
+throwing a pool of yellow-green light on the surface, and a black cable
+trailing off to the left. User asked to keep everything exactly the same.
+Changes needed for the site: pure black #000000 background instead of
+the grey studio (footer band); the panel's tiny markings removed; three
+clear acrylic tubes carrying Confianca green liquid (#53B154) leave the
+right side of the box and run out of the right edge of the frame, so the
+site's tubes join them end to end (`approach: "right"`, as for
+Direction 7). The original black cable stays, trailing off the left.
+
+Higgsfield: Nano Banana Pro, 4:3 landscape, 4K, reference uploaded.
+Seedance 2.0, image to video, 4:3, 1080p, 8s, sound off. Clip A with the
+still as first AND last frame (loop); clip B with the still as first
+frame only (plays once as the cables arrive, then holds; `wake`).
+
+Site wiring after it's chosen: measure the three tube exit points on clip
+frame 0 into `server` in src/lib/cables/machines.ts.
+
+Flashing: the glow is small; the strike in clip B stays at or under three
+flickers in any one second.
+
+### Still
+```
+A hyper-realistic 8K macro product photograph of one small object, seen from one angle only. This is not a collage: no multiple views, no insets, no second copy of the object. Use the reference image for the object's design, materials, proportions, glow colour, lighting and camera exactly; reproduce it as closely as possible. Do not copy the grey background.
+
+THE OBJECT: a small, upright, rectangular device about 12 centimetres tall, exactly like the reference: an enclosure of thick, crystal-clear, polished acrylic plates, with chunky clear acrylic corner brackets at the top and bottom of each corner holding small dark inserts, bright specular highlights on every polished edge, the clear plates showing faint internal reflections. On the front left face, a vertical black anodised control panel with two small round knobs, small black jacks and tiny fittings, with no readable text or markings. On the left side, one silver threaded coaxial connector near the top and one near the bottom, with small white insulators. Inside the box, a rounded rectangular ribbed element made of many fine horizontal ribs glows an intense yellow-green (#D8F03A, brighter and whiter at the centre), like a fluorescent tube behind the acrylic. The glow lights the inside of the acrylic and spills out of the bottom in a bright pool of yellow-green light on the surface in front of and under the box, exactly like the reference. A thin black cable leaves the back left of the box and trails away to the left across the surface.
+
+THE TUBES: exactly three thin, clear, glossy acrylic tubes about 6 millimetres across, each filled with glowing green liquid (#53B154), leave the right side of the box low down, a few millimetres apart, through three tiny polished steel collars. They run out to the right across the surface in three gently curving, slightly separated, almost parallel lines, each with a soft natural sag, and leave the frame at the right-hand edge. They catch highlights and throw faint green reflections on the surface.
+
+CAMERA AND FRAMING: the same camera as the reference: a three-quarter view from the front left, slightly above the box, looking down at about 15 degrees, 100 mm macro lens. The box stands left of centre and fills about 75% of the frame height, the pool of light in front of it, with black space above it. The tubes cross the surface to the right. 4:3 landscape.
+
+LIGHT AND BACKGROUND: the background is completely pure black #000000 from edge to edge: a black void with no grey backdrop, no gradient and no haze. The box stands on a smooth, slightly glossy dark surface that disappears into black a short distance behind it. A soft key light from the upper left draws crisp highlights along the acrylic edges and brackets; the yellow-green element is the main light source, lighting the acrylic from within and pooling on the surface. A faint green spill lights the tubes. Nothing lights the background.
+
+STYLE: hyper-realistic 8K macro product photograph, indistinguishable from the reference: a real photo of a physical acrylic device. Ultra-sharp detail: polished acrylic edges and fine tool marks, the ribs of the glowing element, the knurled knobs and threaded connectors, the gloss of the tubes and the liquid inside them. Physically accurate acrylic, glow and light falloff. No CGI look, no illustration, no over-smoothing, no blur, no lens flare. No text, no logos, no watermark, no people, no other objects.
+```
+
+### Clip A: hum (seamless loop, plays before the cables arrive)
+```
+Use the reference image as the exact first frame AND the exact last frame of the video: same framing, box, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The acrylic box, the panel, the connectors, the black cable and the three tubes never move.
+
+Only the light moves: the yellow-green element breathes slowly, its glow rising and falling very gently, a soft shimmer of light drifting slowly up along its fine ribs; the pool of light on the surface breathes with it; a faint highlight slides slowly along the top edge of the acrylic. The green liquid in the tubes shimmers faintly.
+
+Calm, precise, quietly alive, photoreal. Seamless loop: the last frame matches the first frame exactly. No flicker, no flashing, no new objects, no people, no text.
+```
+
+### Clip B: charge (plays once when the cables arrive, recommended)
+```
+Use the reference image as the exact first frame of the video: same framing, box, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The acrylic box, the panel, the connectors, the black cable and the three tubes stay completely rigid and motionless.
+
+Second 0-2: the box glowing calmly. Then three pulses of brighter green light travel along the three tubes from the right edge of the frame toward the box, one after another, and disappear into the steel collars.
+Second 2-4: the element charges up: its glow dips for a moment, then catches like a fluorescent tube striking, two soft flickers, then a bright band of light sweeps up the fine ribs from bottom to top.
+Second 4-8: the element settles into a stronger, richer yellow-green glow, noticeably brighter than at the start, lighting the whole acrylic box from within so every edge and bracket glows, the pool of light on the surface spreading wider. End on the brightly glowing box, steady and calm.
+
+Precise, satisfying, photoreal. At most two gentle flickers, never strobing. No sparks, no smoke, no new objects, no people, no text.
+```
+
 ## Direction 15: Glass anatomy head (prompts ready 2026-09-30)
 
 Candidate to replace the Direction 7 lightbox in the footer. From the
