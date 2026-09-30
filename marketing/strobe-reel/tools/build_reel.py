@@ -11,8 +11,8 @@ IMGS = sorted(glob.glob(f'{REPO}/marketing/strobe-reel/images/hf_*.jpg'))
 assert len(IMGS) == 25, len(IMGS)
 
 # numbers = position in the folder (by generation time), 1-based
-REVEAL = [1, 18, 5, 2, 11, 14, 9, 16, 21, 10]
-BUILD = [3, 7, 15, 8, 4, 12, 19, 24, 13, 25, 20, 23, 17, 6] + REVEAL
+REVEAL = [1, 18, 17, 5, 2, 11, 25, 9, 20, 21, 7, 16, 22, 10]   # 14 beats: hero images plus poster, DNA, collage, face-off, MANTIS cover
+BUILD = [3, 7, 15, 8, 4, 12, 19, 24, 13, 25, 20, 23, 17, 6, 1, 18, 5, 2, 11, 14, 9, 16, 21, 10]
 STROBE = [1, 18, 5, 2, 11, 14, 9, 16, 21, 10, 3, 7, 15, 8, 4, 12, 19, 24, 13, 25, 20, 23, 17, 6, 22]
 
 def spread(n_items, total):
@@ -111,7 +111,7 @@ def flash(im, k):
 BF = 14                                            # frames per beat: 30 fps / 14 = 128.57 BPM
 WARN = 3 * BF                                      # 3 beats: flashing warning
 timeline = [('warn', False, 'warn')] * WARN        # (image number or None, inverted?, section)
-for n in REVEAL:                                   # 10 beats: one image per beat
+for n in REVEAL:                                   # one image per beat
     timeline += [(n, False, 'reveal')] * 11 + [(n, True, 'reveal')] * 3
 for n in BUILD:                                    # 12 beats: one image per half-beat
     timeline += [(n, False, 'build')] * 5 + [(n, True, 'build')] * 2
@@ -121,7 +121,8 @@ for j, n in enumerate(STROBE[:-1]):                # 6 beats: one image per 16th
 timeline += [(STROBE[-1], False, 'strobe')] * 10 + [(STROBE[-1], True, 'strobe')] * 4   # 1 beat on the MANTIS cover
 END = 4 * BF                                       # 4 beats
 timeline += [(None, i < 2, 'end') for i in range(END)]
-assert len(timeline) == 36 * BF, len(timeline)
+TOTAL_BEATS = 3 + len(REVEAL) + len(BUILD) // 2 + 7 + 4
+assert len(timeline) == TOTAL_BEATS * BF, len(timeline)
 
 font = ImageFont.truetype(f'{S}/fonts/Fragment_Mono_Regular.ttf', 30)
 font_big = ImageFont.truetype(f'{S}/fonts/Fragment_Mono_Regular.ttf', 72)
