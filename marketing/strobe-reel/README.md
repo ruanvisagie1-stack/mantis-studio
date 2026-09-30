@@ -55,3 +55,13 @@ Order (numbers = position of `images/hf_*.jpg` sorted by name, i.e. generation t
 `tools/build_reel.py <workdir> out.mp4` (workdir holds `strobe/logo-white.png` and
 `fonts/Fragment_Mono_Regular.ttf`); it also writes `out-cuts.json`, which
 `tools/guide_audio.py` uses to sync the temporary guide track.
+
+## Revision 18 (2026-09-30): Aurea / Ecwora look
+
+Rebuilt after two reference reels: black-and-white grade with green as the only colour, every
+image positive then negative, a small static logo that flips ink with the frame, hairline
+crosshairs and mono labels, and app-icon, wordmark and browser-bar cards. 630 frames = 21 s =
+45 beats at 128.57 BPM. `tools/build_reel.py <workdir> out.mp4` (workdir also needs
+`strobe/mark-white.png` and `fonts/Switzer_Variable_Regular.ttf`), then
+`tools/score_v18.py out-cuts.json score.wav` (`ONLY=music` / `ONLY=sfx` for stems).
+Timings are in `capcut/markers.md`.
