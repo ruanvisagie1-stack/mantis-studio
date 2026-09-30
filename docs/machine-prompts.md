@@ -357,6 +357,65 @@ Second 2-3: everything settles: the profile heads and the frame swing smoothly b
 Quiet, intelligent, precise, photoreal. Seamless loop: the last frame matches the first frame exactly. The faces never change expression, open their eyes or speak, no heads detach, no new objects, no cable appears, no smoke, no sparks, no lens flare, no people, no text.
 ```
 
+## Direction 19: Glass herbarium pavilion (prompts ready 2026-09-30)
+
+Candidate to replace the Direction 7 lightbox in the footer. From the
+user's exhibition photo: a room-sized black steel pavilion whose walls
+are a grid of backlit cast-glass tiles of many sizes, each holding a
+pressed plant specimen (ferns, leaves, flowers, roots, seed heads) in
+pale green glass with trapped bubbles, a few tiles with round portholes,
+and a doorway opening on the right side; it glows in a dark hall. Kept:
+form, grid, glass and light. Changes: pure black #000000 background
+instead of the hall and ceiling; the visitors removed; three clear
+acrylic tubes carrying Confianca green liquid (#53B154) leave the black
+plinth on the right and run out of the right edge, so the site's tubes
+join them end to end (`approach: "right"`, as for Direction 7).
+
+Higgsfield: Nano Banana Pro, 4:3 landscape, 4K, reference uploaded.
+Seedance 2.0, image to video, 4:3, 1080p, 8s, sound off. Clip A with the
+still as first AND last frame (loop); clip B with the still as first
+frame only (plays once as the cables arrive, then holds; `wake`).
+
+Site wiring after it's chosen: measure the three tube exit points on clip
+frame 0 into `server` in src/lib/cables/machines.ts.
+
+Flashing: the tiles light in a slow wave, never all at once.
+
+### Still
+```
+A hyper-realistic 8K photograph of one art installation, seen from one angle only. This is not a collage: no multiple views, no insets, no second copy of the installation. Use the reference image for the pavilion's form, grid of glass tiles, specimens, materials, glow and camera exactly. Do not copy the hall, the ceiling, the walls, the floor markings or the people.
+
+THE PAVILION: a freestanding cube-shaped pavilion about 3.5 metres wide and 3 metres tall, built from a slim matte black steel frame on a solid black plinth about 40 centimetres high, exactly like the reference. Two outer walls are visible, meeting at the corner nearest the camera, and on the right side a tall doorway opening shows a glimpse of more glowing tiles lining the inside. Every wall is a dense grid of backlit cast-glass tiles held in thin black steel mullions: tiles of many sizes, tall narrow strips, squares and wide panels, fitted tightly together in rows. Each tile is thick, slightly uneven, pale green-tinted cast glass (#CFE3C4 where brightest, #8FB58A in the thick edges), full of tiny trapped air bubbles, and holds one pressed botanical specimen embedded in the glass: ferns, fronds, leaves, branching stems, flowers, seed heads, roots and bulbs, some pale and ghostly white, some soft green, a few with faint brown and rust tones. A few tiles have small round glass portholes. Light shines through the tiles from inside the pavilion, so the glass glows a soft luminous white-green and every specimen shows in delicate silhouette and detail.
+
+THE TUBES: exactly three clear, glossy acrylic tubes about 3 centimetres across, each filled with glowing green liquid (#53B154), leave the right-hand side of the black plinth low down, a few centimetres apart, through three polished steel collars. They run out across the floor to the right in three gently curving, slightly separated, almost parallel lines, each with a soft natural sag and one lazy S-bend, and leave the frame at the right-hand edge. They catch highlights and throw faint green reflections on the floor.
+
+CAMERA AND FRAMING: the same camera as the reference: a low, corner-on three-quarter view, the camera at about the height of the plinth top, looking slightly up, 28 mm lens, verticals straight. The pavilion stands left of centre and fills about 80% of the frame height, with black space above it and a strip of floor below. The tubes cross the floor to its right. 4:3 landscape.
+
+LIGHT AND BACKGROUND: the background is completely pure black #000000 from edge to edge: a black void with no hall, no ceiling, no walls, no gradient and no haze. The pavilion stands on a smooth dark concrete floor. The glowing glass walls are the only light source: they throw a soft, pale green-white glow onto the floor around the plinth, fading into pure black toward the frame edges, as in the reference. A faint green spill lights the tubes. Nothing else is lit.
+
+STYLE: hyper-realistic 8K photograph, indistinguishable from a real exhibition photo of a physical installation, shot on a full-frame camera. Ultra-sharp detail: the pressed specimens in the glass, the tiny bubbles, the uneven cast-glass surfaces and edges, the black mullions, the gloss of the tubes and the liquid inside them. Physically accurate glass and light. No CGI look, no illustration, no over-smoothing, no lens flare. No text, no logos, no watermark, no people, no other objects.
+```
+
+### Clip A: dusk light (seamless loop, plays before the cables arrive)
+```
+Use the reference image as the exact first frame AND the exact last frame of the video: same framing, pavilion, tiles, specimens, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The pavilion, the glass tiles, the specimens and the three tubes never move or change.
+
+Only the light inside the pavilion moves: a soft, slow drift of brighter light passes behind the glass walls from left to right, like daylight moving through leaves, so the tiles glow a little brighter and dimmer in turn and the specimens' shadows shift very slightly; the tiny bubbles in the glass sparkle faintly as it passes. The glow on the floor shifts softly with it. The green liquid in the tubes shimmers faintly.
+
+Calm, quiet, reverent, photoreal. Seamless loop: the last frame matches the first frame exactly. No flashing, no new objects, no people, no text.
+```
+
+### Clip B: the herbarium wakes (plays once when the cables arrive, recommended)
+```
+Use the reference image as the exact first frame of the video: same framing, pavilion, tiles, specimens, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time and the overall exposure of the scene stays close to the first frame. The pavilion, the glass tiles, the specimens and the three tubes stay completely rigid; nothing changes shape.
+
+Second 0-2: the pavilion glowing softly. Then three pulses of brighter green light travel along the three tubes from the right edge of the frame toward the pavilion, one after another, and disappear into the plinth.
+Second 2-6: the pavilion wakes tile by tile: starting at the bottom right corner, the tiles light up one after another in a slow wave that climbs and spreads across both walls, each tile's glow turning a richer, living green as it lights, and inside each tile the pressed specimen glows brighter, its veins and petals lit in fine green light, as if it has come back to life.
+Second 6-8: the wave reaches the top left corner and settles. End on the whole pavilion glowing a warm, living green, a little brighter than at the start, the floor glow wider.
+
+Quiet, magical, precise, photoreal. The tiles light one at a time in a smooth wave, never all at once, never flashing. No plants move or grow out of the glass, no sparks, no smoke, no new objects, no people, no text.
+```
+
 ## Direction 18: Glass nervous system torso (prompts ready 2026-09-30)
 
 Candidate to replace the Direction 7 lightbox in the footer. From the
