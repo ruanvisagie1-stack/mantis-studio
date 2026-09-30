@@ -357,6 +357,63 @@ Second 2-3: everything settles: the profile heads and the frame swing smoothly b
 Quiet, intelligent, precise, photoreal. Seamless loop: the last frame matches the first frame exactly. The faces never change expression, open their eyes or speak, no heads detach, no new objects, no cable appears, no smoke, no sparks, no lens flare, no people, no text.
 ```
 
+## Direction 15: Glass anatomy head (prompts ready 2026-09-30)
+
+Candidate to replace the Direction 7 lightbox in the footer. From the
+user's photo: a crystal-clear cast resin head and neck in profile, facing
+left, with full-colour anatomy suspended inside (pink-magenta brain with
+blue vessels, white skull and teeth, red arteries, blue veins, yellow
+spinal cord, white vertebrae), on a black background with a glossy
+reflection. User asked to keep everything exactly the same. Only
+addition, for the site cables: three clear acrylic tubes carrying
+Confianca green liquid (#53B154) leave the back of the neck base and run
+out of the right edge of the frame, so the site's tubes join them end to
+end (`approach: "right"`, as for Direction 7). The reference is already on
+black; the still is 4:3 landscape to fit the footer frame.
+
+Higgsfield: Nano Banana Pro, 4:3 landscape, 4K, reference uploaded.
+Seedance 2.0, image to video, 4:3, 1080p, 8s, sound off. Clip A with the
+still as first AND last frame (loop); clip B with the still as first
+frame only (plays once as the cables arrive, then holds; `wake`).
+
+Site wiring after it's chosen: measure the three tube exit points on clip
+frame 0 into `server` in src/lib/cables/machines.ts.
+
+### Still
+```
+A hyper-realistic 8K product photograph of one object, seen from one angle only. This is not a collage: no multiple views, no insets, no second copy of the object. Use the reference image for the object, its anatomy, colours, lighting, camera and background exactly; reproduce it as closely as possible.
+
+THE OBJECT: a life-size anatomical model of a human head and neck cast in solid, crystal-clear, glossy resin, in exact side profile facing left, exactly like the reference: the clear outer surface of the face, nose, lips, chin and neck with bright specular highlights along the edges; the top of the skull cut flat, so the rounded top of the brain rises above the clear surface. Suspended inside, in vivid full colour, exactly like the reference: a large glowing pink-magenta brain with fine folds, deep purple-violet inner structures and fine dark-blue blood vessels over its surface; a pale white translucent skull and jaw with a full row of white teeth; bright red arteries and a thick red curved vessel running from the throat up behind the jaw, with fine red branches into the brain; blue veins; a bright yellow spinal cord running down the back of the neck; white vertebrae stacked along it; small red, green and blue details in the throat. The neck widens into a flat, clear resin base at the bottom.
+
+THE TUBES: exactly three clear, glossy acrylic tubes about 1.5 centimetres across, each filled with glowing green liquid (#53B154), leave the back of the clear neck base low down, a few centimetres apart, through three small polished steel collars set into the resin. Inside the clear resin, each tube continues as a thin green line to the base of the yellow spinal cord. Outside, they run out to the right across the glossy surface in three gently curving, slightly separated, almost parallel lines, each with a soft natural sag, and leave the frame at the right-hand edge. They catch highlights and throw faint green reflections on the surface.
+
+CAMERA AND FRAMING: the same camera as the reference: a straight side view at the height of the jaw, 100 mm lens, perfectly level. The head stands left of centre and fills about 90% of the frame height, from the top of the brain to the base, with black space in front of the face. The tubes cross the black space to the right. 4:3 landscape.
+
+LIGHT AND BACKGROUND: exactly like the reference: the background is completely pure black #000000 from edge to edge, no gradient, no haze. The head stands on a glossy black surface that shows a soft, dark mirror reflection of the base. Crisp studio light, with bright rim lights tracing every edge of the clear resin in thin white lines and light passing through the resin so the coloured anatomy glows vividly from within. A faint green spill lights the tubes. Nothing lights the background.
+
+STYLE: hyper-realistic 8K product photograph, indistinguishable from the reference: a real photo of a physical clear resin anatomical model. Ultra-sharp detail: the folds of the brain, the fine blood vessels, the teeth, the vertebrae, refraction and internal reflections in the thick clear resin, the gloss of the tubes and the liquid inside them. Physically accurate resin, colour and light. No CGI look, no illustration, no over-smoothing, no blur, no lens flare. No text, no logos, no watermark, no people, no other objects.
+```
+
+### Clip A: pulse (seamless loop, plays before the cables arrive)
+```
+Use the reference image as the exact first frame AND the exact last frame of the video: same framing, head, anatomy, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The clear resin head, the anatomy inside it and the three tubes never move or change shape.
+
+Only light moves, slowly: a soft, slow heartbeat pulse of brighter red light travels up the red arteries from the neck into the head, twice, like blood flowing; the pink brain glows very gently brighter and dimmer with it; a faint glint of light slides slowly along the clear resin edge of the face. The green liquid in the tubes shimmers faintly.
+
+Calm, clinical, beautiful, photoreal. Seamless loop: the last frame matches the first frame exactly. No flashing, no new objects, no people, no text.
+```
+
+### Clip B: the thought (plays once when the cables arrive, recommended)
+```
+Use the reference image as the exact first frame of the video: same framing, head, anatomy, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time and the overall exposure stays constant. The clear resin head, the anatomy inside it and the three tubes stay completely rigid; nothing changes shape.
+
+Second 0-2: calm, as in the first frame. Then three pulses of bright green light travel along the three tubes from the right edge of the frame, one after another, through the steel collars and along the thin green lines inside the resin to the base of the spinal cord.
+Second 2-4: the green light climbs the yellow spinal cord vertebra by vertebra, from the base of the neck up into the head, each vertebra glowing briefly as it passes.
+Second 4-8: it reaches the brain: fine threads of green light spread through the pink brain along its folds and vessels, branching like neurons firing, until the whole brain glows with a soft living web of green light over its pink and violet, the deep inner structures lit from within. End on the glowing brain, calm and steady, a little brighter than at the start.
+
+Precise, awe-inspiring, beautiful, photoreal. Smooth, flowing light, never flashing. No sparks, no smoke, no change in the shape of anything, no new objects, no people, no text.
+```
+
 ## Direction 14: Green wing machine (prompts ready 2026-09-30)
 
 Candidate to replace the Direction 7 lightbox in the footer. From the
