@@ -1,7 +1,7 @@
 """Mantis strobe reel: images flash, each followed by an inverted copy, under the
 logo on a Difference blend; ends on the logo. 30 fps, 128.57 BPM grid (14 frames/beat)."""
 import glob, json, subprocess, sys
-from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFont, ImageOps
 import imageio_ffmpeg
 
 REPO = '/home/user/mantis-studio'
@@ -24,11 +24,23 @@ def spread(n_items, total):
     return out
 
 cache = {}
+def boost_green(im):
+    """Make the greens stand out: more saturation and a little lift on green hues only."""
+    import numpy as _np
+    hsv = _np.asarray(im.convert('HSV')).astype(_np.float32)
+    h, sat, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    d = _np.minimum(_np.abs(h - 88), 255 - _np.abs(h - 88))      # distance from pure green (PIL hue 0-255)
+    w = _np.clip(1 - d / 38, 0, 1) * _np.clip(sat / 60, 0, 1)    # green, already somewhat saturated
+    hsv[..., 1] = _np.clip(sat * (1 + 0.45 * w), 0, 255)
+    hsv[..., 2] = _np.clip(v * (1 + 0.10 * w), 0, 255)
+    return Image.fromarray(hsv.astype(_np.uint8), 'HSV').convert('RGB')
+
 def img(n):
     if n not in cache:
         im = Image.open(IMGS[n - 1]).convert('RGB')
         im = ImageOps.fit(im, (W, H), Image.LANCZOS)
-        cache[n] = (im, ImageOps.invert(im))
+        im = boost_green(im)
+        cache[n] = (im, im)                                          # flash beat: image unchanged, logo goes negative
     return cache[n]
 
 logo = Image.open(f'{S}/strobe/logo-white.png').convert('RGBA')   # mark + wordmark, end card
@@ -52,13 +64,33 @@ def mark_at(scale):
         _marks[key] = (m, sh)
     return _marks[key]
 
+AUDIT = []
 def with_logo(frame, inverted, scale=1.0):
     m, _ = mark_at(scale)
+    box = frame.crop(((W - MW) // 2, (H - m.height) // 2, (W + MW) // 2, (H + m.height) // 2))
+    bg = np.asarray(box.resize((40, 40))).reshape(-1, 3).mean(0)
+    base = INK if np.asarray(box.convert('L').resize((40, 40))).mean() > 170 else OFF
+    x, y = (W - m.width) // 2, (H - m.height) // 2
     if inverted:
-        color = JADE
-    else:   # off-white, except near-black on very light images so it never vanishes
-        box = frame.crop(((W - MW) // 2, (H - m.height) // 2, (W + MW) // 2, (H + m.height) // 2))
-        color = INK if np.asarray(box.convert('L').resize((40, 40))).mean() > 170 else OFF
+        # negative invert inside the logo: the image behind the mark shown as a photo negative
+        region = frame.crop((x, y, x + m.width, y + m.height))
+        neg = ImageOps.invert(region)
+        a_ = np.asarray(region.convert('L')).astype(np.float32); b_ = np.asarray(neg.convert('L')).astype(np.float32)
+        mk = np.asarray(m).astype(np.float32) / 255
+        diff = float((np.abs(a_ - b_) * mk).sum() / (mk.sum() + 1e-6))
+        AUDIT.append(diff)
+        if diff >= 45:
+            frame = frame.copy(); frame.paste(neg, (x, y), m); return frame
+        # mid-grey background: a negative would vanish, so flip to a solid colour instead
+        def lum(c):
+            c = np.asarray(c) / 255.0
+            c = np.where(c <= 0.03928, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+            return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+        def ratio(a, b):
+            la, lb = sorted([lum(a), lum(b)], reverse=True); return (la + 0.05) / (lb + 0.05)
+        color = JADE if ratio(JADE, bg) >= 2.2 else (OFF if base == INK else INK)
+    else:
+        color = base
     x, y = (W - m.width) // 2, (H - m.height) // 2
     frame = frame.copy()
     frame.paste(Image.new('RGB', m.size, color), (x, y), m)
@@ -216,4 +248,5 @@ for i, (n, inv, sec) in enumerate(timeline):
     if (n, inv) != prev: cuts.append({'frame': i, 't': round(i / FPS, 4), 'image': n, 'inverted': inv, 'section': sec})
     prev = (n, inv)
 json.dump(cuts, open(out.replace('.mp4', '-cuts.json'), 'w'), indent=1)
+print('negative-logo frames', sum(d >= 45 for d in AUDIT), 'fallback frames', sum(d < 45 for d in AUDIT), 'min diff', round(min(AUDIT), 1))
 print('frames', len(timeline), 'seconds', len(timeline) / FPS, 'cuts', len(cuts))
