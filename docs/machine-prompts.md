@@ -357,6 +357,70 @@ Second 2-3: everything settles: the profile heads and the frame swing smoothly b
 Quiet, intelligent, precise, photoreal. Seamless loop: the last frame matches the first frame exactly. The faces never change expression, open their eyes or speak, no heads detach, no new objects, no cable appears, no smoke, no sparks, no lens flare, no people, no text.
 ```
 
+## Direction 14: Green wing machine (prompts ready 2026-09-30)
+
+Candidate to replace the Direction 7 lightbox in the footer. From the
+user's studio photo: a tall black electronics rack on castors, dense with
+circuit boards and black cable looms, crowned by four glossy black-rimmed
+lobes like insect wings (two upper teardrop lobes with glowing green
+curved glass faces, two lower round lobes with green rims and large black
+speaker cones), two thin antennae, and white rack units at the base; two
+technicians in white shirts work on it. Kept: the machine exactly. Changes:
+pure black #000000 background instead of the white studio; the two people
+and the light stand removed; no text or logos on the rack units; the
+loose black cables stay inside the frame; three clear acrylic tubes
+carrying Confianca green liquid (#53B154) leave the lower right of the
+rack and run along the floor out of the right edge, so the site's tubes
+join them end to end (`approach: "right"`, as for Direction 7).
+
+Higgsfield: Nano Banana Pro, 4:3 landscape, 4K, reference uploaded.
+Seedance 2.0, image to video, 4:3, 1080p, 8s, sound off. Clip A with the
+still as first AND last frame (loop); clip B with the still as first
+frame only (plays once as the cables arrive, then holds; `wake`).
+
+Site wiring after it's chosen: measure the three tube exit points on clip
+frame 0 into `server` in src/lib/cables/machines.ts.
+
+Flashing: the green wing screens are large and bright; they brighten
+smoothly, never more than three flashes in any one second.
+
+### Still
+```
+A hyper-realistic 8K photograph of one machine, seen from one angle only. This is not a collage: no multiple views, no insets, no second copy of the machine. Use the reference image for the machine's design, proportions, materials, colours and camera exactly. Do not copy the white studio, the two people or the light stand.
+
+THE MACHINE: a large freestanding sculpture-machine about 2.4 metres tall and 2.4 metres wide, exactly like the reference. Its body is a tall, open black electronics rack on a low steel frame with small black castors, packed with black circuit boards, heat sinks, small switches, tiny red, green and amber indicator LEDs, patch panels and dense looms of black cables. At the base of the rack, two stacked off-white rack units with small knobs, buttons and switches, and plain faces with no text, no labels and no logos.
+
+THE WINGS: mounted around the top of the rack, four large lobes with thick, glossy black rounded rims, arranged symmetrically like the wings of an insect or a butterfly, exactly like the reference: two upper teardrop-shaped lobes angled outward and upward, each with a curved, glossy, glowing green glass face (#3FA23A, like a huge old CRT screen) catching soft reflections; two lower round lobes at the sides, each with a green rim around a large, deep black speaker cone with a chrome centre. Thick black cables run from the backs of the lobes into the rack in dense, curving bundles, with a few loose black cables looping down the sides of the rack. Between the upper lobes, two thin black antennae rise straight up from the top of the rack, and at the top centre a small white folded object sits among the cables, as in the reference. All loose black cables end or loop back within the frame.
+
+THE TUBES: exactly three clear, glossy acrylic tubes about 3 centimetres across, each filled with glowing green liquid (#53B154), leave the lower right side of the rack just above the castors through three polished steel collars, a few centimetres apart. They drop to the floor and run out to the right in three gently curving, slightly separated, almost parallel lines, each with a soft natural sag and one lazy S-bend, and leave the frame at the right-hand edge. They catch highlights and throw faint green reflections on the floor.
+
+CAMERA AND FRAMING: the same camera as the reference: a straight-on, perfectly symmetrical front view at the height of the middle of the rack, 50 mm lens, verticals straight. The machine stands left of centre and fills about 85% of the frame height, from the tips of the antennae to the castors, with black space around it. The tubes fill the floor to its right. 4:3 landscape.
+
+LIGHT AND BACKGROUND: the background is completely pure black #000000 from edge to edge: a black void with no studio, no wall, no floor line, no gradient and no haze. The machine stands on a glossy black floor. Soft, even studio light from the front and above lights the machine clearly, making the black rims and cables glossy and the off-white units crisp. The two green wing screens glow softly from within, and the green rims catch the light. A faint soft reflection of the machine lies on the glossy floor under it, fading into black. A faint green spill lights the tubes. Nothing lights the background.
+
+STYLE: hyper-realistic 8K photograph, indistinguishable from a real photo of a physical art installation, shot on a medium-format film camera with the soft, slightly warm colour of the reference. Ultra-sharp detail: the glossy black rims, the curved green glass, the speaker cones, the components and LEDs in the rack, the weave of the cable looms, the gloss of the tubes and the liquid inside them. Physically accurate materials and light. No CGI look, no illustration, no over-smoothing, no blur, no lens flare. No text, no logos, no watermark, no people, no other objects.
+```
+
+### Clip A: standby (seamless loop, plays before the cables arrive)
+```
+Use the reference image as the exact first frame AND the exact last frame of the video: same framing, machine, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time. The rack, the four lobes, the cables and the three tubes never move.
+
+Standby life: tiny red, green and amber LEDs in the rack blink at slow, irregular rhythms; a faint soft sheen drifts slowly across the curved green glass of the two upper wing screens; the black speaker cones in the lower lobes breathe very slightly in and out, as if humming at a low volume; the two thin antennae sway a few millimetres. The green liquid in the tubes shimmers faintly.
+
+Calm, patient, quietly alive, photoreal. Seamless loop: the last frame matches the first frame exactly. No flashing, no new objects, no people, no text.
+```
+
+### Clip B: wings light (plays once when the cables arrive, recommended)
+```
+Use the reference image as the exact first frame of the video: same framing, machine, tubes and colours. Locked-off static camera, absolutely no camera movement, no zoom, no pan, no cuts. The background stays completely pure black #000000 the whole time and the overall exposure stays constant. The rack, the four lobes, the cables and the three tubes stay completely rigid and motionless.
+
+Second 0-2: the machine in standby. Then three pulses of brighter green light travel along the three tubes from the right edge of the frame toward the rack, one after another, and disappear into the steel collars at its base.
+Second 2-5: power climbs the machine: a cascade of small green LEDs switches on up through the rack from the bottom to the top, the off-white units' small buttons light up, a soft glow runs up the cable looms into the lobes, and the speaker cones in the lower lobes pulse outward twice in a deep, slow beat.
+Second 5-8: the two upper wing screens brighten smoothly from within to a rich glowing green, a slow wave of light sweeping across each curved glass face from the centre outward, and the two antennae twitch once. End on the machine fully powered, the wing screens glowing steadily, the LEDs calm.
+
+Precise, powerful, satisfying, photoreal. The light rises smoothly, never flashing. No sparks, no smoke, no new objects, no people, no text.
+```
+
 ## Direction 13: Wired mind (prompts ready 2026-09-30)
 
 Candidate to replace the Direction 7 lightbox in the footer. From the
