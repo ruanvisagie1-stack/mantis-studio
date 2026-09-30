@@ -32,7 +32,7 @@ t = np.arange(N) / SR
 rng = np.random.default_rng(11)
 
 # ---------------------------------------------------------------- buses
-BUS = {name: np.zeros((N, 2)) for name in ('dry', 'verb', 'sfx', 'sfxverb')}
+BUS = {name: np.zeros((N, 2)) for name in ('dry', 'verb', 'sfx', 'sfxverb', 'hit')}
 def add(sig, at, g=1.0, pan=0.0, bus='dry'):
     i = int(round(at * SR))
     if i >= N: return
@@ -175,9 +175,11 @@ while x < T_DROP - 1e-6:
     x += BEAT; beat_no += 1
 RISE = 4 * BEAT
 add(noise_sweep(RISE, 400, 9000) * np.linspace(0, 1, int(SR * RISE)) ** 2, T_DROP - RISE, 0.35, 0, 'sfx')
-kk = 0.0
-while kk < RISE - 0.03:                                      # accelerating snare roll
-    add(snare(), T_DROP - RISE + kk, 0.10 + 0.25 * (kk / RISE) ** 2, 0.2 * np.sin(kk * 11)); kk += 0.25 * (1 - 0.8 * kk / RISE) + 0.02
+# snare roll locked to the grid: 8ths for 2 beats, 16ths for 1 beat, 32nds in the last beat
+roll = [T_DROP - RISE + q * 2 * S16 for q in range(4)] + [T_DROP - 2 * BEAT + q * S16 for q in range(4)] \
+     + [T_DROP - BEAT + q * S16 / 2 for q in range(8)]
+for q, tr in enumerate(roll):
+    add(snare(), tr, 0.10 + 0.25 * (q / len(roll)) ** 2, 0.15 * (-1) ** q)
 
 # drop (13 s -> end card): impact, harder kick, brighter bass, gritty stabs on the off-beats, open hats
 x = T_DROP
@@ -223,15 +225,29 @@ dr = lp(saw(hz(33), n) + saw(hz(33) * 1.004, n), 180) * np.minimum(tt / 3, 1) * 
 add(dr * np.where(np.arange(n) / SR + T_REVEAL < T_END, 1, np.exp(-(np.arange(n) / SR + T_REVEAL - T_END) * 2)), T_REVEAL, 0.35)
 
 # ---------------------------------------------------------------- picture-synced sound effects
-for k, c in enumerate([c for c in cuts if c['section'] == 'reveal' and not c['inverted']]):
-    add(thud(), c['t'], 0.28, 0.3 * (-1) ** k, 'sfx')
-    add(noise_sweep(0.16, 900, 4000, 1.0), c['t'] - 0.08, 0.07, 0.4 * (-1) ** k, 'sfx')
+# Every sound starts on the exact frame of its cut (frame / 30 s). Image starts land on the beat grid
+# (reveal: beats, build: 8ths, strobe: 16ths, within half a frame), so picture and groove agree.
+def click(g=1.0):
+    n = int(SR * 0.012); return hp(rng.standard_normal(n), 3000) * env(n, 0.0002, 0.0025) * g
+def hit(d=0.3):
+    """Thud with a transient on the front so the ear places it on the cut, not after it."""
+    x = thud(d); x[:int(SR * 0.012)] += click(0.9); return x
+def snap():
+    """Short bright flick for the flip to the negative."""
+    n = int(SR * 0.05); return bp(rng.standard_normal(n), 2500, 9000) * env(n, 0.0003, 0.010)
+image_cuts = [c for c in cuts if c['section'] in ('reveal', 'build', 'strobe', 'end') and c['image'] is not None]
+for k, c in enumerate(image_cuts):
+    pan = 0.35 * (-1) ** k
+    if c['section'] in ('reveal', 'end'):              # beats: thud on the image, snap on its negative (the 8th)
+        if c['inverted']: add(snap(), c['t'], 0.22, -pan, 'hit')
+        else: add(hit(), c['t'], 0.30, pan * 0.5, 'hit')
+    elif c['section'] == 'build':                      # 8ths: tight tick per image, soft flick on the negative
+        if c['inverted']: add(snap(), c['t'], 0.12, -pan, 'hit')
+        else: add(hit(0.12), c['t'], 0.18, pan, 'hit'); add(click(), c['t'], 0.22, pan, 'hit')
+    elif not c['inverted']:                            # strobe 16ths: one blip per image, none on the 2-frame flips
+        add(blip(), c['t'], 0.14, -0.5 * (-1) ** k, 'hit'); add(click(), c['t'], 0.16, 0.5 * (-1) ** k, 'hit')
 add(noise_sweep(0.6, 300, 8000, 1.5) * np.sin(np.pi * np.linspace(0, 1, int(SR * 0.6))), T_BUILD - 0.6, 0.30, 0, 'sfx')
 add(kick(1.2), T_BUILD, 0.5, 0, 'sfx')
-for k, c in enumerate([c for c in cuts if c['section'] == 'strobe']):
-    add(blip(), c['t'], 0.10 if c['inverted'] else 0.06, -0.5 * (-1) ** k, 'sfx')
-for k, c in enumerate([c for c in cuts if c['section'] == 'end' and c['image'] is not None]):   # browser card beats
-    add(thud(), c['t'], 0.22, 0.3 * (-1) ** k, 'sfx')
 # drop impact: reverse swell -> sub boom + crack
 n = int(SR * 0.7); add(hp(rng.standard_normal(n), 2500) * np.linspace(0, 1, n) ** 3, T_DROP - 0.7, 0.20, 0, 'sfx')
 n = int(SR * 1.6); tt = np.arange(n) / SR
@@ -254,7 +270,14 @@ def reverb(x, secs=1.6):
     return np.stack([fftconvolve(x[:, c], ir[:, c])[:N] for c in (0, 1)], 1)
 
 music = BUS['dry'] + BUS['verb'] + 0.35 * reverb(BUS['verb'])
-sfx = BUS['sfx'] + BUS['sfxverb'] + 0.45 * reverb(BUS['sfxverb'], 1.2)
+# the other effects (riser, drop crack, whooshes) and the music dip for 40 ms under every image hit
+hduck = np.ones(N)
+for c in image_cuts:
+    i = int(round(c['t'] * SR)); n = min(int(0.06 * SR), N - i)
+    if n > 0: hduck[i:i + n] = np.minimum(hduck[i:i + n], 1 - 0.55 * np.exp(-np.arange(n) / SR / 0.03))
+hduck = hduck[:, None]
+music = music * (0.6 + 0.4 * hduck)
+sfx = (BUS['sfx'] + BUS['sfxverb'] + 0.45 * reverb(BUS['sfxverb'], 1.2)) * hduck + BUS['hit']
 full = music + sfx
 gain = 0.89 / np.max(np.abs(np.tanh(full * 1.3) / np.tanh(1.3)))
 sel = {'music': music, 'sfx': sfx}.get(ONLY, full)

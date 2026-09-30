@@ -63,7 +63,7 @@ image positive then negative, a small static logo that flips ink with the frame,
 crosshairs and mono labels, and app-icon, wordmark and browser-bar cards. 630 frames = 21 s =
 45 beats at 128.57 BPM. `tools/build_reel.py <workdir> out.mp4` (workdir also needs
 `strobe/mark-white.png` and `fonts/Switzer_Variable_Regular.ttf`), then
-`tools/score_v18.py out-cuts.json score.wav` (`ONLY=music` / `ONLY=sfx` for stems).
+`tools/score_v21.py out-cuts.json score.wav` (`ONLY=music` / `ONLY=sfx` for stems).
 Timings are in `capcut/markers.md`.
 
 ## Revision 19 (2026-09-30)
@@ -74,3 +74,13 @@ rich greens stay. The negatives flip brightness only, so colours carry through. 
 ## Revision 20 (2026-09-30)
 
 Same as revision 19 with the centre logo 20% bigger (190 → 228 px wide).
+
+## Revision 21 (2026-09-30): final
+
+- Warning card is text only: "WARNING / FLASHING IMAGES" (glitch-in kept).
+- Sound re-synced to the picture: every sound effect starts on the exact frame of its cut. A thud
+  with a click on every image and card, a snap on each flip to the negative where it sits on the
+  8th/16th grid, one blip per image in the strobe (none on the 2-frame flips, which flammed), and
+  no pre-swish before cuts. The riser's snare roll now runs on the grid (8ths, 16ths, 32nds).
+  Image hits have their own bus, and the riser, drop crack and music dip for 40 ms under each hit
+  so no cut goes silent. Audit: every image cut's hit peaks 2x-130x above the sound just before it.

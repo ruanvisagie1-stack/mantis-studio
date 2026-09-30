@@ -1,14 +1,14 @@
-# Mantis strobe reel: CapCut package (revision 20)
+# Mantis strobe reel: CapCut package (final, revision 21)
 
 ## What's in the package
 
 | File | What it is |
 |---|---|
-| `mantis-strobe-rev20.mp4` | The finished reel with the melodic techno score. Post this as-is if you don't want to change anything. |
-| `mantis-strobe-rev20-video-only.mp4` | The same video with no sound. Use this as the base in CapCut. |
+| `mantis-strobe-final.mp4` | The finished reel with the melodic techno score. Post this as-is if you don't want to change anything. |
+| `mantis-strobe-final-video-only.mp4` | The same video with no sound. Use this as the base in CapCut. |
 | `mantis-strobe-score-full.wav` | The full soundtrack (music + sound effects), exactly as in the finished reel. |
 | `mantis-strobe-score-music.wav` | Music only (melodic techno, 128.57 BPM, Am-G-F-E: warm saw arpeggio with octave jumps, low pads, rumble, rolling bass, claps and hats, riser, gliding dark lead in the drop, end hit). |
-| `mantis-strobe-score-sfx.wav` | Sound effects only: low thuds and swishes on the reveal cuts, whooshes, noise riser, drop impact, glitch crackles, thuds on the brand cards (no bells). |
+| `mantis-strobe-score-sfx.wav` | Sound effects only, each on the exact frame of its cut: a thud on every image and card, a snap on every flip to the negative (reveal, build, cards), one blip per image in the strobe, plus the grid-locked riser and snare roll, drop impact and glitch crackles on the warning (no bells). |
 | `markers.md` | Section times, every beat and every image cut. |
 
 The two videos are sent in the chat (too large for the repo). The WAVs and markers are in this folder on
@@ -23,7 +23,7 @@ Specs: 1080 x 1920 (9:16), 30 fps, 21.00 s (45 beats at 128.57 BPM, 14 frames pe
 
 | Time | Moment |
 |---|---|
-| 0.00 s | Flashing warning card (glitches in, small glitch on the third beat) |
+| 0.00 s | Warning card, text only: "WARNING / FLASHING IMAGES" (glitches in, small glitch on the third beat) |
 | 1.40 s | App-icon card: dark tile with jade glow, then its negative |
 | 2.33 s | Reveal: 14 images, one per beat, each positive then negative |
 | 8.87 s | Wordmark card: light, then dark |
@@ -37,7 +37,7 @@ Specs: 1080 x 1920 (9:16), 30 fps, 21.00 s (45 beats at 128.57 BPM, 14 frames pe
 
 1. Put all the files in one folder, e.g. `Movies/Mantis Strobe`. Don't move or rename them after
    importing, because CapCut links to them where they are.
-2. New project → **Import** → add `mantis-strobe-rev20-video-only.mp4` and the three WAV files.
+2. New project → **Import** → add `mantis-strobe-final-video-only.mp4` and the three WAV files.
 3. Drag the video onto the main track at 0:00. Check the project ratio is **9:16** and 30 fps.
 4. Drag `mantis-strobe-score-music.wav` and `mantis-strobe-score-sfx.wav` onto audio tracks, both at
    0:00 (or just `mantis-strobe-score-full.wav` if you won't separate them).

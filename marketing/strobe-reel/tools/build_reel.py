@@ -1,4 +1,4 @@
-"""Mantis strobe reel, revision 20: the Aurea / Ecwora look.
+"""Mantis strobe reel, revision 21 (final): the Aurea / Ecwora look.
 Images in their original colours, every image shown positive then negative
 (brightness inverted, greens stay green), a small static logo that flips ink with the frame,
 hairline crosshairs and mono labels, and three brand cards (app icon, wordmark, browser bar).
@@ -183,19 +183,14 @@ for name, fn in [('icon', icon_card), ('wordmark', wordmark_card), ('browser', b
 WARN = 3 * BF
 font_big, font_small, font_url = mono(72), mono(38), mono(30)
 def warn_card(k):
-    a = min(1, k / 6) * min(1, max(0, (WARN - 6 - k) / 6))
+    """Text only: WARNING / FLASHING IMAGES, centred on black. k = 0..WARN-1."""
+    a = min(1, k / 6) * min(1, max(0, (WARN - 6 - k) / 6))      # fade in, hold, fade out, 3 black frames
     f = Image.new('RGB', (W, H), (0, 0, 0))
     if a <= 0: return f
     d = ImageDraw.Draw(f)
     def c(rgb): return tuple(int(v * a) for v in rgb)
-    cx, cy = W // 2, H // 2 - 150
-    d.polygon([(cx, cy - 135), (cx - 155, cy + 135), (cx + 155, cy + 135)], outline=c(JADE), width=11)
-    d.line([(cx, cy - 40), (cx, cy + 50)], fill=c(JADE), width=14)
-    d.ellipse([cx - 10, cy + 78, cx + 10, cy + 98], fill=c(JADE))
-    for txt, fnt, y, col in [('FLASHING IMAGES', font_big, cy + 230, OFF),
-                             ('This reel contains rapid flashing', font_small, cy + 360, (170, 170, 170)),
-                             ('and strobe effects.', font_small, cy + 415, (170, 170, 170))]:
-        tw = d.textlength(txt, font=fnt); d.text(((W - tw) / 2, y), txt, font=fnt, fill=c(col))
+    d.text((W / 2, H / 2 - 40), 'WARNING', font=font_small, fill=c((150, 150, 150)), anchor='ms')
+    d.text((W / 2, H / 2 + 50), 'FLASHING IMAGES', font=font_big, fill=c(OFF), anchor='ms')
     return f
 
 logo = Image.open(f'{S}/strobe/logo-white.png').convert('RGBA')
