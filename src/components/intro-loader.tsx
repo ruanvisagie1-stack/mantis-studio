@@ -88,10 +88,12 @@ export function IntroLoader() {
     return () => clearTimeout(timer);
   }, [phase]);
 
-  // Hold smooth scroll while the overlay covers the page.
+  // Hold smooth scroll while the overlay covers the page. The first render
+  // is always "loading" (skip is only known after mount), so a skipped
+  // intro must still start Lenis again or wheel scrolling stays dead.
   useEffect(() => {
-    if (!lenis || skipped) return;
-    if (phase === "loading" || phase === "playing") lenis.stop();
+    if (!lenis) return;
+    if (!skipped && (phase === "loading" || phase === "playing")) lenis.stop();
     else lenis.start();
   }, [lenis, phase, skipped]);
 
