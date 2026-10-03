@@ -7,12 +7,14 @@ type FooterLinkProps = {
   className?: string;
   download?: boolean | string;
   external?: boolean;
+  /** Paid or affiliate link: adds rel="sponsored" (external links only). */
+  sponsored?: boolean;
 };
 
 // The label renders twice — once visible, once as an `aria-hidden` duplicate
 // used purely for the hover sweep (see .footer-link in globals.css) — so
 // screen readers only ever hear it once.
-export function FooterLink({ href, children, className, download, external }: FooterLinkProps) {
+export function FooterLink({ href, children, className, download, external, sponsored }: FooterLinkProps) {
   const content = (
     <>
       <span className="footer-link_label">{children}</span>
@@ -33,7 +35,12 @@ export function FooterLink({ href, children, className, download, external }: Fo
 
   if (external) {
     return (
-      <a href={href} target="_blank" rel="noreferrer" className={linkClassName}>
+      <a
+        href={href}
+        target="_blank"
+        rel={sponsored ? "sponsored noopener noreferrer" : "noreferrer"}
+        className={linkClassName}
+      >
         {content}
       </a>
     );

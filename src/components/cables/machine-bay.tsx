@@ -66,11 +66,12 @@ const readMachineParam = (): MachineId => {
  *  px-6 / sm:px-10 gutter and max-w-6xl as every section), so its left
  *  edge lines up with the sections above; SiteFooter keeps it clear of
  *  the machine on the right. 64px top and bottom on large screens, after
- *  the user's footer reference. It fills the rest of the band, so the
- *  footer can pin its copyright bar to the band's floor. */
+ *  the user's footer reference; 56 / 48 since the 2026-10-03 compaction.
+ *  It fills the rest of the band, so the footer can pin its copyright bar
+ *  to the band's floor. */
 function FooterContent({ children }: { children: ReactNode }) {
   return (
-    <div className="relative flex flex-1 flex-col px-6 pb-10 pt-12 sm:px-10 lg:pb-16 lg:pt-16">
+    <div className="relative flex flex-1 flex-col px-6 pb-10 pt-12 sm:px-10 lg:pb-12 lg:pt-14">
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col">{children}</div>
     </div>
   );
@@ -230,20 +231,23 @@ function Bay({ machine, lead, children }: { machine: Machine } & MachineBayProps
   const frameRight = frame.left + frame.width;
   const frameWidth = frame.maxWidth ? `min(${frame.width}%, ${frame.maxWidth}rem)` : `${frame.width}%`;
   const frameVars = {
+    "--frame-width-narrow": `${frame.narrowWidth ?? 100}%`,
     "--frame-width": frameWidth,
     "--frame-left": frame.maxWidth ? `calc(${frameRight}% - ${frameWidth})` : `${frame.left}%`,
     "--frame-height": frame.maxWidth
       ? `min(${frame.width / frame.aspect}vw, ${frame.maxWidth / frame.aspect}rem)`
       : `${frame.width / frame.aspect}vw`,
   } as CSSProperties;
-  // Reason: "sides" must stay fully opaque up to the sockets (90% of the
-  // frame for the lightbox), so the render's cables are still visible
-  // where the site cables join them; only the last 10% fades.
+  // Reason: "sides" must stay fully opaque up to the sockets (81% of the
+  // frame for the pavilion), so the render's cables are still visible
+  // where the site cables join them; only the last 10% fades. Below lg the
+  // frame sits above the footer copy instead of on the band's floor, so
+  // its bottom edge (lit concrete) also fades, from 88%, below the joins.
   const feather =
     machine.feather === false
       ? ""
       : machine.feather === "sides"
-        ? "[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+        ? "[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent),linear-gradient(to_bottom,black_88%,transparent)] [mask-composite:intersect] lg:[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
         : "[mask-image:linear-gradient(to_bottom,transparent,black_12%,black_90%,transparent)]";
   const videoClass = `absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-700 ease-out ${feather}`;
 
@@ -265,7 +269,7 @@ function Bay({ machine, lead, children }: { machine: Machine } & MachineBayProps
       <div
         role="img"
         aria-label={`Mantis Studio machine (${machine.label}) with the cables plugged in`}
-        className="relative w-full lg:absolute lg:bottom-0 lg:left-[var(--frame-left)] lg:w-[var(--frame-width)]"
+        className="relative w-[var(--frame-width-narrow)] lg:absolute lg:bottom-0 lg:left-[var(--frame-left)] lg:w-[var(--frame-width)]"
         style={{ aspectRatio: frame.aspect }}
       >
         <video
@@ -288,6 +292,17 @@ function Bay({ machine, lead, children }: { machine: Machine } & MachineBayProps
             preload="none"
             aria-hidden
             className={`${videoClass} ${awake ? "opacity-100" : "opacity-0"}`}
+          />
+        )}
+
+        {/* Over the video (later at the same z), under the cables. */}
+        {machine.tailShade && (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-20"
+            style={{
+              background: `radial-gradient(ellipse ${machine.tailShade.rx}% ${machine.tailShade.ry}% at ${machine.tailShade.x}% ${machine.tailShade.y}%, ${machine.backdrop} 55%, transparent)`,
+            }}
           />
         )}
 
@@ -328,6 +343,7 @@ function Bay({ machine, lead, children }: { machine: Machine } & MachineBayProps
                 // "right": the harness brings the cable in from the right
                 // and joins it to the render's own cable (machines.ts).
                 data-cable-approach={machine.approach ?? "top"}
+                data-cable-angle={machine.joinAngle}
                 className="pointer-events-none absolute h-px w-px"
                 style={{ left: `${socket.x}%`, top: `${socket.y}%` }}
               />

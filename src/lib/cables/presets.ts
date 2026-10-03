@@ -16,7 +16,7 @@ export type CableSpec = {
    *  of the page, 0-1 of page width, where it drops in. */
   start: { router: RouterId } | number;
   /** Port it plugs into, counted from each side's outer end (0) inward.
-   *  The lightbox server has three, one per cable leaving its render at
+   *  The footer machine (glass pavilion) has three, one per tube leaving its render at
    *  the right edge: left 0 (upper cable), right 0 (middle) and right 1
    *  (lowest). */
   port: { side: "left" | "right"; index: number };

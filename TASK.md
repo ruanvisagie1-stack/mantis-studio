@@ -277,6 +277,31 @@
     bottom ([data-cable-source]). ServicesStack sizes the router column
     so the router releases on the same scroll as the cards (sharedEnd).
     Only ONE router per page: Router 2 -> /services, Router 3 -> /about.
+  - 2026-10-03: tablet cable loop fixed. Below lg the pavilion frame is
+    88% wide (Frame.narrowWidth), opening a lane on its right, and a hard
+    zone on the floor under the cube stops cables running in underneath
+    and hooking back. Verified on /, /services, /about at 375, 800 and
+    1440: 0 crossings, 0 kinks, 0 hook points.
+  - 2026-10-03 (review): footer compacted + pavilion joins reworked.
+    Footer: brand + link columns share one row from lg (was xl), content
+    narrowed 64vw -> 54vw, tighter gaps/padding: 892 -> 699px tall at
+    1130px. Frame now width 38 / left 54 (cube ~58-86vw). Joins moved to
+    frame x 80.94% (tubes still apart, rising 16deg); site cables arrive
+    along that angle (machines.ts joinAngle -> route.ts endDir); render
+    tube tails past the joins shaded out (tailShade); "bend room" hard
+    zone above the joins for a wide sweep. Outbound risers are now
+    parallel offsets of the page's own cable (cable-harness.tsx
+    parallelRiser): verified 0 crossings / 0 kinks on /, /services,
+    /about at 1440. Below lg the video's bottom edge fades (88%).
+  - 2026-10-03: Server REPLACED by the Direction 8 glass-block pavilion
+    (user's clip hf_20260930_074148; originals in image-src/footer-pavilion/,
+    old lightbox files archived in image-src/footer-server/). Clip isn't a
+    seamless loop (cool white -> warm green), so public/machine/
+    pavilion-rest.mp4 plays it forward then backward (10 s, 4.5 MB,
+    scripts/boomerang_loop.swift); poster = frame 0. Joins re-measured at
+    x 88.13%; frame narrowed to width 36 / left 62 so the cube (~65-92vw)
+    clears the footer links (end 64vw). OPEN: confirm the forward-backward
+    loop reads well, or regenerate a clip that ends where it starts.
   - 2026-09-27: Server REPLACED by the Direction 7 green lightbox (logo,
     "Built to outlast time.", "DESIGN STUDIO"; docs/machine-prompts.md).
     Clip hf_20260926_220857 -> public/machine/server-rest.mp4 (1.4 MB),
