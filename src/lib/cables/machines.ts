@@ -53,6 +53,14 @@ export type Machine = {
    *  the right, heading left, and continues into one end to end (no
    *  ferrule), so the two read as one cable. */
   approach?: "top" | "right";
+  /** With approach "right": the angle (degrees) at which the render's
+   *  cables rise toward the right at the sockets, so each site cable
+   *  arrives along that line and carries straight on into one. */
+  joinAngle?: number;
+  /** With approach "right": an ellipse (centre and radii, % of the frame)
+   *  shaded to the band's black, hiding the render's cable ends past the
+   *  joins so they don't run on beside the site cables. */
+  tailShade?: { x: number; y: number; rx: number; ry: number };
 };
 
 /** How the machine's frame sits in the band on large screens. */
@@ -67,6 +75,9 @@ export type Frame = {
    *  growing (so the band stops getting taller on wide screens) and keeps
    *  its right edge where the uncapped frame's would be. */
   maxWidth?: number;
+  /** Frame width below lg, % of the band (default 100), left-aligned, so
+   *  a lane opens on its right for cables that join from the right. */
+  narrowWidth?: number;
 };
 
 // A 16:9 frame at 72% of the band, pushed right so the machine sits in
@@ -157,43 +168,62 @@ export const MACHINES: Record<MachineId, Machine> = {
       { left: 32, top: 46, width: 36, height: 54 }, // torso, arms, sphere
     ],
   },
-  // Direction 7: glowing green lightbox on pure black (2026-09-27),
-  // replacing the Direction 6 acrylic cabinet. The Mantis Studio logo,
-  // "Built to outlast time." and "DESIGN STUDIO" are printed on the box;
-  // three thin green cables leave its back and run out of the frame's
-  // right edge. One seamless 5 s loop (clip hf_20260926_220857, 1112x834,
-  // static camera), no wake clip. The floor glow lifts the frame's side
-  // edges off pure black (up to 15/255), so the sides are feathered; the
-  // sockets sit just inside that fade, where the three render cables
-  // cross x = 1000 on frame 0 (green-pixel scan), and the site cables come
-  // in from the right over the faded cable ends and join them there.
-  // Left is the upper cable; right is the lower two, outer (upper) first.
+  // Direction 8: glass-block pavilion (2026-10-03), replacing the
+  // Direction 7 green lightbox (its files are in image-src/footer-server/).
+  // A walk-in cube of glass blocks with pressed plants, lit from inside,
+  // in a dark concrete hall; three clear green tubes leave the front
+  // face's lower right corner and run out of the frame's right edge.
+  // Clip hf_20260930_074148 (1112x834, 5 s, static camera) brightens
+  // from cool white to warm green, so it is not a seamless loop: the site
+  // plays it forward then backward (10 s, scripts/boomerang_loop.swift),
+  // and the light rises and falls. Poster = frame 0. No wake clip.
+  // The concrete floor reaches the frame's side edges (up to 50/255), so
+  // the sides are feathered.
+  // Joins (2026-10-03 review): where the three render tubes cross x = 900
+  // on frame 0 (green-pixel scan), just past the bottom of their S-bend,
+  // where they are still apart and rising ~16 degrees toward the right.
+  // Each site cable comes down from the upper right along that line and
+  // carries straight on into its tube; past the joins the tubes are shaded
+  // out (tailShade), so they don't run on beside the site cables. (The
+  // first pass joined at x = 980, ~70px from the screen edge: the cables
+  // ran off screen to get there and the tube ends doubled up.)
+  // Left is the upper tube; right is the lower two, outer (upper) first.
   server: {
     id: "server",
-    label: "Lightbox Server",
-    poster: "/machine/server-poster.jpg",
-    rest: "/machine/server-rest.mp4",
+    label: "Glass Pavilion",
+    poster: "/machine/pavilion-poster.jpg",
+    rest: "/machine/pavilion-rest.mp4",
     backdrop: "#000000",
     sockets: {
-      left: [{ x: 89.93, y: 81.12 }],
+      left: [{ x: 80.94, y: 86.39 }],
       right: [
-        { x: 89.93, y: 92.69 },
-        { x: 89.93, y: 94.6 },
+        { x: 80.94, y: 89.33 },
+        { x: 80.94, y: 91.97 },
       ],
     },
     drawSockets: false,
     approach: "right",
+    joinAngle: 16,
+    tailShade: { x: 100, y: 90, rx: 17, ry: 22 },
     hardZones: [
-      { left: 34, top: 9, width: 33, height: 80 }, // lightbox and its floor glow
-      { left: 64, top: 77, width: 25, height: 23 }, // the render's cables, up to the joins
+      { left: 9, top: 4, width: 75, height: 76 }, // the cube and its plinth
+      { left: 52, top: 76, width: 28, height: 20 }, // the render's tubes, up to the joins
+      // Bend room above the joins: the cables come down past the frame's
+      // right edge and sweep in, instead of dropping right beside the
+      // joins and turning in a tight elbow.
+      { left: 82, top: 30, width: 18, height: 50 },
+      // The floor under and left of the cube, so no cable reaches the
+      // joins by running in underneath it and hooking back (tablet loop).
+      { left: 0, top: 80, width: 80, height: 20 },
     ],
-    // Smaller and further right (2026-09-27 footer pass; was width 54,
-    // left 42, a 40.5vw band): the band is now 30vw tall, the box sits at
-    // ~70-83% of the width and the joins land at ~92%, which still leaves
-    // room for the site cables to curve in from the right before the edge.
-    // Capped at 40rem wide (a 30rem band) so very wide screens don't
-    // open dead black between the links and the bottom bar.
-    frame: { aspect: 4 / 3, width: 40, left: 56, maxWidth: 40 },
+    // The cube fills ~74% of the frame. The footer content ends at 54vw
+    // (site-footer.tsx), so the cube spans ~58-86vw and the joins land at
+    // ~85vw, leaving a lane right of the cube for the cables to come down
+    // and turn in. Capped at 40rem wide so very wide screens don't open
+    // dead black under the links.
+    // Below lg the frame is 88% wide (was full width): with no lane right
+    // of it, cables had to loop under the cube to reach the joins.
+    frame: { aspect: 4 / 3, width: 38, left: 54, maxWidth: 40, narrowWidth: 88 },
     feather: "sides",
   },
 };

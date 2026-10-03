@@ -5,8 +5,15 @@ export const studio = {
   phone: "+27 82 300 7854",
   phoneHref: "+27823007854",
   social: {
-    linkedin: "https://www.linkedin.com/in/ruan-visagie-607045a3/",
+    linkedin: "https://www.linkedin.com/company/145242391",
     instagram: "https://www.instagram.com/mantis_studio_design/",
+  },
+  /** Affiliate / referral links (tracked by their URL parameters, so
+   *  noreferrer is safe). */
+  affiliate: {
+    higgsfield: "https://higgsfield.ai?fpr=ruan-9dc901",
+    contra:
+      "https://contra.com/ruan_visagie_5x0ndylr?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=ruan_visagie_5x0ndylr",
   },
 };
 

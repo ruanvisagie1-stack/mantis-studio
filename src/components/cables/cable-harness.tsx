@@ -79,11 +79,24 @@ type Host = { el: HTMLElement; x: number; y: number; style: CableStyle };
 /** How a cable meets its port: dropping in from above, or coming in from
  *  the right to join a cable in the render end to end (machines.ts). */
 type Approach = "top" | "right";
-type Port = Point & { opening?: Opening; approach: Approach };
-const LEFT: Point = { x: -1, y: 0 };
+/** `dir`: heading a joining cable travels at the port (along the render's
+ *  own cable there); only set on "right" ports. */
+type Port = Point & { opening?: Opening; approach: Approach; dir?: Point };
+
+/** Heading into a "right" port whose render cable rises toward the right
+ *  at `angle` degrees: the site cable comes down from the upper right,
+ *  heading left, and carries straight on into it. */
+function joinDir(angle: number): Point {
+  const rad = (angle * Math.PI) / 180;
+  return { x: -Math.cos(rad), y: Math.sin(rad) };
+}
 /** Side-entry risers: extra spacing (px) between their vertical runs, so
  *  risers into ports at the same x don't draw over each other. */
 const RISER_SPREAD = 16;
+/** Closest a riser's vertical run comes to the page's right edge, px. */
+const RISER_EDGE = 8;
+/** Parallel risers are re-smoothed through every Nth offset point. */
+const RISER_KEY_STRIDE = 3;
 type Layout = { width: number; height: number; cables: Cable[]; hosts: Host[]; textRects: Rect[] };
 
 let probe: CanvasRenderingContext2D | null = null;
@@ -160,6 +173,55 @@ const RISER_FAN = 0.5;
 /** Share of the riser, from its top, over which it fades in. */
 const RISER_FADE = 0.7;
 
+/** A riser into a "right" port drawn as a parallel of the page's own cable
+ *  (`own`, into `ownPort`) over the last RISER_HEIGHT above the port.
+ *  Reason: the ports are stacked vertically and share one final heading,
+ *  so each riser runs beside the page's cable at its port's distance
+ *  across that heading: a lower port lands on the outside of the bend, a
+ *  higher one inside, and parallel curves never cross, whichever port
+ *  the page's own cable uses. Null when the own route is too short. */
+function parallelRiser(
+  own: Point[],
+  ownPort: Port,
+  port: Port,
+  maxX: number,
+): { top: Point; points: Point[] } | null {
+  // Left of the direction of travel (down -> left, so + is the inside).
+  const normalOf = (a: Point, b: Point): Point => {
+    const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    return { x: -(b.y - a.y) / len, y: (b.x - a.x) / len };
+  };
+  const last = own.length - 1;
+  const endNormal = normalOf(own[last - 1], own[last]);
+  const shift = (port.x - ownPort.x) * endNormal.x + (port.y - ownPort.y) * endNormal.y;
+  const topY = port.y - RISER_HEIGHT;
+  let start = last;
+  while (start > 0 && own[start - 1].y >= topY) start--;
+  if (last - start < 3) return null;
+  const offset = own.slice(start, last).map((p, k) => {
+    const i = start + k;
+    const n = normalOf(own[Math.max(i - 1, 0)], own[i + 1]);
+    // Travel direction at this point: n rotated back.
+    const along = { x: n.y, y: -n.x };
+    return { p: { x: Math.min(p.x + n.x * shift, maxX), y: p.y + n.y * shift }, along };
+  });
+  // Reason: inside a bend tighter than the shift, the offset folds back
+  // on itself into a small knot. Keep only points that still move forward
+  // along the page cable's heading, then re-smooth through them.
+  const forward = offset
+    .filter(({ p, along }, k) => {
+      if (k === 0) return true;
+      const prev = offset[k - 1].p;
+      return (p.x - prev.x) * along.x + (p.y - prev.y) * along.y > 0;
+    })
+    .map(({ p }) => p);
+  if (forward.length < 3) return null;
+  const keys = forward.filter((_, k) => k % RISER_KEY_STRIDE === 0 || k === forward.length - 1);
+  const startDir = offset[0].along;
+  const points = smooth(keys, startDir, ownPort.dir ?? joinDir(0));
+  return { top: points[0], points: [...points, port] };
+}
+
 // The server has one port per page's router cable (presets.ts). On each
 // page, the ports that page's own cable doesn't use still get their cable:
 // it plugs in and rises straight up out of the port beside the others,
@@ -172,6 +234,8 @@ function outboundCables(
   pathname: string,
   ports: { left: Port[]; right: Port[] },
   used: Set<Port>,
+  ownRoutes: { port: Port; points: Point[] }[],
+  maxX: number,
 ): Run[] {
   const all = [...ports.left, ...ports.right];
   const portOf = (c: CableSpec) => {
@@ -180,13 +244,17 @@ function outboundCables(
   };
   // Lean away from the page's own cable (or the middle when there is none).
   const ownX = used.size ? [...used][0].x : all.reduce((sum, p) => sum + p.x, 0) / Math.max(all.length, 1);
+  const ownRight = ownRoutes.find((r) => r.port.approach === "right");
   // A port entered from the right: the riser comes down beside the frame
-  // and curves in heading left, like the page's own cable there.
+  // and curves in along the render's cable, like the page's own cable.
   const riserShape = (port: Port, order: number): { top: Point; points: Point[] } => {
     if (port.approach === "right") {
-      const approach = { x: port.x + APPROACH_PX, y: port.y };
-      const top = { x: approach.x + RISER_SPREAD * (order + 1), y: port.y - RISER_HEIGHT };
-      return { top, points: [...smooth([top, approach], DOWN, LEFT), port] };
+      const parallel = ownRight && parallelRiser(ownRight.points, ownRight.port, port, maxX);
+      if (parallel) return parallel;
+      const dir = port.dir ?? joinDir(0);
+      const approach = { x: port.x - dir.x * APPROACH_PX, y: port.y - dir.y * APPROACH_PX };
+      const top = { x: Math.min(approach.x + RISER_SPREAD * (order + 1), maxX), y: port.y - RISER_HEIGHT };
+      return { top, points: [...smooth([top, approach], DOWN, dir), port] };
     }
     const away = port.x - ownX;
     const lean = Math.sign(away || 1) * RISER_LEAN + away * RISER_FAN;
@@ -248,7 +316,8 @@ function measure(wrapper: HTMLElement, pathname: string): Layout | null {
     const top = r.top - box.top;
     if (el.dataset.cableOpening === undefined) {
       const approach: Approach = el.dataset.cableApproach === "right" ? "right" : "top";
-      ports[side].push({ x, y: top, approach });
+      const angle = Number(el.dataset.cableAngle ?? 0);
+      ports[side].push({ x, y: top, approach, dir: approach === "right" ? joinDir(angle) : undefined });
       return;
     }
     const opening = { cx: x, cy: top + r.height / 2, rx: r.width / 2, ry: r.height / 2 };
@@ -289,21 +358,27 @@ function measure(wrapper: HTMLElement, pathname: string): Layout | null {
         depart: source ? ANCHOR_DROP : undefined,
         end: portFor(spec),
         approach: portFor(spec).approach,
+        endDir: portFor(spec).dir,
         seed: preset.seed * 97 + i * 13,
       },
       end: portFor(spec),
       fromRouter: Boolean(source),
     };
   });
-  const used = new Set(usable.map(portFor));
-  const runs = [...own, ...(preset.outbound === false ? [] : outboundCables(pathname, ports, used))];
-
   const obstacles = collectObstacles(wrapper, box);
   const routed = own.map((r) => r.request as RouteRequest);
   const routes = routeAll(
     { width, height, cell: CELL, obstacles: obstacles.routing, noise: preset.noise, desire: preset.desire },
     routed,
   );
+
+  // Risers are placed against the page's own routes (see outboundCables).
+  const used = new Set(usable.map(portFor));
+  const ownRoutes = own.map((r, i) => ({ port: r.end, points: routes[i] }));
+  const runs = [
+    ...own,
+    ...(preset.outbound === false ? [] : outboundCables(pathname, ports, used, ownRoutes, width - RISER_EDGE)),
+  ];
 
   const cables = runs.map(({ spec, pattern, points: fixed, end: port, fromRouter, fade }, i): Cable => {
     const points = fixed ?? routes[i];

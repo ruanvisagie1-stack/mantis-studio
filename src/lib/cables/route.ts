@@ -25,6 +25,10 @@ export type RouteRequest = {
   /** Socket position and which way the cable must arrive from. */
   end: Point;
   approach: "left" | "right" | "top";
+  /** Exact heading (unit vector) the cable travels as it reaches `end`,
+   *  overriding `approach`'s axis: for joining a render's own cable that
+   *  runs at an angle, so the two meet in one straight line. */
+  endDir?: Point;
   seed: number;
   /** Straight drop (px) straight down from `start` before the cable is
    *  free to wander, for cables leaving a port or joining a vertical tail:
@@ -266,6 +270,12 @@ export function smooth(points: Point[], startDir?: Point, endDir?: Point): Point
   return out;
 }
 
+/** Heading a cable travels as it arrives from `approach`'s side. */
+export function approachDir(approach: RouteRequest["approach"]): Point {
+  if (approach === "top") return DOWN;
+  return { x: approach === "left" ? 1 : -1, y: 0 };
+}
+
 /** Route every cable in order; later cables are drawn toward earlier ones. */
 export function routeAll(spec: GridSpec, requests: RouteRequest[]): Point[][] {
   const cols = Math.max(2, Math.ceil(spec.width / spec.cell));
@@ -287,10 +297,8 @@ export function routeAll(spec: GridSpec, requests: RouteRequest[]): Point[][] {
     const cost = new Float32Array(cols * rows);
     for (let i = 0; i < cost.length; i++) cost[i] = base[i] * desire[i] + noise[i] * spec.noise;
 
-    const approach =
-      req.approach === "top"
-        ? { x: req.end.x, y: req.end.y - APPROACH }
-        : { x: req.end.x + (req.approach === "left" ? -APPROACH : APPROACH), y: req.end.y };
+    const endDir = req.endDir ?? approachDir(req.approach);
+    const approach = { x: req.end.x - endDir.x * APPROACH, y: req.end.y - endDir.y * APPROACH };
     const lead = req.depart ? { x: req.start.x, y: req.start.y + req.depart } : null;
     const cells = aStar(cost, cols, rows, toCell(lead ?? req.start), toCell(approach));
 
@@ -326,8 +334,6 @@ export function routeAll(spec: GridSpec, requests: RouteRequest[]): Point[][] {
     // Cables leave along their start heading (down off a port or the page
     // top, inward off a page edge) and arrive along the socket's own axis,
     // so the curve is pinned to both straight ends.
-    const endDir =
-      req.approach === "top" ? DOWN : { x: req.approach === "left" ? 1 : -1, y: 0 };
     const curve = smooth([from, ...key, approach], startDir, endDir);
     return [...(lead ? [req.start] : []), ...curve, req.end];
   });
