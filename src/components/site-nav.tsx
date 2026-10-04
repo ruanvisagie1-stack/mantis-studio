@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type Ref } from "react";
 import { ScrambleLink } from "@/components/scramble-link";
 import { NavMenu } from "@/components/site-nav-menu";
+import { PortfolioMenu } from "@/components/site-nav-portfolio";
 import { BRAND, FOCUS, LINK, PILL } from "@/components/nav-styles";
 
 // Matched to the user's reference, tux.co, from its live computed styles
@@ -22,7 +23,7 @@ import { BRAND, FOCUS, LINK, PILL } from "@/components/nav-styles";
 //
 // The brand is the reference's too (re-measured 2026-09-27): the studio
 // name as plain text in the same mono type, 5px above and below, flush
-// left, with no hover pill (only the links on the right get one).
+// left. Since 2026-10-04 it also gets the links' hover pill (user's call).
 //
 // Fill: the reference's neutral grey, rgba(61,61,61), with its 30px blur.
 // Its 0.4 opacity sits over dark footage; over this site's off-white
@@ -30,35 +31,43 @@ import { BRAND, FOCUS, LINK, PILL } from "@/components/nav-styles";
 // grey is more opaque here (0.72): white text holds about 4.7:1 over the
 // lightest section and more over the dark ones.
 
-type NavLink = { href: string; label: string; download?: boolean };
+// Portfolio (2026-10-04) is a button, not a link: it opens a dropdown with
+// the two portfolio PDFs (site-nav-portfolio.tsx), in the same spot and
+// panel as the site menu. Only one dropdown is open at a time.
+
+type NavLink = { href: string; label: string };
+type Panel = "menu" | "portfolio";
 
 const MENU_ID = "site-menu";
+const PORTFOLIO_ID = "portfolio-menu";
 
 const links: NavLink[] = [
-  { href: "/portfolio.pdf", label: "Portfolio", download: true },
   { href: "/services", label: "Services" },
   { href: "/about", label: "Who We Are" },
 ];
 
 export function SiteNav() {
-  const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
+  const [open, setOpen] = useState<Panel | null>(null);
+  const close = () => setOpen(null);
+  const toggle = (panel: Panel) => setOpen((current) => (current === panel ? null : panel));
   const headerRef = useRef<HTMLElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const portfolioToggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
 
-  // While the menu is open: focus its first link, close it on Escape
-  // (handing focus back to the toggle) or on a tap outside the bar.
+  // While a dropdown is open: focus its first link, close it on Escape
+  // (handing focus back to its toggle) or on a tap outside the bar.
   useEffect(() => {
     if (!open) return;
     menuRef.current?.querySelector<HTMLElement>("a")?.focus();
+    const toggleRef = open === "menu" ? menuToggleRef : portfolioToggleRef;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      setOpen(false);
+      setOpen(null);
       toggleRef.current?.focus();
     };
     const onPointer = (event: PointerEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) setOpen(false);
+      if (!headerRef.current?.contains(event.target as Node)) setOpen(null);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
@@ -77,21 +86,32 @@ export function SiteNav() {
 
         <div className="flex items-center gap-[10px]">
           <nav aria-label="Main" className="hidden items-center gap-[10px] sm:flex">
+            <button
+              ref={portfolioToggleRef}
+              type="button"
+              onClick={() => toggle("portfolio")}
+              aria-expanded={open === "portfolio"}
+              aria-controls={PORTFOLIO_ID}
+              className={`${LINK} cursor-pointer aria-expanded:before:scale-100 aria-expanded:before:opacity-100`}
+            >
+              Portfolio
+            </button>
             {links.map((link) => (
-              <ScrambleLink key={link.href} href={link.href} label={link.label} download={link.download} onClick={close} className={LINK} />
+              <ScrambleLink key={link.href} href={link.href} label={link.label} onClick={close} className={LINK} />
             ))}
           </nav>
 
-          <MenuToggle ref={toggleRef} open={open} onClick={() => setOpen((v) => !v)} />
+          <MenuToggle ref={menuToggleRef} open={open === "menu"} onClick={() => toggle("menu")} />
         </div>
 
       </div>
 
-      {/* Reason: a sibling of the bar, not its child: the bar has its own
+      {/* Reason: siblings of the bar, not its children: the bar has its own
           backdrop-filter, and a child's backdrop blur can't see past it to
-          the page, so the menu would show the page unblurred. The header
-          is the positioning box, so it still lines up under the bar. */}
-      {open ? <NavMenu id={MENU_ID} menuRef={menuRef} onNavigate={close} /> : null}
+          the page, so a dropdown would show the page unblurred. The header
+          is the positioning box, so they still line up under the bar. */}
+      {open === "menu" ? <NavMenu id={MENU_ID} menuRef={menuRef} onNavigate={close} /> : null}
+      {open === "portfolio" ? <PortfolioMenu id={PORTFOLIO_ID} menuRef={menuRef} onNavigate={close} /> : null}
     </header>
   );
 }

@@ -17,6 +17,23 @@ export const studio = {
   },
 };
 
+export type Portfolio = { href: string; label: string; detail: string };
+
+/** The two portfolio PDFs (public/portfolio/), short first. They open in
+ *  a new tab to read, not download (nav dropdown, menu, footer, About). */
+export const PORTFOLIOS: Portfolio[] = [
+  {
+    href: "/portfolio/ruan-visagie-portfolio-selected-work.pdf",
+    label: "Selected work",
+    detail: "16 pages, ~5 min read",
+  },
+  {
+    href: "/portfolio/ruan-visagie-portfolio-full.pdf",
+    label: "Full portfolio",
+    detail: "40 pages, all five case studies",
+  },
+];
+
 /** WhatsApp chat link with a pre-filled enquiry (contact icons, nav menu). */
 export const whatsappHref = `https://wa.me/${studio.phoneHref.replace("+", "")}?text=${encodeURIComponent(
   "Hi, I’d like to enquire about your services.",

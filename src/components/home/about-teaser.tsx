@@ -18,7 +18,7 @@ import { closingSectionClass, sectionKickerDarkClass } from "@/lib/kicker";
 // quote on the dark wall left of the pillar and the roles on the dark
 // curtain to its right, both clear of the lit floor (white text holds
 // 15:1 or more there, measured on the photo); the story link bottom right
-// in the same dark pill as Who We Are's "Download the portfolio". Below
+// in the same dark pill as Who We Are's "View the full portfolio". Below
 // xl the photo shows on its own, cropped around the box, with the text
 // under it on black.
 //

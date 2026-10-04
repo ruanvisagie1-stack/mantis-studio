@@ -13,5 +13,7 @@ export const FOCUS = "rounded-[5px] outline-none focus-visible:ring-1 focus-visi
 // A text link's pill spans the link, 26px tall, centred on the label.
 export const TEXT_PILL = "relative isolate before:inset-x-0 before:top-1/2 before:-mt-[13px] before:h-[26px]";
 export const LINK = `${TYPE} ${PILL} ${TEXT_PILL} ${FOCUS} tap-target p-[5px]`;
-// The studio name: same type, no pill, flush with the bar's left edge.
-export const BRAND = `${TYPE} ${FOCUS} tap-target relative shrink-0 whitespace-nowrap px-0 py-[5px]`;
+// The studio name: same type and the links' hover pill (2026-10-04, the
+// user's call; it had none before). Its text stays flush with the bar's
+// left edge: the 5px padding the pill needs is pulled back with -ml-[5px].
+export const BRAND = `${TYPE} ${PILL} ${TEXT_PILL} ${FOCUS} tap-target shrink-0 whitespace-nowrap -ml-[5px] p-[5px]`;

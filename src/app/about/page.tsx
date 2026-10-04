@@ -6,6 +6,7 @@ import { RouterMachine } from "@/components/cables/router-machine";
 import { ToolkitLightbox } from "@/components/about/toolkit-lightbox";
 import { closingSectionClass, sectionKickerClass, sectionKickerDarkClass } from "@/lib/kicker";
 import { LiquidImage } from "@/components/liquid-image";
+import { PORTFOLIOS } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Who We Are | Mantis Studio",
@@ -124,14 +125,15 @@ export default function AboutPage() {
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-5xl justify-end px-6 pb-5 sm:px-10 sm:pb-7">
           <a
-            href="/portfolio.pdf"
-            download
+            href={PORTFOLIOS[1].href}
+            target="_blank"
+            rel="noreferrer"
             // Reason: it sits on the floor the lightbox lights up, so it gets
             // the label's pill shape with a darker, blurred backing (spelled
             // out, not the kicker class, so only one background applies).
             className={`tap-target relative pointer-events-auto inline-block w-fit rounded-md bg-black/55 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.15em] text-background backdrop-blur-md transition-colors duration-300 hover:bg-black/75 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ring`}
           >
-            Download the portfolio &rarr;
+            View the full portfolio &rarr;
           </a>
         </div>
       </section>
