@@ -348,6 +348,15 @@
     allow a longer loop than the current 2 s.
     Next: user shows
     where Router 2 goes (middle port), then Router 3 (left port).
+- 2026-10-04: **9:16 social cut re-framed and marked final** (user: "do
+  1-3"). Shot 8 (circuit ring) pushes in past the narrow centre crop, so
+  the vertical cut alone ends it at clip 3.5s (edit-social.json
+  `"vertical": {"end": 3.5}`, read by assemble_hero.swift); 2.0s on
+  screen, now 1.15x instead of 1.9x. 9:16 caption baseline 470 -> 600px
+  (burn_captions.swift), clear of a long Reels/TikTok post caption.
+  Shot 11 (pixel hands) kept: the centre crop already lands on the
+  fingertips. Previous file kept as social-9x16-final-2026-09-28.mp4.
+  Still open: the user's listen-through notes (item 3).
 - 2026-09-28: **Hero film social versions: first full cut, awaiting the
   user's review.** hero-film/export/social-{16x9,4x5,9x16}-final.mp4 (28.8s):
   new elder narrator (vo-elder-dry3-clean.wav, background removed with

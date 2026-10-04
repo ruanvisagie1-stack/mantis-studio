@@ -24,12 +24,26 @@ struct Arrival: Decodable {
     let color: String?        // flash colour, "#RRGGBB"
 }
 
+/// A different slice of the clip for the 9:16 cut only, for a shot whose
+/// subject outgrows the narrow centre crop (e.g. a push-in).
+struct VerticalOverride: Decodable {
+    let start: Double?
+    let end: Double?
+}
+
 struct Shot: Decodable {
     let clip: String          // path relative to the edit list
     let start: Double         // seconds into the clip
     let end: Double
     let duration: Double      // seconds on screen
     let arrive: Arrival?
+    let vertical: VerticalOverride?
+
+    /// The clip slice to use for a frame: the 9:16 override if any.
+    func range(for frame: Frame) -> (start: Double, end: Double) {
+        guard frame == .vertical, let v = vertical else { return (start, end) }
+        return (v.start ?? start, v.end ?? end)
+    }
 }
 
 /// One piece of sound: a slice of an audio file placed on the timeline.
@@ -75,7 +89,7 @@ func cgColor(hex: String) -> CGColor {
 }
 
 /// Lay every shot onto two alternating tracks so dissolves can overlap.
-func place(_ edit: EditList, base: URL, into comp: AVMutableComposition) async throws -> [Placed] {
+func place(_ edit: EditList, base: URL, frame: Frame, into comp: AVMutableComposition) async throws -> [Placed] {
     let tracks = (0..<2).map { _ in comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)! }
     var placed: [Placed] = []
     var cursor = 0.0
@@ -89,10 +103,11 @@ func place(_ edit: EditList, base: URL, into comp: AVMutableComposition) async t
         let overlap = shot.arrive?.type == "dissolve" ? (shot.arrive?.seconds ?? 0) : 0
         let at = seconds(cursor - overlap)
         let track = tracks[i % 2]
-        try track.insertTimeRange(CMTimeRange(start: seconds(shot.start), end: seconds(shot.end)), of: src, at: at)
+        let slice = shot.range(for: frame)
+        try track.insertTimeRange(CMTimeRange(start: seconds(slice.start), end: seconds(slice.end)), of: src, at: at)
         // Reason: scaling the inserted range speeds the take up (or slows it
         // down) so the chosen part of the clip fills exactly its slot.
-        track.scaleTimeRange(CMTimeRange(start: at, duration: seconds(shot.end - shot.start)), toDuration: seconds(shot.duration))
+        track.scaleTimeRange(CMTimeRange(start: at, duration: seconds(slice.end - slice.start)), toDuration: seconds(shot.duration))
         let flash = shot.arrive?.type == "flash" ? (shot.arrive?.seconds ?? 0.12) : 0
         placed.append(Placed(track: track, range: CMTimeRange(start: at, duration: seconds(shot.duration)), dissolveIn: overlap,
                              flashIn: flash, flashColor: cgColor(hex: shot.arrive?.color ?? "#FFFFFF")))
@@ -203,7 +218,7 @@ func assemble(editPath: String, outPath: String, frame: Frame, mute: Bool) async
     let base = editURL.deletingLastPathComponent()
     let edit = try JSONDecoder().decode(EditList.self, from: Data(contentsOf: editURL))
     let comp = AVMutableComposition()
-    let placed = try await place(edit, base: base, into: comp)
+    let placed = try await place(edit, base: base, frame: frame, into: comp)
     let total = CMTimeAdd(placed.last!.range.end, seconds(edit.tailBlack))
     let mix = mute ? nil : try await placeSound(edit.sound ?? [], base: base, into: comp, total: total)
 
