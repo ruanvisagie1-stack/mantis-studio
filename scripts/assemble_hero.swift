@@ -12,6 +12,7 @@
 //   swift scripts/assemble_hero.swift hero-film/edit.json hero-film/hero-16x9.mp4 --mute
 //   swift scripts/assemble_hero.swift hero-film/edit.json hero-film/hero-9x16.mp4 --vertical --mute
 //   swift scripts/assemble_hero.swift hero-film/edit.json hero-film/social-16x9.mp4
+//   swift scripts/assemble_hero.swift hero-film/edit-social.json hero-film/social-4x5.mp4 --feed
 
 import AVFoundation
 import CoreGraphics
@@ -184,7 +185,20 @@ func placeSound(_ cues: [Cue], base: URL, into comp: AVMutableComposition, total
     return mix
 }
 
-func assemble(editPath: String, outPath: String, vertical: Bool, mute: Bool) async throws {
+/// Output frame: 16:9 landscape, 9:16 phone (--vertical) or 4:5 feed (--feed).
+enum Frame {
+    case landscape, vertical, feed
+
+    var size: CGSize {
+        switch self {
+        case .landscape: return CGSize(width: 1920, height: 1080)
+        case .vertical: return CGSize(width: 1080, height: 1920)
+        case .feed: return CGSize(width: 1080, height: 1350)
+        }
+    }
+}
+
+func assemble(editPath: String, outPath: String, frame: Frame, mute: Bool) async throws {
     let editURL = URL(fileURLWithPath: editPath)
     let base = editURL.deletingLastPathComponent()
     let edit = try JSONDecoder().decode(EditList.self, from: Data(contentsOf: editURL))
@@ -193,11 +207,12 @@ func assemble(editPath: String, outPath: String, vertical: Bool, mute: Bool) asy
     let total = CMTimeAdd(placed.last!.range.end, seconds(edit.tailBlack))
     let mix = mute ? nil : try await placeSound(edit.sound ?? [], base: base, into: comp, total: total)
 
-    // Reason: the 9:16 version is a centre crop of the 16:9 frame, scaled
-    // up to fill 1080x1920, so subjects stay centred as the prompts intend.
-    let size = vertical ? CGSize(width: 1080, height: 1920) : CGSize(width: 1920, height: 1080)
-    let scale = vertical ? 1920.0 / 1080.0 : 1
-    let transform = CGAffineTransform(translationX: vertical ? -(1920 * scale - 1080) / 2 : 0, y: 0).scaledBy(x: scale, y: scale)
+    // Reason: the 9:16 and 4:5 versions are centre crops of the 16:9
+    // frame, scaled up to fill their height, so subjects stay centred as
+    // the prompts intend.
+    let size = frame.size
+    let scale = size.height / 1080
+    let transform = CGAffineTransform(translationX: -(1920 * scale - size.width) / 2, y: 0).scaledBy(x: scale, y: scale)
 
     let video = AVMutableVideoComposition()
     video.renderSize = size
@@ -222,11 +237,12 @@ func assemble(editPath: String, outPath: String, vertical: Bool, mute: Bool) asy
 
 let args = CommandLine.arguments
 guard args.count >= 3 else {
-    print("Usage: swift scripts/assemble_hero.swift <edit.json> <out.mp4> [--vertical] [--mute]")
+    print("Usage: swift scripts/assemble_hero.swift <edit.json> <out.mp4> [--vertical | --feed] [--mute]")
     exit(1)
 }
 do {
-    try await assemble(editPath: args[1], outPath: args[2], vertical: args.contains("--vertical"), mute: args.contains("--mute"))
+    let frame: Frame = args.contains("--vertical") ? .vertical : args.contains("--feed") ? .feed : .landscape
+    try await assemble(editPath: args[1], outPath: args[2], frame: frame, mute: args.contains("--mute"))
 } catch {
     print("Failed: \(error.localizedDescription)")
     exit(1)

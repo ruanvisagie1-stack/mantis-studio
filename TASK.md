@@ -348,11 +348,18 @@
     allow a longer loop than the current 2 s.
     Next: user shows
     where Router 2 goes (middle port), then Router 3 (left port).
-- 2026-09-25: **Hero film social versions (deferred by the user).** Social
-  cut with the voiceover exists (hero-film/export/social-16x9.mp4). Still
-  to do: sound design (effects on the cuts, commercial-use sources, list
-  files for the user's OK before downloading), burned-in captions, a 4:5
-  crop for the Instagram / LinkedIn feeds.
+- 2026-09-28: **Hero film social versions: first full cut, awaiting the
+  user's review.** hero-film/export/social-{16x9,4x5,9x16}-final.mp4 (28.8s):
+  new elder narrator (vo-elder-dry3-clean.wav, background removed with
+  Demucs), synthesised sound design and mix by
+  scripts/build_social_audio.py, captions burned in by
+  scripts/burn_captions.swift, and the edit in hero-film/edit-social.json
+  (web edit with the eye macro held 3.0s for a longer pause after "The
+  mantis doesn't rush.", plus a 2.8s black tail; "Mantis Studio" plays on black).
+  Rebuild: run build_social_audio.py, then for each frame
+  assemble_hero.swift edit-social.json (--feed / --vertical) and burn
+  captions. Open: the user's listen-through (line mapping, "It waits",
+  effect timing); social-16x9.mp4 (2026-09-25, old voice) is superseded.
 - 2026-09-23: **Footer + cables style (flagged open by the user).** Decide
   the right look for the footer area and how the cables display there,
   running into the machine section below it. Includes: the cables' look

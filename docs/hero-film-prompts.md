@@ -273,10 +273,34 @@ Locked 2026-09-25:
 | 12.0-13.2s | Wired mind into code hands | "That's how we design." |
 | 15.4-16.4s | The spark, then black | "Mantis Studio." |
 
-Direction: AI voice, deep documentary narrator (user's pick, 2026-09-25):
-low, slow, resonant, nature-film authority; warm, not salesy; let the silences breathe (the glass mind, glass body and real hands
-play under sound design only). Record each line as its own take, or one
-take cut into lines, so each can be placed on its picture.
+The times above are from the 17s cut; the live placements for the 25.8s cut
+are the "sound" cues in hero-film/edit.json.
+
+Direction, rev 2 "The Elder" (user-directed 2026-09-28, replaces the young
+calm male take in hero-film/audio/vo.mp3): an older gentleman, late 60s to
+70s, neutral American accent. Wise, warm, unhurried documentary narrator,
+a mentor who has spent a lifetime observing, not a salesman. Deep resonant
+voice with slight natural gravel, intimate close-mic. Very slow, with real
+pauses: the short lines land and leave silence; "Mantis Studio" said
+quietly, not announced. Let the silences breathe (the glass mind, glass
+body and real hands play under sound design only). Record each line as its
+own take, or one take cut into lines, so each can be placed on its picture.
+
+Voice prompt:
+
+> Elderly American male narrator, around 70, deep resonant voice with
+> slight natural gravel. Wise, calm, warm documentary delivery, like a
+> mentor who has spent a lifetime observing. Very slow pacing with long
+> deliberate pauses between phrases. Intimate close-mic sound.
+> Understated, never salesy. Dry studio voice recording only: no music,
+> no background sound, no ambience, no sound effects.
+
+(Seed Audio 1.0, higgsfield.ai. Without the last sentence it can bake in a
+music bed. Takes are hero-film/audio/vo-elder-*.mp3.)
+
+Futuristic feel (user's pick): a fully human voice with a subtle treatment
+in the mix, not a robotic one: a clean, airy space around the voice and a
+faint shimmer on key words ("doesn't miss", "Mantis Studio").
 
 Sound: pure sound design, no music. A low drone bed; a tick on the mantis
 head tilt; a soft glass hum for the specimen and glass shots; a liquid drop
