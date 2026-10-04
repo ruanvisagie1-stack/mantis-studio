@@ -46,7 +46,9 @@ func captionFont(size: CGFloat, root: URL) -> CTFont {
 /// Font size and baseline height for a frame.
 func layout(for size: CGSize) -> (font: CGFloat, baseline: CGFloat) {
     if size.width > size.height { return (58, 104) }          // 16:9
-    if size.height / size.width > 1.5 { return (62, 470) }    // 9:16, above the app UI
+    // 9:16: baseline 31% up the frame (was 470, 24%), so a long Reels /
+    // TikTok post caption expanding over the bottom never reaches it.
+    if size.height / size.width > 1.5 { return (62, 600) }
     return (56, 150)                                          // 4:5
 }
 
