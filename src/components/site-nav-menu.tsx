@@ -26,7 +26,9 @@ const PAGES = [
 // Labels sit 5px in, level with the link text inside each link's padding.
 const LABEL = `${TYPE} px-[5px] text-white/60`;
 const ITEM = `${LINK} w-fit`;
-const DETAIL = "font-mono-nav text-[12px] leading-4 tracking-[-0.04em] text-white/60";
+/** PORTFOLIOS index of the full version (the green one, as in the bar). */
+const FULL_INDEX = 1;
+const DETAIL ="font-mono-nav text-[12px] leading-4 tracking-[-0.04em] text-white/60";
 
 type NavMenuProps = {
   id: string;
@@ -69,16 +71,22 @@ export function NavMenu({ id, menuRef, onNavigate }: NavMenuProps) {
       <div className="flex flex-col gap-1 border-t border-white/15 pt-4">
         <p className={`${LABEL} py-[5px]`}>Portfolio</p>
         <ul className="flex flex-col gap-1">
-          {PORTFOLIOS.map((portfolio) => (
+          {PORTFOLIOS.map((portfolio, i) => (
             <li key={portfolio.href} className="flex flex-col">
-              {/* Detail under the label, 5px in to sit level with its text. */}
-              <ScrambleLink
-                href={portfolio.href}
-                label={portfolio.label}
-                external
-                onClick={onNavigate}
-                className={ITEM}
-              />
+              {/* Detail under the label, 5px in to sit level with its text.
+                  Full portfolio carries a green dot (2026-10-04, user's
+                  call): the bar dropdown tells the two apart by hover
+                  colour, which phones never see. */}
+              <span className="flex items-center gap-2">
+                <ScrambleLink
+                  href={portfolio.href}
+                  label={portfolio.label}
+                  external
+                  onClick={onNavigate}
+                  className={ITEM}
+                />
+                {i === FULL_INDEX && <span aria-hidden className="size-1.5 rounded-full bg-brand" />}
+              </span>
               <span className={`${DETAIL} px-[5px] pb-[5px]`}>{portfolio.detail}</span>
             </li>
           ))}
