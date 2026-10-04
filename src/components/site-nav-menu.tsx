@@ -5,7 +5,7 @@ import type { Ref } from "react";
 import { LiveClock } from "@/components/live-clock";
 import { ScrambleLink } from "@/components/scramble-link";
 import { LINK, TYPE } from "@/components/nav-styles";
-import { studio, whatsappHref } from "@/lib/content";
+import { PORTFOLIOS, studio, whatsappHref } from "@/lib/content";
 
 // The nav's dropdown (opened by the four-square button in site-nav.tsx),
 // set exactly like the bar (2026-09-28, the user's call): the same 14px
@@ -26,6 +26,7 @@ const PAGES = [
 // Labels sit 5px in, level with the link text inside each link's padding.
 const LABEL = `${TYPE} px-[5px] text-white/60`;
 const ITEM = `${LINK} w-fit`;
+const DETAIL = "font-mono-nav text-[12px] leading-4 tracking-[-0.04em] text-white/60";
 
 type NavMenuProps = {
   id: string;
@@ -61,9 +62,26 @@ export function NavMenu({ id, menuRef, onNavigate }: NavMenuProps) {
               </li>
             );
           })}
-          <li>
-            <ScrambleLink href="/portfolio.pdf" label="Portfolio" download onClick={onNavigate} className={ITEM} />
-          </li>
+        </ul>
+      </div>
+
+      {/* The two portfolio PDFs (lib/content.ts), each with its length. */}
+      <div className="flex flex-col gap-1 border-t border-white/15 pt-4">
+        <p className={`${LABEL} py-[5px]`}>Portfolio</p>
+        <ul className="flex flex-col gap-1">
+          {PORTFOLIOS.map((portfolio) => (
+            <li key={portfolio.href} className="flex flex-col">
+              {/* Detail under the label, 5px in to sit level with its text. */}
+              <ScrambleLink
+                href={portfolio.href}
+                label={portfolio.label}
+                external
+                onClick={onNavigate}
+                className={ITEM}
+              />
+              <span className={`${DETAIL} px-[5px] pb-[5px]`}>{portfolio.detail}</span>
+            </li>
+          ))}
         </ul>
       </div>
 

@@ -3,7 +3,7 @@ import { LiveClock } from "@/components/live-clock";
 import { InstagramIcon, LinkedInIcon } from "@/components/icons";
 import { FooterLink } from "@/components/footer-link";
 import { MachineBay } from "@/components/cables/machine-bay";
-import { studio } from "@/lib/content";
+import { PORTFOLIOS, studio } from "@/lib/content";
 import { ContactCta } from "@/components/home/contact-cta";
 
 // Layout after the user's reference, breathing-footer.framer.website,
@@ -92,9 +92,11 @@ export function SiteFooter() {
               <nav aria-label="Footer" className={LINKS}>
                 <FooterLink href="/services" className={LINK_HIT}>Services</FooterLink>
                 <FooterLink href="/about" className={LINK_HIT}>Who We Are</FooterLink>
-                <FooterLink href="/portfolio.pdf" download className={LINK_HIT}>
-                  Portfolio
-                </FooterLink>
+                {PORTFOLIOS.map((portfolio) => (
+                  <FooterLink key={portfolio.href} href={portfolio.href} external className={LINK_HIT}>
+                    {portfolio.label}
+                  </FooterLink>
+                ))}
               </nav>
             </div>
             <div className="flex flex-col gap-6">

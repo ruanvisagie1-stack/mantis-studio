@@ -1,6 +1,14 @@
 # MANTIS.STUDIO tasks
 
 ## Done
+- 2026-10-04: Two portfolio PDFs replace the single 50 MB portfolio.pdf
+  (public/portfolio/: Selected work, 16 pages; Full portfolio, 40 pages;
+  list in lib/content.ts PORTFOLIOS). Nav bar "Portfolio" is now a button
+  opening a dropdown with both (site-nav-portfolio.tsx; one dropdown open
+  at a time); the four-square menu has a Portfolio section; footer Studio
+  column lists both; About's link opens the full one. PDFs open in a new
+  tab; /portfolio.pdf 308-redirects to the full version (next.config.ts).
+
 - 2026-09-23: Full palette switch to the brand sheet: White main, Black
   and Grey primary, Scarlet accent, Bunker for small dark sections
   (tokens and contrast notes in `src/app/globals.css`).
