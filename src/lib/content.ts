@@ -25,7 +25,7 @@ export const PORTFOLIOS: Portfolio[] = [
   {
     href: "/portfolio/ruan-visagie-portfolio-selected-work.pdf",
     label: "Selected work",
-    detail: "16 pages, ~5 min read",
+    detail: "17 pages, ~5 min read",
   },
   {
     href: "/portfolio/ruan-visagie-portfolio-full.pdf",
