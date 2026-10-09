@@ -377,48 +377,9 @@
 }
 
 /* Also Available field graphics (components/services/field-graphics.tsx).
-   Static by default; hovering the card (.group) turns the Build ring,
-   pulls the inspection ticks toward their point and sweeps the audit
-   scan across the clauses. */
-.field-spin {
-  animation: field-spin 24s linear infinite paused;
-}
-.group:hover .field-spin {
-  animation-play-state: running;
-}
-@keyframes field-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.field-converge {
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.group:hover .field-converge {
-  transform: translate(var(--tx), var(--ty));
-}
-.field-scan {
-  opacity: 0;
-}
-.group:hover .field-scan {
-  animation: field-scan 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-@keyframes field-scan {
-  0% {
-    opacity: 0;
-    transform: translateX(10px);
-  }
-  12% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(290px);
-  }
-}
+   The three card graphics are steered by the pointer in JS
+   (components/services/field-interaction.ts); only the closing contact
+   card's rings ripple here, on hover. */
 .group:hover .field-ripple {
   animation: field-ripple 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
@@ -432,13 +393,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .group:hover .field-ripple,
-  .field-spin,
-  .group:hover .field-scan {
+  .group:hover .field-ripple {
     animation: none;
-  }
-  .field-converge {
-    transition: none;
   }
 }
 

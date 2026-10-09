@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { closingSectionClass, sectionKickerClass } from "@/lib/kicker";
 import { Reveal } from "@/components/reveal";
-import { LayerStack } from "@/components/services/layer-stack";
+import { ExplodedStack } from "@/components/services/exploded-stack";
 import { RouterMachine } from "@/components/cables/router-machine";
 import { FieldCard } from "@/components/services/field-card";
 import { fieldGraphics } from "@/components/services/field-graphics";
@@ -52,28 +52,24 @@ export default function ServicesPage() {
         {/* Wider than the other sections on this page (max-w-6xl, not
             max-w-4xl): the router, the stack and its brief rail share the
             row. */}
-        {/* Router 2 on the left, the layer stack and its brief rail on the
-            right: the page's cable starts at the router (presets.ts). The
-            stack keeps its briefs in the right-hand rail at every width
-            (`rail`) so none lands on the router. On phones the router sits
-            above the stack. The router is kept out of the Reveal: a
+        {/* Router 2 on the left, the exploded services diagram and its
+            labels on the right: the page's cable starts at the router
+            (presets.ts). On phones the router sits above the diagram. The router is kept out of the Reveal: a
             transformed ancestor would move it under its own cable tail. */}
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-          {/* lg:self-center overrides the router's default self-start so
-              it sits level with the stack instead of riding above it. */}
-          <RouterMachine id="router-2" className="mx-auto w-[78%] max-w-sm lg:w-full lg:max-w-md lg:self-center" />
+        <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+          {/* The exploded diagram is a tall scroll track, so from lg the
+              router rides alongside it (sticky) and stays level with the
+              pinned plates. */}
+          <RouterMachine id="router-2" sticky className="mx-auto w-[78%] max-w-sm lg:w-full lg:max-w-md lg:self-stretch" />
           <Reveal className="mx-auto w-full max-w-2xl lg:mx-0 lg:max-w-none">
             {/* The section's heading for screen readers and page outlines
                 (h1 Services > h2 Core services > h3 per layer); the stack
                 itself is the visual heading. */}
             <h2 className="sr-only">Core services</h2>
-            {/* Reason: from lg the hint is centred on the stack's own axis
-                (300px = FULL_W in layer-stack.tsx); flex centring lets the
-                slightly wider line overhang both sides evenly. */}
-            <p className="text-left font-mono text-xs uppercase tracking-[0.15em] text-foreground/70 lg:flex lg:w-[300px] lg:justify-center lg:whitespace-nowrap">
-              Explore each layer
+            <p className="text-left font-mono text-xs uppercase tracking-[0.15em] text-foreground/70">
+              Scroll through each layer
             </p>
-            <LayerStack services={primaryServices} rail />
+            <ExplodedStack services={primaryServices} />
           </Reveal>
         </div>
       </section>

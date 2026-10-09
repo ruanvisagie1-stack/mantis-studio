@@ -89,9 +89,12 @@ export function IntroLoader() {
   }, [phase]);
 
   // Hold smooth scroll while the overlay covers the page.
+  // Reason: on the skip path the first render is still "loading", so
+  // Lenis may already have been stopped before `skipped` turns true. It
+  // must be restarted then too, or wheel scrolling stays blocked.
   useEffect(() => {
-    if (!lenis || skipped) return;
-    if (phase === "loading" || phase === "playing") lenis.stop();
+    if (!lenis) return;
+    if (!skipped && (phase === "loading" || phase === "playing")) lenis.stop();
     else lenis.start();
   }, [lenis, phase, skipped]);
 

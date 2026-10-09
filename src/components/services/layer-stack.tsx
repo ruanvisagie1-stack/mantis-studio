@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import type { Service } from "@/lib/content";
-import { accentFor, discFor, discInkFor } from "@/lib/service-accents";
+import { SERVICE_ACCENT, SERVICE_DISC, SERVICE_DISC_INK } from "@/lib/service-accents";
 import { ServiceCard, serviceIcons } from "@/components/service-card";
 
 // Rebuilt a second time after reverse-engineering the reference's LIVE DOM
@@ -63,10 +63,9 @@ import { ServiceCard, serviceIcons } from "@/components/service-card";
 // rail keeps enough width for readable copy. This replaced a centred
 // speech bubble under the stack, which lost the link to the active layer.
 //
-// Colors: each layer's hover accent comes from lib/service-accents.ts,
-// drawn from the brand palette (green family alternating with Black,
-// Crescimento and Mist edge) so each reads as a thin 1px border and small dot/line on the
-// white background.
+// Colors: every layer's hover accent is the brand ink green
+// (SERVICE_ACCENT, lib/service-accents.ts), matching the two-colour
+// service icons; the old per-service accents were retired 2026-10-09.
 //
 // Content: the reference has no text at all beyond a one-line "Service 0N"
 // tag. Per instruction, this version folds in each service's one-line
@@ -118,7 +117,7 @@ type CalloutProps = {
 
 // Dot + connector line + brief pill, pointing back toward its layer.
 function Callout({ index, service, isActive, side, compact = false }: CalloutProps) {
-  const accent = accentFor(index);
+  const accent = SERVICE_ACCENT;
   // The rail version slides in from the left instead of nudging outward,
   // so a full-width pill never pushes past the viewport edge.
   const outward = side === "right" ? "14px" : "-14px";
@@ -143,14 +142,14 @@ function Callout({ index, service, isActive, side, compact = false }: CalloutPro
       />
       {/* Brief as the site's service card (components/service-card.tsx),
           the same white card as the home page stack: the service's icon on
-          its accent disc, the title and the one-line description. */}
+          its icon disc, the title and the one-line description. */}
       <span className={compact ? "flex min-w-0 max-w-80 flex-1 flex-col" : "flex w-72 flex-col xl:w-80"}>
         <ServiceCard
           title={service.title}
           description={service.description}
           icon={serviceIcons[index]}
-          disc={discFor(index)}
-          ink={discInkFor(index)}
+          disc={SERVICE_DISC}
+          ink={SERVICE_DISC_INK}
           compact={compact}
         />
       </span>
@@ -167,9 +166,14 @@ export function LayerStack({ services, rail = false }: LayerStackProps) {
   const count = services.length;
   const mid = (count - 1) / 2;
   const containerHeight = step * (count - 1) + visualHeight + 56;
-  const bandHeight = containerHeight / count;
-  const glowAccent = accentFor(active ?? 0);
+  const glowAccent = SERVICE_ACCENT;
   const layerCenter = (i: number) => containerHeight / 2 + (i - mid) * step;
+  // Reason: each hit band runs from halfway to the layer above to halfway
+  // to the layer below, so it is centred on its own diamond. Equal sixths
+  // of the container drifted ~55px off the end layers (the top diamond's
+  // centre selected the second layer).
+  const bandTop = (i: number) => (i === 0 ? 0 : layerCenter(i) - step / 2);
+  const bandBottom = (i: number) => (i === count - 1 ? containerHeight : layerCenter(i) + step / 2);
 
   return (
     <div
@@ -234,10 +238,10 @@ export function LayerStack({ services, rail = false }: LayerStackProps) {
                     background:
                       "linear-gradient(color-mix(in oklab, var(--foreground) 12%, transparent) 0%, color-mix(in oklab, var(--foreground) 3%, transparent) 100%)",
                     border: isActive
-                      ? `1.5px solid ${accentFor(i)}`
+                      ? `1.5px solid ${SERVICE_ACCENT}`
                       : "1px solid color-mix(in oklab, var(--foreground) 10%, transparent)",
                     boxShadow: isActive
-                      ? `0 0 18px -2px color-mix(in oklab, ${accentFor(i)} 55%, transparent)`
+                      ? `0 0 18px -2px color-mix(in oklab, ${SERVICE_ACCENT} 55%, transparent)`
                       : "none",
                     opacity: isActive ? 1 : 0.45,
                   }}
@@ -266,7 +270,7 @@ export function LayerStack({ services, rail = false }: LayerStackProps) {
             // elsewhere clears it via onBlur.
             onClick={() => setActive(i)}
             className="absolute inset-x-0 cursor-pointer rounded-md outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-ring"
-            style={{ top: i * bandHeight, height: bandHeight, zIndex: 100 }}
+            style={{ top: bandTop(i), height: bandBottom(i) - bandTop(i), zIndex: 100 }}
           >
             <span className="sr-only">
               {service.title}: {service.description}

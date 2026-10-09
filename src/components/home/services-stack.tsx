@@ -3,10 +3,9 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import type { CustomizedCard, Service } from "@/lib/content";
-import { discFor, discInkFor } from "@/lib/service-accents";
+import { SERVICE_DISC, SERVICE_DISC_INK } from "@/lib/service-accents";
 import { ROUTER_STICKY_TOP } from "@/lib/cables/routers";
 import { ServiceCard, serviceIcons as icons } from "@/components/service-card";
-import { PALETTE } from "@/lib/palette";
 
 
 // Brilean's own recipe, read directly off its live ScrollTrigger instances:
@@ -22,9 +21,6 @@ const SCALE_STEP = 0.035;
 /** Where down the router the cards pin: its upper body rather than its top
  *  edge, so the stack floats beside the machine (share of its height). */
 const PIN_DEPTH = 0.3;
-/** The closing Customized card's disc: bright Confianca green, carrying a
- *  deep green icon on the card's deep green ground. */
-const CUSTOM_DISC = PALETTE.brand;
 const NAV_CLEARANCE = ROUTER_STICKY_TOP;
 /** Where the side column (the router) sits beside the cards. */
 const ASIDE_QUERY = "(min-width: 1024px)";
@@ -215,8 +211,8 @@ export function ServicesStack({ services, customized, aside }: ServicesStackProp
                     title={service.title}
                     description={service.description}
                     icon={icons[i]}
-                    disc={isCustomized ? CUSTOM_DISC : discFor(i)}
-                    ink={isCustomized ? undefined : discInkFor(i)}
+                    disc={SERVICE_DISC}
+                    ink={SERVICE_DISC_INK}
                     dark={isCustomized}
                   />
                 </div>
