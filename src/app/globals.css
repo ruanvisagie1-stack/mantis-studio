@@ -268,29 +268,6 @@
   }
 }
 
-/* Idle float for the services LayerStack diamonds, read directly off
-   layer-composition.framer.website's own `ssBob` keyframe (0 to -7px,
-   ease-in-out). Duration/delay per layer are set via --bob-duration/
-   --bob-delay inline custom properties so each layer drifts slightly out
-   of phase with the others, matching the reference's staggered timing. */
-@keyframes layer-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-.layer-bob {
-  animation: layer-bob var(--bob-duration, 4s) ease-in-out var(--bob-delay, 0s) infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .layer-bob {
-    animation: none;
-  }
-}
-
 /* Touch targets: .tap-target grows a control's hit area to at least
    44x44px with an invisible ::after, without changing its look or layout.
    The element must be positioned (add `relative` unless it already is).

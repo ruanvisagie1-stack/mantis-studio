@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 // The service card and service icons, shared by the home page services
 // stack (components/home/services-stack.tsx) and the Services page layer
-// stack briefs (components/services/layer-stack.tsx), so a service looks
+// labels (components/services/exploded-stack.tsx), so a service looks
 // the same everywhere.
 
 // Sixth pass (2026-10-08, the user's pick): redrawn in the How We Work
@@ -150,7 +150,7 @@ type ServiceCardProps = {
   ink?: string;
   /** The closing Customized card: a brand ink green card instead of white. */
   dark?: boolean;
-  /** Narrow slot below sm (the Services layer-stack rail on phones, ~180px
+  /** Narrow slot below sm (the Services exploded-stack labels on phones, ~180px
    *  wide): no icon disc, tighter padding, smaller type and long words may
    *  wrap, so the text column isn't squeezed to ~33px and can't push the
    *  page wider than the screen. From sm it matches the normal card. */

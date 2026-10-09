@@ -80,19 +80,32 @@ export function ServicesStack({ services, customized, aside }: ServicesStackProp
       if (column) column.style.paddingTop = pinOffset ? `${pinOffset}px` : "";
       const pinTop = NAV_CLEARANCE + pinOffset;
 
+      // Uniform stack (2026-10-09): briefs wrap to one, two or three
+      // lines, so cards differed in height. A taller card behind a shorter
+      // one showed below it, and the pin points below were spaced as if
+      // every card matched the first gap, so later cards pinned off their
+      // step and back cards' titles peeked through. Every card now takes
+      // the tallest card's height while stacked (content stays centred),
+      // and each card pins from its own measured position.
+      const faces = cards.map((card) => card.firstElementChild as HTMLElement | null);
+      const tallest = Math.max(...faces.map((face) => face?.offsetHeight ?? 0));
+      faces.forEach((face) => {
+        if (face) face.style.minHeight = `${tallest}px`;
+      });
+
       const naturalTops = slots.map((s) => s.getBoundingClientRect().top + window.scrollY);
-      const naturalGap = naturalTops[1] - naturalTops[0];
-      const enterY = naturalTops[0] - pinTop;
+      const starts = naturalTops.map((top) => top - pinTop);
+      const gaps = starts.map((start, i) => (starts[i + 1] ?? start + (start - starts[i - 1])) - start);
+      const enterY = starts[0];
       const maxDepth = slots.length - 1;
-      const sharedEnd = enterY + slots.length * naturalGap;
-      const entranceDuration = naturalGap * 0.6;
+      const sharedEnd = starts[maxDepth] + gaps[maxDepth];
 
       const scrollTriggers: ScrollTrigger[] = [];
       const timelines: gsap.core.Timeline[] = [];
 
       slots.forEach((slot, i) => {
         const card = cards[i];
-        const startAt = enterY + i * naturalGap;
+        const startAt = starts[i];
         const finalY = -(maxDepth - i) * STEP_PX;
         const finalScale = 1 - (maxDepth - i) * SCALE_STEP;
 
@@ -114,7 +127,7 @@ export function ServicesStack({ services, customized, aside }: ServicesStackProp
           {
             y: finalY,
             scale: finalScale,
-            duration: entranceDuration,
+            duration: gaps[i] * 0.6,
             ease: "none",
           },
           0,
@@ -151,8 +164,8 @@ export function ServicesStack({ services, customized, aside }: ServicesStackProp
         end: sharedEnd,
         scrub: true,
         onUpdate: (self) => {
-          const activeIndex = Math.min(slots.length - 1, Math.floor(self.progress * slots.length));
-          counter.textContent = String(activeIndex + 1).padStart(2, "0");
+          const reached = starts.filter((start) => self.scroll() >= start).length;
+          counter.textContent = String(Math.max(1, reached)).padStart(2, "0");
         },
       });
 
@@ -164,6 +177,9 @@ export function ServicesStack({ services, customized, aside }: ServicesStackProp
         scrollTriggers.forEach((st) => st.kill());
         timelines.forEach((tl) => tl.kill());
         cards.forEach((card) => gsap.set(card, { clearProps: "all" }));
+        faces.forEach((face) => {
+          if (face) face.style.minHeight = "";
+        });
         counter.textContent = "01";
       };
     });
