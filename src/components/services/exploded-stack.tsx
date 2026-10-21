@@ -14,7 +14,7 @@ import { ServiceCard, serviceIcons } from "@/components/service-card";
 
 // Services page "exploded view" (direction A, user's pick 2026-10-09):
 // the core services drawn as an exploded technical diagram. Six octagon
-// plates (the site's icon shape, see process-shape.tsx) start packed
+// plates (the site's octagon icon shape) start packed
 // into one block; scrolling pulls them apart, then steps through them one
 // at a time. The layer in view lifts out of the stack, its leader line
 // lights up and its label opens into the full service card.

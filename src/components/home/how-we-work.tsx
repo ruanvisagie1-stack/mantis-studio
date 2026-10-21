@@ -8,10 +8,10 @@ type HowWeWorkProps = {
 };
 
 // Fixed order matching processSteps in content.ts (Align/Design/Build/Support).
-// Each step's figure (2026-10-21, replacing the flat octagon icons of
-// process-shape.tsx) is an isometric line drawing that answers the pointer:
-// knobs that turn to agree, a parallel rule drawing the next line, slices
-// riding through a checking gate, a monitor watching a heartbeat.
+// Each step's figure (2026-10-21, replacing the flat octagon icons) is an
+// isometric line drawing that answers the pointer: knobs that turn to agree,
+// a parallel rule drawing the next line, slices riding through a checking
+// gate, a monitor watching a heartbeat.
 const FIGURES: HairlineFigureName[] = ["dials", "drafting", "gate", "monitor"];
 
 // Each step sits on a frosted glass card (lib/glass.ts), so the page

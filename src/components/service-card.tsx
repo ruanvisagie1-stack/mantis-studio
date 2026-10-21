@@ -5,139 +5,71 @@ import type { CSSProperties, ReactNode } from "react";
 // labels (components/services/exploded-stack.tsx), so a service looks
 // the same everywhere.
 
-// Sixth pass (2026-10-08, the user's pick): redrawn in the How We Work
-// icon language (components/home/process-shape.tsx). Every glyph is built
-// from the same cut-corner octagon outline, thin uniform stroke, with
-// depth from stroke opacity rather than extra colours. Brand ink green on
-// Off-white only. One glyph per primaryServices entry, same fixed order,
-// plus the closing "Customized" card.
+// Eighth pass (2026-10-21, the user's pick, style A of three): plain UI
+// line icons with familiar metaphors instead of drawings of objects: a pen
+// nib, </>, a component grid, a cursor, a person and a spark, a cube and
+// sliders. One weight (1.5 on a 24 grid, about 2px at the 32px slot),
+// round caps and joins, brand ink green on the Off-white disc. One glyph
+// per primaryServices entry, same fixed order, plus the closing
+// "Customized" card. (Earlier passes drew octagon plates, then line
+// drawings of the interactive Hairline drafts' objects.)
 //
 // Decorative only — each sits beside its service's visible title text — so
-// every svg is `aria-hidden="true"`. Points come from octagon() at module
-// load (fixed arithmetic, same on server and client), not at render time.
-const GLYPH_VIEWBOX = "0 0 32 32";
-const STROKE = 1.15;
-
-// Octagon centred on (cx, cy) with corners cut at the regular-octagon
-// ratio of its shorter side, as in process-shape.tsx, so wide, tall and
-// flat versions all read as the same shape.
-function octagon(cx: number, cy: number, width: number, height: number): string {
-  const cut = (Math.min(width, height) * (1 - 1 / (1 + Math.SQRT2))) / 2;
-  const l = cx - width / 2;
-  const t = cy - height / 2;
-  const r = l + width;
-  const b = t + height;
-  return [
-    [l + cut, t],
-    [r - cut, t],
-    [r, t + cut],
-    [r, b - cut],
-    [r - cut, b],
-    [l + cut, b],
-    [l, b - cut],
-    [l, t + cut],
-  ]
-    .map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`)
-    .join(" ");
-}
-
-type Layer = { points: string; opacity?: number; transform?: string; occlude?: boolean };
-
-// Layers draw in order, last on top. Occluding layers fill with the disc
-// colour so stacked plates hide each other like cards (as in the fan and
-// cascade How We Work icons) instead of their lines crossing.
-function OctagonGlyph({ layers, children }: { layers: Layer[]; children?: ReactNode }) {
+// every svg is `aria-hidden="true"`.
+function LineIcon({ children }: { children: ReactNode }) {
   return (
-    <svg viewBox={GLYPH_VIEWBOX} aria-hidden="true" className="h-full w-full overflow-visible">
-      <g stroke="currentColor" strokeWidth={STROKE} strokeLinejoin="round" strokeLinecap="round">
-        {layers.map((layer, i) => (
-          <polygon
-            key={i}
-            points={layer.points}
-            transform={layer.transform}
-            fill={layer.occlude ? "var(--disc)" : "none"}
-            strokeOpacity={layer.opacity ?? 1}
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-        {children}
-      </g>
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="h-full w-full"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {children}
     </svg>
   );
 }
 
-// Octagonal prism for 3D Visualizer: a back face up and to the right of
-// the front face, joined at the four corners facing it.
-const PRISM_FRONT = octagon(14, 18, 16, 16);
-const PRISM_BACK = octagon(18, 14, 16, 16);
-const PRISM_EDGES = PRISM_FRONT.split(" ")
-  .map((p, i) => [p, PRISM_BACK.split(" ")[i]])
-  .filter((_, i) => i <= 3)
-  .map(([a, b]) => `M${a} ${b}`)
-  .join(" ");
-
-// Product Design — "tile": a 2x2 grid of the octagon, components in a
-// system, the one in use drawn solid.
-const TILES = [
-  [10, 10, 0.35],
-  [22, 10, 0.6],
-  [10, 22, 0.6],
-  [22, 22, 1],
-].map(([x, y, opacity]) => ({ points: octagon(x, y, 11, 11), opacity }));
-
-// UI/UX Design — "trail": the octagon shrinking along a diagonal path,
-// a user's journey narrowing to the one solid step that matters.
-const TRAIL = [
-  [9, 9, 12, 0.3],
-  [15, 15, 10, 0.5],
-  [20.5, 20.5, 8, 0.75],
-  [25, 25, 6, 1],
-].map(([x, y, size, opacity]) => ({ points: octagon(x, y, size, size), opacity, occlude: true }));
-
-// Agentic Experience Design — "orbit": the person (solid centre) with
-// four small agents held around it on the diagonals.
-const ORBIT = [
-  ...[
-    [7.5, 7.5],
-    [24.5, 7.5],
-    [24.5, 24.5],
-    [7.5, 24.5],
-  ].map(([x, y]) => ({ points: octagon(x, y, 7, 7), opacity: 0.5 })),
-  { points: octagon(16, 16, 13, 13) },
-];
-
 export const serviceIcons = [
-  // Web Design — a wide octagon window with a header rule and content
-  // lines: a page laid out inside the brand shape.
-  <OctagonGlyph key="0" layers={[{ points: octagon(16, 16, 26, 20) }]}>
-    <path d="M3,11.5 29,11.5" fill="none" vectorEffect="non-scaling-stroke" />
-    <path d="M8,17 20,17 M8,21 15,21" fill="none" strokeOpacity={0.55} vectorEffect="non-scaling-stroke" />
-  </OctagonGlyph>,
-  // Web Development — code brackets cut from an octagon's two outer
-  // edges, pulled apart, with a faint slash between them.
-  <OctagonGlyph key="1" layers={[]}>
-    <path d="M10,7 6,11 6,21 10,25 M22,7 26,11 26,21 22,25" fill="none" vectorEffect="non-scaling-stroke" />
-    <path d="M18,9 14,23" fill="none" strokeOpacity={0.55} vectorEffect="non-scaling-stroke" />
-  </OctagonGlyph>,
-  <OctagonGlyph key="2" layers={TILES} />,
-  <OctagonGlyph key="3" layers={TRAIL} />,
-  <OctagonGlyph key="4" layers={ORBIT}>
-    <circle cx="16" cy="16" r="1.5" fill="currentColor" stroke="none" />
-  </OctagonGlyph>,
-  // 3D Visualizer — an octagonal prism: the flat shape given depth.
-  <OctagonGlyph key="5" layers={[{ points: PRISM_BACK, opacity: 0.45 }, { points: PRISM_FRONT, occlude: true }]}>
-    <path d={PRISM_EDGES} fill="none" strokeOpacity={0.45} vectorEffect="non-scaling-stroke" />
-  </OctagonGlyph>,
-  // Customized — the cascade: flat plates stacked to order, only as many
-  // as the project needs, the top one solid.
-  <OctagonGlyph
-    key="6"
-    layers={[0, 1, 2, 3].map((i) => ({
-      points: octagon(16, 16 + (1.5 - i) * 4.5, 24, 9),
-      opacity: 0.35 + i * 0.22,
-      occlude: true,
-    }))}
-  />,
+  // Web Design — a pen nib over a rule.
+  <LineIcon key="0">
+    <path d="M12 3 L17 10 L14.5 18 H9.5 L7 10 Z" />
+    <circle cx="12" cy="11" r="1.4" />
+    <path d="M12 3 V9.6 M9 21 H15" />
+  </LineIcon>,
+  // Web Development — code brackets around a slash.
+  <LineIcon key="1">
+    <path d="M8 7.5 L3.5 12 L8 16.5 M16 7.5 L20.5 12 L16 16.5 M13.6 5.5 L10.4 18.5" />
+  </LineIcon>,
+  // Product Design — four diamond tiles: a component set.
+  <LineIcon key="2">
+    <path d="M12 3.5 l3.2 3.2 -3.2 3.2 -3.2 -3.2z M6 9.5 l3.2 3.2 -3.2 3.2 -3.2 -3.2z M18 9.5 l3.2 3.2 -3.2 3.2 -3.2 -3.2z M12 15.5 l3.2 3.2 -3.2 3.2 -3.2 -3.2z" />
+  </LineIcon>,
+  // UI/UX Design — a pointer clicking.
+  <LineIcon key="3">
+    <path d="M7 4.5 V18 L10.4 14.6 L12.8 20 L15 19 L12.6 13.6 H17.4 Z" />
+    <path d="M15.5 4.5 l1.2 -1.6 M18.4 7 l1.8 -0.8 M18.6 10.4 l1.9 0.3" />
+  </LineIcon>,
+  // Agentic Experience Design — a person beside an AI spark.
+  <LineIcon key="4">
+    <circle cx="8" cy="8.5" r="2.6" />
+    <path d="M3.5 19 a4.5 4.5 0 0 1 9 0" />
+    <path d="M17.5 5 Q18 8.5 21.5 9 Q18 9.5 17.5 13 Q17 9.5 13.5 9 Q17 8.5 17.5 5Z" />
+  </LineIcon>,
+  // 3D Visualizer — an isometric cube.
+  <LineIcon key="5">
+    <path d="M12 3 L20 7.5 V16.5 L12 21 L4 16.5 V7.5 Z M4 7.5 L12 12 L20 7.5 M12 12 V21" />
+  </LineIcon>,
+  // Customized — three sliders at different settings.
+  <LineIcon key="6">
+    <path d="M6 4 V20 M12 4 V20 M18 4 V20" />
+    <circle cx="6" cy="14" r="2" fill="var(--disc)" />
+    <circle cx="12" cy="8" r="2" fill="var(--disc)" />
+    <circle cx="18" cy="16" r="2" fill="var(--disc)" />
+  </LineIcon>,
 ];
 
 type ServiceCardProps = {
