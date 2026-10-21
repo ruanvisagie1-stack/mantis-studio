@@ -21,15 +21,12 @@ type ScrambleLinkProps = {
 // the interaction pattern from tux.co's nav, built on GSAP's own
 // ScrambleTextPlugin (registered in src/lib/gsap.ts) rather than
 // hand-rolled character cycling.
-export function ScrambleLink({
-  href,
-  label,
-  className,
-  onClick,
-  download,
-  external,
-  current,
-}: ScrambleLinkProps) {
+//
+// Shared with the nav bar's Portfolio button (site-nav.tsx), which is a
+// <button> opening a dropdown rather than a link, so its label scrambles
+// exactly like the links beside it: put `textRef` on the label's span and
+// call `scramble` on mouse enter and focus.
+export function useScramble(label: string) {
   const textRef = useRef<HTMLSpanElement>(null);
 
   const scramble = () => {
@@ -49,6 +46,20 @@ export function ScrambleLink({
       overwrite: true,
     });
   };
+
+  return { textRef, scramble };
+}
+
+export function ScrambleLink({
+  href,
+  label,
+  className,
+  onClick,
+  download,
+  external,
+  current,
+}: ScrambleLinkProps) {
+  const { textRef, scramble } = useScramble(label);
 
   if (download || external || href.startsWith("mailto:")) {
     return (

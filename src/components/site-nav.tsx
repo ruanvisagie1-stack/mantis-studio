@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type Ref } from "react";
-import { ScrambleLink } from "@/components/scramble-link";
+import { ScrambleLink, useScramble } from "@/components/scramble-link";
 import { NavMenu } from "@/components/site-nav-menu";
 import { PortfolioMenu } from "@/components/site-nav-portfolio";
 import { BRAND, FOCUS, LINK, PILL } from "@/components/nav-styles";
@@ -40,6 +40,7 @@ type Panel = "menu" | "portfolio";
 
 const MENU_ID = "site-menu";
 const PORTFOLIO_ID = "portfolio-menu";
+const PORTFOLIO_LABEL = "Portfolio";
 
 const links: NavLink[] = [
   { href: "/services", label: "Services" },
@@ -53,6 +54,8 @@ export function SiteNav() {
   const headerRef = useRef<HTMLElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const portfolioToggleRef = useRef<HTMLButtonElement>(null);
+  // The Portfolio button scrambles on hover/focus like the links beside it.
+  const { textRef: portfolioTextRef, scramble: scramblePortfolio } = useScramble(PORTFOLIO_LABEL);
   const menuRef = useRef<HTMLElement>(null);
 
   // While a dropdown is open: focus its first link, close it on Escape
@@ -92,9 +95,11 @@ export function SiteNav() {
               onClick={() => toggle("portfolio")}
               aria-expanded={open === "portfolio"}
               aria-controls={PORTFOLIO_ID}
+              onMouseEnter={scramblePortfolio}
+              onFocus={scramblePortfolio}
               className={`${LINK} cursor-pointer aria-expanded:before:scale-100 aria-expanded:before:opacity-100`}
             >
-              Portfolio
+              <span ref={portfolioTextRef}>{PORTFOLIO_LABEL}</span>
             </button>
             {links.map((link) => (
               <ScrambleLink key={link.href} href={link.href} label={link.label} onClick={close} className={LINK} />
