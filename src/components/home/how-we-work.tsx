@@ -1,5 +1,5 @@
 import { Reveal } from "@/components/reveal";
-import { ProcessShape, type ProcessShapeVariant } from "@/components/home/process-shape";
+import { HairlineFigure, type HairlineFigureName } from "@/components/home/hairline-figure";
 import type { ProcessStep } from "@/lib/content";
 import { GLASS_LIGHT } from "@/lib/glass";
 
@@ -8,7 +8,11 @@ type HowWeWorkProps = {
 };
 
 // Fixed order matching processSteps in content.ts (Align/Design/Build/Support).
-const shapeVariants: ProcessShapeVariant[] = ["fan", "rotate", "cascade", "spiral"];
+// Each step's figure (2026-10-21, replacing the flat octagon icons of
+// process-shape.tsx) is an isometric line drawing that answers the pointer:
+// knobs that turn to agree, a parallel rule drawing the next line, slices
+// riding through a checking gate, a monitor watching a heartbeat.
+const FIGURES: HairlineFigureName[] = ["dials", "drafting", "gate", "monitor"];
 
 // Each step sits on a frosted glass card (lib/glass.ts), so the page
 // cables running behind this section soften into a blur under the copy
@@ -31,7 +35,7 @@ export function HowWeWork({ steps }: HowWeWorkProps) {
             </span>
           </div>
 
-          <ProcessShape variant={shapeVariants[i]} className="max-w-[8rem] sm:max-w-[9rem]" />
+          <HairlineFigure name={FIGURES[i]} className="max-w-[15rem]" />
 
           <h3 className="font-display font-medium text-xl tracking-[-0.01em] text-foreground sm:text-2xl">
             {step.title}
