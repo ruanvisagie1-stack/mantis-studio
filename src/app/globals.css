@@ -181,6 +181,9 @@
     /* Tap feedback comes from each control's own hover/active states, so
        the grey WebKit tap flash is switched off deliberately. */
     -webkit-tap-highlight-color: transparent;
+    /* No font inflation when an iPhone turns to landscape. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
   /* No double-tap-to-zoom delay on controls (pinch zoom still works). */
   a,
@@ -190,9 +193,55 @@
   summary {
     touch-action: manipulation;
   }
-  /* Anchor targets land below the fixed nav (15px + 59px bar). */
+  /* Controls, not content: a long-press on a button or a nav/footer link
+     shouldn't select its label or pop the iOS link callout. Body copy and
+     the email address stay selectable. */
+  button,
+  [role="button"],
+  summary,
+  header nav a,
+  .footer-link {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  /* Anchor targets land below the fixed nav (15px + 59px bar), which
+     itself sits below the top safe area when there is one. */
   [id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* Safe areas (viewport-fit=cover in app/layout.tsx). Backgrounds and
+   images run edge to edge under the notch; content keeps the page gutter
+   measured from the safe area, the way native layout margins are. In
+   portrait the side insets are 0, so nothing moves there. */
+:root {
+  --gutter: 1.5rem;
+}
+@media (width >= 40rem) {
+  :root {
+    --gutter: 2.5rem;
+  }
+}
+/* The section gutter, formerly `px-6 sm:px-10`. */
+@utility px-gutter {
+  padding-left: calc(var(--gutter) + env(safe-area-inset-left, 0px));
+  padding-right: calc(var(--gutter) + env(safe-area-inset-right, 0px));
+}
+/* The floating nav bar (components/site-nav.tsx): 1rem in from each safe
+   edge below lg, centred at a fixed width from lg (desktop has no insets). */
+.site-nav-frame {
+  top: calc(15px + env(safe-area-inset-top, 0px));
+  left: calc(1rem + env(safe-area-inset-left, 0px));
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+}
+@media (width >= 64rem) {
+  .site-nav-frame {
+    left: 50%;
+    right: auto;
+    width: max(47.5vw, 40rem);
+    translate: -50% 0;
   }
 }
 
@@ -227,7 +276,22 @@
   clip-path: polygon(0% 50%, 100% 50%, 100% 50%, 0% 50%);
   transition: clip-path var(--sweep-out) var(--sweep-ease);
 }
-.footer-link:hover::after,
+/* Hover only where a real pointer can hover: on a phone the first tap
+   fakes :hover and leaves the sweep stuck on. Keyboard focus still gets it. */
+@media (hover: hover) and (pointer: fine) {
+  .footer-link:hover::after {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    transition-duration: var(--sweep-in);
+  }
+  .footer-link:hover .footer-link_label {
+    scale: 0.92;
+  }
+  .footer-link:hover .footer-link_dup {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    scale: 1;
+    transition-duration: var(--sweep-in);
+  }
+}
 .footer-link:focus-visible::after {
   clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
   transition-duration: var(--sweep-in);
@@ -236,7 +300,6 @@
   display: inline-block;
   transition: scale 0.35s var(--sweep-ease);
 }
-.footer-link:hover .footer-link_label,
 .footer-link:focus-visible .footer-link_label {
   scale: 0.92;
 }
@@ -254,7 +317,6 @@
     clip-path var(--sweep-out) var(--sweep-ease),
     scale 0.35s var(--sweep-ease);
 }
-.footer-link:hover .footer-link_dup,
 .footer-link:focus-visible .footer-link_dup {
   clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
   scale: 1;
@@ -357,8 +419,10 @@
    The three card graphics are steered by the pointer in JS
    (components/services/field-interaction.ts); only the closing contact
    card's rings ripple here, on hover. */
-.group:hover .field-ripple {
-  animation: field-ripple 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .field-ripple {
+    animation: field-ripple 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
 }
 @keyframes field-ripple {
   0%,

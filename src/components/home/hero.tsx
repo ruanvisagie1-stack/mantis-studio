@@ -14,7 +14,7 @@ import { HeroFilm } from "@/components/home/hero-film";
 // the studio.
 export function Hero() {
   return (
-    <section className="relative flex min-h-screen flex-col justify-end overflow-hidden bg-hero pt-32 text-foreground">
+    <section className="relative flex min-h-svh flex-col justify-end overflow-hidden bg-hero pt-32 text-foreground">
       <HeroFilm />
 
       <div
@@ -22,7 +22,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-black/80 via-black/55 to-transparent"
       />
 
-      <div className="hero-statement relative px-6 pb-28 sm:px-10 sm:pb-28 lg:pb-32">
+      <div className="hero-statement relative px-gutter pb-28 sm:pb-28 lg:pb-32">
         <div className="mx-auto max-w-6xl">
           <h1
             data-reveal

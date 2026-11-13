@@ -14,7 +14,7 @@ const LINK =
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[80svh] items-end bg-background px-6 pb-24 pt-40 sm:px-10 sm:pb-32">
+    <section className="flex min-h-[80svh] items-end bg-background px-gutter pb-24 pt-40 sm:pb-32">
       <div className="mx-auto w-full max-w-6xl">
         <p className={sectionKickerClass}>Error 404</p>
         <h1 className="mt-6 max-w-3xl text-balance font-display text-5xl font-normal leading-[0.95] tracking-[-0.03em] sm:text-7xl">

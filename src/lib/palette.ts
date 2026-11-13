@@ -12,4 +12,7 @@ export const PALETTE = {
   brandRing: "#418F55",
   brandInk: "#276941",
   deep: "#012F22",
+  // --mist resolved: 10% deep into off-white. The hero band colour, used
+  // for the browser's theme-color so the status bar meets the hero.
+  mist: "#DEDED9",
 } as const;

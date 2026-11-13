@@ -17,7 +17,7 @@ const STATEMENT = "Switched on. Built, tested, signed off.";
 // The page's content column (same gutter + max width as every section),
 // so the pill and statement line up with the rest of the page while the
 // video itself runs edge to edge.
-const GUTTER = "px-6 sm:px-10";
+const GUTTER = "px-gutter";
 const COLUMN = "mx-auto max-w-6xl";
 const MEDIA_CLASS = "absolute inset-0 h-full w-full object-cover object-[42%_35%]";
 

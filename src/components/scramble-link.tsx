@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, type MouseEventHandler } from "react";
+import { useRef, type MouseEventHandler, type PointerEvent } from "react";
 import { gsap } from "@/lib/gsap";
 
 type ScrambleLinkProps = {
@@ -25,7 +25,7 @@ type ScrambleLinkProps = {
 // Shared with the nav bar's Portfolio button (site-nav.tsx), which is a
 // <button> opening a dropdown rather than a link, so its label scrambles
 // exactly like the links beside it: put `textRef` on the label's span and
-// call `scramble` on mouse enter and focus.
+// call `scrambleOnHover` on pointer enter and `scramble` on focus.
 export function useScramble(label: string) {
   const textRef = useRef<HTMLSpanElement>(null);
 
@@ -47,7 +47,14 @@ export function useScramble(label: string) {
     });
   };
 
-  return { textRef, scramble };
+  // Mouse only: a tap on a phone fires a fake enter just before the click,
+  // so the label would scramble mid-navigation. pointerType is read per
+  // event, so a hybrid device still scrambles for its mouse.
+  const scrambleOnHover = (event: PointerEvent) => {
+    if (event.pointerType === "mouse") scramble();
+  };
+
+  return { textRef, scramble, scrambleOnHover };
 }
 
 export function ScrambleLink({
@@ -59,7 +66,7 @@ export function ScrambleLink({
   external,
   current,
 }: ScrambleLinkProps) {
-  const { textRef, scramble } = useScramble(label);
+  const { textRef, scramble, scrambleOnHover } = useScramble(label);
 
   if (download || external || href.startsWith("mailto:")) {
     return (
@@ -70,7 +77,7 @@ export function ScrambleLink({
         rel={external ? "noreferrer" : undefined}
         className={className}
         onClick={onClick}
-        onMouseEnter={scramble}
+        onPointerEnter={scrambleOnHover}
         onFocus={scramble}
       >
         <span ref={textRef}>{label}</span>
@@ -84,7 +91,7 @@ export function ScrambleLink({
       aria-current={current ? "page" : undefined}
       className={className}
       onClick={onClick}
-      onMouseEnter={scramble}
+      onPointerEnter={scrambleOnHover}
       onFocus={scramble}
     >
       <span ref={textRef}>{label}</span>

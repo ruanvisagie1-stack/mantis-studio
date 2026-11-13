@@ -69,7 +69,7 @@ export function AboutTeaser() {
     <section className={`${closingSectionClass} relative`}>
       <RoleLightbox roles={ROLES} current={current} flicker={flicker} onNext={() => show(next)} label={faceLabel} />
 
-      <div className="mx-auto flex max-w-3xl flex-col gap-10 px-6 py-16 sm:px-10 xl:static xl:max-w-none xl:p-0">
+      <div className="mx-auto flex max-w-3xl flex-col gap-10 px-gutter py-16 xl:static xl:max-w-none xl:p-0">
         {/* The quote, on the dark wall left of the pillar. */}
         <div className="flex flex-col items-start gap-8 xl:absolute xl:left-[7%] xl:top-[14%] xl:w-[30%]">
           <ScrambleInText as="h2" text="Who We Are" className={sectionKickerDarkClass} />

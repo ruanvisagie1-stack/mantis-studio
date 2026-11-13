@@ -5,7 +5,7 @@ import { sectionKickerClass } from "@/lib/kicker";
 
 export function HowWeWorkPreview() {
   return (
-    <section className="bg-background px-6 py-24 sm:px-10 sm:py-32">
+    <section className="bg-background px-gutter py-24 sm:py-32">
       <div className="mx-auto flex max-w-6xl flex-col gap-16">
         {/* A lead line one step under the page's 24-30px statements (The
             Approach, Who We Are), so the four step cards stay the focus;

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { PALETTE } from "@/lib/palette";
 import { closingSectionClass, sectionKickerClass } from "@/lib/kicker";
 import { Reveal } from "@/components/reveal";
 import { ExplodedStack } from "@/components/services/exploded-stack";
@@ -16,6 +17,9 @@ export const metadata: Metadata = {
   description:
     "Web design, web development, product design, UI/UX design, agentic experience design, and 3D renders, plus project management, QA/QC, and ISO client audits.",
 };
+
+// The page opens on a black hero, so the mobile status bar matches it.
+export const viewport: Viewport = { themeColor: PALETTE.black };
 
 
 export default function ServicesPage() {
@@ -48,7 +52,7 @@ export default function ServicesPage() {
         />
       </section>
 
-      <section className="bg-background px-6 py-16 sm:px-10 sm:py-20">
+      <section className="bg-background px-gutter py-16 sm:py-20">
         {/* Wider than the other sections on this page (max-w-6xl, not
             max-w-4xl): the router, the stack and its brief rail share the
             row. */}
@@ -78,7 +82,7 @@ export default function ServicesPage() {
           (the reference's dark-on-light), and the page still ends in one
           black field: closing section, then footer. A hairline at the
           content width separates it from the layer stack above. */}
-      <section className="relative bg-background px-6 pb-24 text-foreground sm:px-10 sm:pb-32">
+      <section className="relative bg-background px-gutter pb-24 text-foreground sm:pb-32">
         <Reveal className="relative mx-auto max-w-6xl border-t border-foreground/10 pt-16 sm:pt-20">
           <h2 className={sectionKickerClass}>Also Available</h2>
           {/* Reason: from md the intro runs to the middle card's right
@@ -123,7 +127,7 @@ export default function ServicesPage() {
       {/* Closing CTA as a white card in the "Also Available" card
           language (components/services/contact-card.tsx), on the black
           that runs on into the footer. */}
-      <section className={`${closingSectionClass} px-6 py-24 sm:px-10 sm:py-32`}>
+      <section className={`${closingSectionClass} px-gutter py-24 sm:py-32`}>
         <Reveal className="mx-auto max-w-6xl">
           <ContactCard />
         </Reveal>

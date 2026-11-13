@@ -55,7 +55,11 @@ export function SiteNav() {
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const portfolioToggleRef = useRef<HTMLButtonElement>(null);
   // The Portfolio button scrambles on hover/focus like the links beside it.
-  const { textRef: portfolioTextRef, scramble: scramblePortfolio } = useScramble(PORTFOLIO_LABEL);
+  const {
+    textRef: portfolioTextRef,
+    scramble: scramblePortfolio,
+    scrambleOnHover: scramblePortfolioOnHover,
+  } = useScramble(PORTFOLIO_LABEL);
   const menuRef = useRef<HTMLElement>(null);
 
   // While a dropdown is open: focus its first link, close it on Escape
@@ -81,7 +85,7 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <header ref={headerRef} className="fixed left-1/2 top-[15px] z-50 w-[calc(100%-2rem)] -translate-x-1/2 lg:w-[max(47.5vw,40rem)]">
+    <header ref={headerRef} className="site-nav-frame fixed z-50">
       <div className="relative flex h-[59px] items-center justify-between rounded-[10px] bg-[rgba(61,61,61,0.72)] p-[15px] backdrop-blur-[30px]">
         <Link href="/" onClick={close} className={BRAND}>
           Mantis Studio
@@ -95,7 +99,7 @@ export function SiteNav() {
               onClick={() => toggle("portfolio")}
               aria-expanded={open === "portfolio"}
               aria-controls={PORTFOLIO_ID}
-              onMouseEnter={scramblePortfolio}
+              onPointerEnter={scramblePortfolioOnHover}
               onFocus={scramblePortfolio}
               className={`${LINK} cursor-pointer aria-expanded:before:scale-100 aria-expanded:before:opacity-100`}
             >

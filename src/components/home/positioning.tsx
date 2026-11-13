@@ -4,7 +4,7 @@ import { ScrollRevealText } from "@/components/scroll-reveal-text";
 
 export function Positioning() {
   return (
-    <section className="bg-background px-6 py-24 sm:px-10 sm:py-32">
+    <section className="bg-background px-gutter py-24 sm:py-32">
       <Reveal className="mx-auto max-w-3xl text-center">
         <ScrambleInText
           as="p"

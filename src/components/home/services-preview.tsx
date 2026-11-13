@@ -8,7 +8,7 @@ import { sectionKickerClass } from "@/lib/kicker";
 
 export function ServicesPreview() {
   return (
-    <section className="bg-background px-6 py-24 sm:px-10 sm:py-32">
+    <section className="bg-background px-gutter py-24 sm:py-32">
       <div className="mx-auto flex max-w-6xl flex-col gap-16">
         <Reveal className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <h2 className={sectionKickerClass}>What We Do</h2>

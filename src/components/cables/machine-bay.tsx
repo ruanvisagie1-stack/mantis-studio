@@ -63,15 +63,16 @@ const readMachineParam = (): MachineId => {
 };
 
 /** The footer content sits on the page's content column (the same
- *  px-6 / sm:px-10 gutter and max-w-6xl as every section), so its left
+ *  px-gutter and max-w-6xl as every section), so its left
  *  edge lines up with the sections above; SiteFooter keeps it clear of
  *  the machine on the right. 64px top and bottom on large screens, after
  *  the user's footer reference; 56 / 48 since the 2026-10-03 compaction.
  *  It fills the rest of the band, so the footer can pin its copyright bar
- *  to the band's floor. */
+ *  to the band's floor. Below lg the bottom padding also clears the
+ *  iPhone home indicator (safe-area-inset-bottom; 0 on desktop). */
 function FooterContent({ children }: { children: ReactNode }) {
   return (
-    <div className="relative flex flex-1 flex-col px-6 pb-10 pt-12 sm:px-10 lg:pb-12 lg:pt-14">
+    <div className="relative flex flex-1 flex-col px-gutter pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))] pt-12 lg:pb-12 lg:pt-14">
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col">{children}</div>
     </div>
   );

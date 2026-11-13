@@ -1,6 +1,21 @@
 # MANTIS.STUDIO tasks
 
 ## Done
+- 2026-11-13: iPhone native-feel pass. Custom :hover CSS (footer sweep,
+  contact ripple) gated to (hover: hover) and (pointer: fine); scramble
+  links react to mouse pointers only; home hero min-h-svh; per-page
+  theme-color (Mist, black on Services / Who We Are); controls not
+  long-press selectable; text-size-adjust 100%. Edge to edge:
+  viewport-fit=cover, section gutters now `px-gutter` (gutter + side
+  safe-area inset), nav `.site-nav-frame` clears notch/top inset, footer
+  bottom clears the home indicator. Added home-screen app support
+  (layout.tsx metadata.appleWebApp: capable, black-translucent status bar,
+  title; apple-mobile-web-app-capable added by hand since this Next
+  version's appleWebApp.capable only emits the unprefixed
+  mobile-web-app-capable tag) so a home-screen launch runs standalone with
+  the existing nav/footer safe-area padding applying to its status bar and
+  home indicator. Needs a check on a real iPhone (portrait + landscape,
+  and once added to the home screen).
 - 2026-10-04: Two portfolio PDFs replace the single 50 MB portfolio.pdf
   (public/portfolio/: Selected work, 16 pages; Full portfolio, 40 pages;
   list in lib/content.ts PORTFOLIOS). Nav bar "Portfolio" is now a button
@@ -597,7 +612,57 @@
   `external` and `current` props). Nav classes moved to
   components/nav-styles.ts, shared by bar and dropdown.
 
+## Liquid Mantis reel (PACS – Omnia, 30s) — added 2026-10-27
+
+- [x] Concept, beat grid and cut sheet (docs/reel-omnia-liquid-mantis.md) — 2026-10-27
+- [x] K1/K2 stills and clips C1–C8 generated (Higgsfield); C3/C6a/C6b/C8 backdrops keyed to #1E1E1E (reel-omnia/bgkey.py, keyclip.py) — 2026-10-27
+- [x] First cut v1: reel-omnia/export/reel-omnia-30s-v1.mp4 from reel-omnia/edit-30s.json; CapCut package in reel-omnia/capcut/ — 2026-10-27
+- [x] User reviewed v1 and moved to a new direction — 2026-10-27
+- [x] "Section — Look closer" reel (docs/reel-omnia-section.md): K1/K0 stills, M2–M7 media, S1/S2 clips, first cut reel-omnia/section/export/section-15s-v1.mp4 — 2026-10-27
+- [ ] User review of Section v1; then finish (label size, optional SFX, 7.8s cutdown, CapCut package)
+- [ ] Optional: re-render final picks at 1080p (60 credits each); 4:5 feed crop
+
+## Night Shift reel (PACS – Omnia, 23.4s, 1:47.98 → 2:11.39) — added 2026-10-28
+
+- [x] Concept chosen (M "Night Shift", from concepts A–Q); beat grid, cut sheet and prompts in docs/reel-omnia-night-shift.md — 2026-10-28
+- [x] F1 look test generated (Nano Banana Pro, 8 credits): reel-omnia/night-shift/stills/f1-option-1..4.png + f1-options-preview.png — 2026-10-28
+- [x] User rejected options 1–4; F1 v2 generated (darker flash, murky sphere, concrete studio, low angle; 8 credits): f1-option-5..8.png + f1-options-v2-preview.png — 2026-10-28
+- [x] F1 locked: option 5 with a screen edit (green wireframe mantis on the monitor, Apple logo removed) → stills/f1-wide.png; doc look block updated to the concrete studio — 2026-10-28 (screen edit: 8 credits, 2 of 4 refunded)
+- [x] F2 generated (F1 reference, 8 credits): stills/f2-option-1..4.png + f2-options-preview.png — 2026-10-28
+- [x] F2 locked: option 3 → stills/f2-wide.png — 2026-10-28
+- [x] F3 generated (F2 uploaded as reference, 8 credits): stills/f3-option-1..4.png + f3-options-preview.png — 2026-10-28
+- [x] F3 locked: option 1 → stills/f3-medium.png — 2026-10-28
+- [x] F4 generated (F3 uploaded as reference, 8 credits): stills/f4-option-1..4.png + f4-options-preview.png — 2026-10-28
+- [x] F4 locked: option 1 → stills/f4-shoulder.png — 2026-10-28
+- [x] F5 generated (F1 framing + F4 pose as references, 8 credits): stills/f5-option-1..4.png + f5-options-preview.png — 2026-10-28
+- [x] F5 locked: option 1 → stills/f5-dark.png — 2026-10-28
+- [x] F6 generated (F5 uploaded as reference, 8 credits): stills/f6-option-1..3.png + f6-options-preview.png; the 4th image was still generating after ~4 min and wasn't downloaded — 2026-10-28
+- [x] F6 locked: option 1 → stills/f6-hand.png (the late 4th image was saved later as f6-option-4.png) — 2026-10-28
+- [x] F7 generated (F6 uploaded as reference, 8 credits): stills/f7-option-1..4.png + f7-options-preview.png — 2026-10-28
+- [x] F7 locked: option 3 → stills/f7-crack.png — 2026-10-28
+- [x] F8 generated (F7 uploaded as reference, 8 credits): stills/f8-option-1..4.png + f8-options-preview.png — 2026-10-28
+- [x] F8 locked: option 2 → stills/f8-eye.png — 2026-10-28
+- [x] V1 generated (Seedance 2.0, 5s, 720p, F8 as first frame, 23 credits): clips/v1-eye.mp4 + v1-eye-contact.png. Camera and backdrop held; green flare at ~2.75s; crack creeps upward 3.5–5s. The pupil barely moves (the "looks into the lens" beat missed) — 2026-10-28
+- [x] V1 rerun (23 credits, prompt rewritten around a whole-head turn): clips/v1-eye-v2.mp4 + v1-eye-v2-contact.png. The head turns 0.5–1.75s, the antenna sweeps, and the pupil slides down toward the centre, then the head eases back by ~2.25s; a strong green flare at ~4.4s. Suggested in-point 0.25s (out 1.71s), so the cut to black lands as the pupil reaches the centre — 2026-10-28
+- [ ] User picks the V1 take/in-point (v1-eye-v2 from 0.25s recommended)
+- [ ] A1–A3 aftermath stills; V2–V3 clips (Seedance, 23 credits each)
+- [ ] Edit: flash-pop/flicker brightness envelope (new `flash` field in assemble_hero, or CapCut), date-stamp overlay, logo on A3 monitor
+
+## Social series (Instagram + LinkedIn, 3 posts) — added 2026-11-05
+Posts: services, who we are, and one unique post. Must use motion design and newly generated images and video.
+- [x] First concept "How a mantis sees" scrapped by the user after a look test (files kept in social/post-1-dont-swipe/, 24 credits) — 2026-11-05
+- [x] User picked "Living Interface": glass UI cards made of living matter. Post 1 six service cards, Post 2 a card opens into the studio with the three values, Post 3 "Spot the mantis" — 2026-11-05
+- [x] Post 1 motion test: social/living-interface/export/post-1-motion-test.mp4 (8.5s, 4:5, three of six cards, no sound). 35 credits: 12 textures + 23 Seedance. render_cards.py grades the clip back to its still; apply reel-omnia/encode_inverse_lut.npy to frames before encoding — 2026-11-05
+- [x] User liked the motion but rejected the mono labels. All film type moved to Geist (loaded from Google Fonts in layers.html); the website keeps Switzer and Fragment Mono. Options in export/font-options.png — 2026-11-05
+- [x] User confirmed Geist for all three posts — 2026-11-05
+- [x] All three films built, 4:5, looping, no sound: export/post-1-services.mp4 (13.6s), post-2-who-we-are.mp4 (11s), post-3-spot-the-mantis.mp4 (10s), plus covers. 181 credits: 20 stills + 7 Seedance clips. Scripts: film_core.py, post1_services.py, post2_studio.py, post3_spot.py, render_layers.sh, export_film.py; to re-render, dump clips/*.mp4 into clips/frames/<name>/ first (git-ignored) — 2026-11-05
+- [x] Films and copy approved; captions drafted in social/living-interface/captions.md — 2026-11-05
+- [x] User rejected the three films but liked the generated content; they stay in export/ unused. Reason not given yet — 2026-11-05
+- [x] Same content reused, 0 new credits. Traced: four 7.5s 4:5 Instagram reels in export/traced/ with covers (traced_core.py, traced_lines.py, traced_tiles.py, traced_mesh.py). What nature knows: four 3-slide LinkedIn carousels in export/nature/ as PNG and PDF (nature.py). Captions in captions-traced.md; tests in tests/test_traced_core.py — 2026-11-05
+- [ ] User reviews the reels and carousels; decides on sound (none yet) and checks the science lines and mycelium tags (Person, Agent, Check, Handoff)
+
 ## Discovered During Work
+- 2026-10-27: scripts/assemble_hero.swift now scales each shot from its own clip size (replacing the short-lived `source` field) and gained per-shot `dim`; scripts/burn_captions.swift gained `overlays` (timed PNG, e.g. the wordmark) and holds a layer to the last frame when it runs to the film's end; overlays take `fade` (0 = hard switch).
 - 2026-09-27 open items (session handoff):
   - Services page overflows at phone width (389px content on a 375px
     screen). Pre-existing.
