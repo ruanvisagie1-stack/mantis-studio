@@ -8,14 +8,16 @@ import { RouterMachine } from "@/components/cables/router-machine";
 import { FieldCard } from "@/components/services/field-card";
 import { fieldGraphics } from "@/components/services/field-graphics";
 import { SwitchOn } from "@/components/services/switch-on";
-import { ContactCard } from "@/components/services/contact-card";
 import { primaryServices, secondaryServices } from "@/lib/content";
 import { LiquidImage } from "@/components/liquid-image";
+import { AnswerBlock } from "@/components/answer-block";
+import { costAnswer, whereAnswer, whoAnswer } from "@/lib/answers";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "Services | Mantis Studio",
   description:
-    "Web design, web development, product design, UI/UX design, agentic experience design, and 3D renders, plus project management, QA/QC, and ISO client audits.",
+    "Web design, web development, product design, UI/UX design, AI agents and automation, and 3D, AI visuals and renders, plus project management, QA/QC, and ISO client audits.",
 };
 
 // The page opens on a black hero, so the mobile status bar matches it.
@@ -52,7 +54,7 @@ export default function ServicesPage() {
         />
       </section>
 
-      <section className="bg-background px-gutter py-16 sm:py-20">
+      <section id="core-services" className="bg-background px-gutter py-16 sm:py-20">
         {/* Wider than the other sections on this page (max-w-6xl, not
             max-w-4xl): the router, the stack and its brief rail share the
             row. */}
@@ -82,7 +84,7 @@ export default function ServicesPage() {
           (the reference's dark-on-light), and the page still ends in one
           black field: closing section, then footer. A hairline at the
           content width separates it from the layer stack above. */}
-      <section className="relative bg-background px-gutter pb-24 text-foreground sm:pb-32">
+      <section id="also-available" className="relative bg-background px-gutter pb-24 text-foreground sm:pb-32">
         <Reveal className="relative mx-auto max-w-6xl border-t border-foreground/10 pt-16 sm:pt-20">
           <h2 className={sectionKickerClass}>Also Available</h2>
           {/* Reason: from md the intro runs to the middle card's right
@@ -111,6 +113,30 @@ export default function ServicesPage() {
         </Reveal>
       </section>
 
+      {/* Plain answers to the cost and area questions customers ask Google
+          (lib/answers.ts, approved copy C3 and C5). Same off-white and
+          hairline as Also Available, so it reads as part of that band. */}
+      <section className="bg-background px-gutter pb-24 text-foreground sm:pb-32">
+        {/* pr-8 below sm: leaves the page cable a free lane at the right
+            edge on phones, so it doesn't cut through the headings. */}
+        <Reveal className="mx-auto grid max-w-6xl gap-12 border-t border-foreground/10 pr-8 pt-16 sm:pr-0 sm:pt-20 md:grid-cols-3">
+          <AnswerBlock answer={costAnswer} />
+          <AnswerBlock answer={whereAnswer} />
+          <AnswerBlock answer={whoAnswer} />
+          {/* The web design and development page, linked by name so people
+              and Google can find it (it has no other way in but the menu). */}
+          <p className="font-sans text-base text-foreground md:col-span-3 sm:text-lg">
+            Everything on prices, timelines and how a website project runs:{" "}
+            <Link
+              href="/services/web-design-and-development"
+              className="underline underline-offset-4 hover:text-brand-ink"
+            >
+              Web Design and Development in Johannesburg →
+            </Link>
+          </p>
+        </Reveal>
+      </section>
+
       {/* "Switch it on": the robot mantis's eyes light on the visitor's
           press, leading into the closing CTA. Black, so the eyes' glow has
           somewhere to spread and the page's black field begins here. The
@@ -124,14 +150,8 @@ export default function ServicesPage() {
         <SwitchOn />
       </section>
 
-      {/* Closing CTA as a white card in the "Also Available" card
-          language (components/services/contact-card.tsx), on the black
-          that runs on into the footer. */}
-      <section className={`${closingSectionClass} px-gutter py-24 sm:py-32`}>
-        <Reveal className="mx-auto max-w-6xl">
-          <ContactCard />
-        </Reveal>
-      </section>
+      {/* The closing contact card now lives only on the Web Design page
+          (owner, 2026-11-27). */}
     </>
   );
 }

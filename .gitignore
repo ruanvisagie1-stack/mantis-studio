@@ -51,3 +51,14 @@ next-env.d.ts
 
 # Impeccable design-hook cache (local tool state)
 /.impeccable/hook.cache.json
+
+# Dumped clip frames for the social films (regenerate with reel-omnia/dump.swift)
+social/living-interface/clips/frames/
+
+# Local working folders: file backups, search report data, social and reel
+# production, invoices. Never part of the site.
+/backup/
+/search-work/
+/social/
+/reel-omnia/
+/invoice/

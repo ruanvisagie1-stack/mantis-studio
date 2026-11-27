@@ -2,6 +2,8 @@ import { Reveal } from "@/components/reveal";
 import { HowWeWork } from "@/components/home/how-we-work";
 import { processSteps } from "@/lib/content";
 import { sectionKickerClass } from "@/lib/kicker";
+import { AnswerBlock } from "@/components/answer-block";
+import { timeAnswer } from "@/lib/answers";
 
 export function HowWeWorkPreview() {
   return (
@@ -21,6 +23,11 @@ export function HowWeWorkPreview() {
         </Reveal>
 
         <HowWeWork steps={processSteps} />
+
+        {/* The timeline answer customers ask Google (lib/answers.ts, C4). */}
+        <Reveal className="max-w-3xl">
+          <AnswerBlock answer={timeAnswer} />
+        </Reveal>
       </div>
     </section>
   );

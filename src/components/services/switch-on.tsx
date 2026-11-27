@@ -100,7 +100,7 @@ export function SwitchOn() {
             keeping the head (object position ~35% down). */}
         <div
           ref={frameRef}
-          className="relative aspect-[4/3] w-full overflow-hidden bg-[#111] sm:aspect-[2206/946] sm:max-h-[85svh]"
+          className="relative aspect-[4/3] w-full overflow-hidden bg-black sm:aspect-[2206/946] sm:max-h-[85svh]"
         >
           <video
             ref={videoRef}

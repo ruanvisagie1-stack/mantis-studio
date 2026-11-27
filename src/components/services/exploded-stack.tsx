@@ -315,7 +315,7 @@ export function ExplodedStack({ services }: ExplodedStackProps) {
                   onClick={() => goTo(i)}
                   tabIndex={labelsIn > 0 ? 0 : -1}
                   aria-current={isActive ? "step" : undefined}
-                  className="group flex w-full items-center gap-1.5 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:gap-3"
+                  className="tap-target group relative flex w-full items-center gap-1.5 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:gap-3"
                 >
                   <span
                     className="h-2 w-2 shrink-0 rounded-full transition-[background,box-shadow] duration-300"
@@ -348,7 +348,7 @@ export function ExplodedStack({ services }: ExplodedStackProps) {
                       />
                     </span>
                   ) : (
-                    <span className="min-w-0 font-mono text-[11px] uppercase tracking-[0.15em] text-foreground/60 transition-colors group-hover:text-brand-ink sm:text-xs">
+                    <span className="min-w-0 font-mono text-[11px] uppercase tracking-[0.15em] text-foreground/75 transition-colors group-hover:text-brand-ink sm:text-xs">
                       <span className="text-brand-ink">
                         {String(i + 1).padStart(2, "0")}
                       </span>

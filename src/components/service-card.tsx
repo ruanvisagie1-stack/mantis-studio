@@ -53,13 +53,13 @@ export const serviceIcons = [
     <path d="M7 4.5 V18 L10.4 14.6 L12.8 20 L15 19 L12.6 13.6 H17.4 Z" />
     <path d="M15.5 4.5 l1.2 -1.6 M18.4 7 l1.8 -0.8 M18.6 10.4 l1.9 0.3" />
   </LineIcon>,
-  // Agentic Experience Design — a person beside an AI spark.
+  // AI Agents & Automation — a person beside an AI spark.
   <LineIcon key="4">
     <circle cx="8" cy="8.5" r="2.6" />
     <path d="M3.5 19 a4.5 4.5 0 0 1 9 0" />
     <path d="M17.5 5 Q18 8.5 21.5 9 Q18 9.5 17.5 13 Q17 9.5 13.5 9 Q17 8.5 17.5 5Z" />
   </LineIcon>,
-  // 3D Visualizer — an isometric cube.
+  // 3D, AI Visuals & Renders — an isometric cube.
   <LineIcon key="5">
     <path d="M12 3 L20 7.5 V16.5 L12 21 L4 16.5 V7.5 Z M4 7.5 L12 12 L20 7.5 M12 12 V21" />
   </LineIcon>,

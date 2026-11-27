@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 
 // The "Specimen" hero film (see docs/hero-film-prompts.md). Muted, looping,
@@ -15,6 +15,33 @@ const FILM = {
 export function HeroFilm() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPaused, setIsPaused] = useState(false);
+  // The film's 4 to 8 MB only start once the page has loaded, so on a
+  // phone the poster, headline and intro stills get the connection first
+  // (search report, owner's pick 2026-11-27). Reduced motion never sees
+  // the film, so it is never fetched.
+  const [canLoad, setCanLoad] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const start = () => setCanLoad(true);
+    if (document.readyState === "complete") {
+      start();
+      return;
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, []);
+
+  // Sources added after mount need load() before the browser picks one.
+  useEffect(() => {
+    if (!canLoad) return;
+    const video = videoRef.current;
+    if (!video) return;
+    video.load();
+    video.play().catch(() => {
+      // Autoplay refused (e.g. data saver): the poster stays up.
+    });
+  }, [canLoad]);
 
   function handleToggle() {
     const video = videoRef.current;
@@ -47,8 +74,12 @@ export function HeroFilm() {
         preload="auto"
         className="absolute inset-0 size-full object-cover motion-reduce:hidden"
       >
-        <source media="(orientation: portrait)" src={FILM.portrait} type="video/mp4" />
-        <source src={FILM.landscape} type="video/mp4" />
+        {canLoad && (
+          <>
+            <source media="(orientation: portrait)" src={FILM.portrait} type="video/mp4" />
+            <source src={FILM.landscape} type="video/mp4" />
+          </>
+        )}
       </video>
       {/* Reason: WCAG 2.2.2, moving content that loops for more than five
           seconds needs a way to pause it. */}

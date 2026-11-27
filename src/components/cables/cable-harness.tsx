@@ -26,7 +26,9 @@ import {
   type CableStyle,
   type Fade,
   type Opening,
+  type Pulse,
 } from "./cable-drawing";
+import { ROUTER_SIGNAL_EVENT, type RouterSignal } from "@/lib/cables/pulse";
 import { PALETTE } from "@/lib/palette";
 
 // Page cable system. Each cable starts at a router machine's port (or, on
@@ -409,6 +411,8 @@ function measure(wrapper: HTMLElement, pathname: string): Layout | null {
       opening,
       join: port.approach === "right",
       fade,
+      router: fromRouter && typeof spec.start !== "number" ? spec.start.router : undefined,
+      length: points.reduce((sum, p, k) => (k ? sum + Math.hypot(p.x - points[k - 1].x, p.y - points[k - 1].y) : 0), 0),
     };
   });
 
@@ -450,6 +454,17 @@ export function CableHarness() {
     };
   }, [pathname, remeasure]);
 
+  // A router's signal pulses down its cable (lib/cables/pulse.ts).
+  const [pulse, setPulse] = useState<Pulse | null>(null);
+  useEffect(() => {
+    const onSignal = (e: Event) => {
+      const { router, delay } = (e as CustomEvent<RouterSignal>).detail;
+      setPulse((p) => ({ router, delay, n: (p?.n ?? 0) + 1 }));
+    };
+    window.addEventListener(ROUTER_SIGNAL_EVENT, onSignal);
+    return () => window.removeEventListener(ROUTER_SIGNAL_EVENT, onSignal);
+  }, []);
+
   const hasCables = layout !== null && layout.cables.length > 0;
 
   return (
@@ -475,7 +490,7 @@ export function CableHarness() {
             {STYLES.map((style) => (
               <g key={style} id={`${id}-${style}`}>
                 <g mask={`url(#${id}-text)`}>
-                  <CableDrawing cables={layout.cables} style={style} id={id} />
+                  <CableDrawing cables={layout.cables} style={style} id={id} pulse={pulse} />
                 </g>
               </g>
             ))}

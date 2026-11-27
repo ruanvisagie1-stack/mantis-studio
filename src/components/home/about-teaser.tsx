@@ -85,7 +85,8 @@ export function AboutTeaser() {
           <p className="font-mono text-xs uppercase tracking-[0.15em] text-background/60">
             Or pick a role
           </p>
-          <div className="flex flex-wrap gap-x-3 gap-y-4">
+          {/* gap-y-5 keeps the pills' 44px tap areas (tap-target) from overlapping. */}
+          <div className="flex flex-wrap gap-x-3 gap-y-5">
             {positioningTags.map((tag, i) => {
               const on = current === i + 1;
               return (

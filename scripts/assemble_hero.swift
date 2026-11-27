@@ -31,6 +31,13 @@ struct VerticalOverride: Decodable {
     let end: Double?
 }
 
+/// Dim a shot toward black over its last `seconds`, ending at opacity `to`
+/// (a grade fade inside the shot, not a cut).
+struct Dim: Decodable {
+    let seconds: Double
+    let to: Double
+}
+
 struct Shot: Decodable {
     let clip: String          // path relative to the edit list
     let start: Double         // seconds into the clip
@@ -38,6 +45,7 @@ struct Shot: Decodable {
     let duration: Double      // seconds on screen
     let arrive: Arrival?
     let vertical: VerticalOverride?
+    let dim: Dim?
 
     /// The clip slice to use for a frame: the 9:16 override if any.
     func range(for frame: Frame) -> (start: Double, end: Double) {
@@ -78,6 +86,8 @@ struct Placed {
     let dissolveIn: Double
     let flashIn: Double
     let flashColor: CGColor
+    let dim: Dim?
+    let sourceSize: CGSize    // the clip's own frame size, so mixed sizes each fill the frame
 }
 
 func seconds(_ s: Double) -> CMTime { CMTime(seconds: s, preferredTimescale: 600) }
@@ -100,6 +110,7 @@ func place(_ edit: EditList, base: URL, frame: Frame, into comp: AVMutableCompos
             throw NSError(domain: "assemble", code: 1, userInfo: [NSLocalizedDescriptionKey: "No video in \(shot.clip)"])
         }
         lastSource = src
+        let sourceSize = try await src.load(.naturalSize)
         let overlap = shot.arrive?.type == "dissolve" ? (shot.arrive?.seconds ?? 0) : 0
         let at = seconds(cursor - overlap)
         let track = tracks[i % 2]
@@ -110,7 +121,8 @@ func place(_ edit: EditList, base: URL, frame: Frame, into comp: AVMutableCompos
         track.scaleTimeRange(CMTimeRange(start: at, duration: seconds(slice.end - slice.start)), toDuration: seconds(shot.duration))
         let flash = shot.arrive?.type == "flash" ? (shot.arrive?.seconds ?? 0.12) : 0
         placed.append(Placed(track: track, range: CMTimeRange(start: at, duration: seconds(shot.duration)), dissolveIn: overlap,
-                             flashIn: flash, flashColor: cgColor(hex: shot.arrive?.color ?? "#FFFFFF")))
+                             flashIn: flash, flashColor: cgColor(hex: shot.arrive?.color ?? "#FFFFFF"), dim: shot.dim,
+                             sourceSize: sourceSize))
         cursor += shot.duration - overlap
     }
     // Reason: the exporter trims trailing empty time, which would drop the
@@ -137,6 +149,10 @@ func opacity(of i: Int, at t: Double, in placed: [Placed], fades: Fades) -> Floa
     if i == 0 && fades.fadeIn > 0 { value *= min(1, max(0, t / fades.fadeIn)) }
     if i == placed.count - 1 && fades.fadeOut > 0 { value *= min(1, max(0, (end - t) / fades.fadeOut)) }
     if shot.flashIn > 0 { value *= min(1, max(0, (t - start) / (shot.flashIn / 2))) }
+    if let dim = shot.dim, dim.seconds > 0 {
+        let progress = min(1, max(0, (t - (end - dim.seconds)) / dim.seconds))
+        value *= 1 - (1 - dim.to) * progress
+    }
     if i + 1 < placed.count {
         let next = placed[i + 1]
         if next.dissolveIn > 0 { value *= min(1, max(0, (end - t) / next.dissolveIn)) }
@@ -145,14 +161,25 @@ func opacity(of i: Int, at t: Double, in placed: [Placed], fades: Fades) -> Floa
     return Float(value)
 }
 
+/// Scale a clip to fill the output frame and centre-crop the overflow.
+/// Reason: 9:16 and 4:5 versions of the 16:9 hero film are centre crops, and
+/// the reel mixes 720p clips with 1080p still clips, so each shot is scaled
+/// from its own size rather than one size per edit list.
+func fill(_ src: CGSize, into size: CGSize) -> CGAffineTransform {
+    let scale = max(size.width / src.width, size.height / src.height)
+    return CGAffineTransform(translationX: -(src.width * scale - size.width) / 2,
+                             y: -(src.height * scale - size.height) / 2).scaledBy(x: scale, y: scale)
+}
+
 /// One instruction per stretch of the timeline between effect boundaries.
 /// Where two shots overlap (a dissolve), the outgoing shot sits on top and
 /// fades out over the incoming one. Flash windows use the flash colour as
 /// background; everything else sits on black.
-func instructions(for placed: [Placed], total: CMTime, fades: Fades, transform: CGAffineTransform) -> [AVMutableVideoCompositionInstruction] {
+func instructions(for placed: [Placed], total: CMTime, fades: Fades, size: CGSize) -> [AVMutableVideoCompositionInstruction] {
     let flashes = placed.filter { $0.flashIn > 0 }.map { ($0.range.start.seconds, $0.flashIn / 2, $0.flashColor) }
     let fadeOutStart = placed.last!.range.end.seconds - fades.fadeOut
     var marks = Set(placed.flatMap { [$0.range.start.seconds, $0.range.end.seconds] } + [0, fades.fadeIn, fadeOutStart, total.seconds])
+    marks.formUnion(placed.compactMap { p in p.dim.map { p.range.end.seconds - $0.seconds } })
     flashes.forEach { cut, half, _ in marks.formUnion([cut - half, cut + half]) }
     let cuts = marks.filter { $0 >= 0 && $0 <= total.seconds }.sorted()
     return zip(cuts, cuts.dropFirst()).map { from, to in
@@ -160,7 +187,7 @@ func instructions(for placed: [Placed], total: CMTime, fades: Fades, transform: 
         let active = placed.indices.filter { placed[$0].range.containsTime(seconds(middle)) }
         let layers = active.map { i -> AVMutableVideoCompositionLayerInstruction in
             let layer = AVMutableVideoCompositionLayerInstruction(assetTrack: placed[i].track)
-            layer.setTransform(transform, at: seconds(from))
+            layer.setTransform(fill(placed[i].sourceSize, into: size), at: seconds(from))
             layer.setOpacityRamp(fromStartOpacity: opacity(of: i, at: from, in: placed, fades: fades),
                                  toEndOpacity: opacity(of: i, at: to, in: placed, fades: fades),
                                  timeRange: CMTimeRange(start: seconds(from), end: seconds(to)))
@@ -222,13 +249,7 @@ func assemble(editPath: String, outPath: String, frame: Frame, mute: Bool) async
     let total = CMTimeAdd(placed.last!.range.end, seconds(edit.tailBlack))
     let mix = mute ? nil : try await placeSound(edit.sound ?? [], base: base, into: comp, total: total)
 
-    // Reason: the 9:16 and 4:5 versions are centre crops of the 16:9
-    // frame, scaled up to fill their height, so subjects stay centred as
-    // the prompts intend.
     let size = frame.size
-    let scale = size.height / 1080
-    let transform = CGAffineTransform(translationX: -(1920 * scale - size.width) / 2, y: 0).scaledBy(x: scale, y: scale)
-
     let video = AVMutableVideoComposition()
     video.renderSize = size
     video.frameDuration = CMTime(value: 1, timescale: edit.fps)
@@ -236,7 +257,7 @@ func assemble(editPath: String, outPath: String, frame: Frame, mute: Bool) async
     // not a Core Animation overlay; the overlay route rendered blank white
     // 16:9 frames on this macOS (see the 2026-09-25 test renders).
     video.instructions = instructions(for: placed, total: total, fades: Fades(fadeIn: edit.fadeIn, fadeOut: edit.fadeOut ?? 0),
-                                      transform: transform)
+                                      size: size)
 
     let out = URL(fileURLWithPath: outPath)
     try? FileManager.default.removeItem(at: out)

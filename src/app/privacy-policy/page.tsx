@@ -4,6 +4,7 @@ import { Reveal } from "@/components/reveal";
 import { studio } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy-policy" },
   title: "Privacy Policy | Mantis Studio",
   description: "How Mantis Studio collects, uses, and protects your information.",
 };

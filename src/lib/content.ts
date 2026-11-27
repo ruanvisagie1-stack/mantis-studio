@@ -7,6 +7,8 @@ export const studio = {
   social: {
     linkedin: "https://www.linkedin.com/company/145242391",
     instagram: "https://www.instagram.com/mantis_studio_design/",
+    /** Google Business Profile "write a review" link (owner, 2026-11-27). */
+    googleReview: "https://g.page/r/CbG9OUXrN5jJECE/review",
   },
   /** Affiliate / referral links (tracked by their URL parameters, so
    *  noreferrer is safe). */
@@ -132,12 +134,12 @@ export const primaryServices: Service[] = [
     description: "Research based interface design focused on clarity and usability.",
   },
   {
-    title: "Agentic Experience Design",
-    description: "Designing the handoff between people and AI agents: trust, transparency, and control by design.",
+    title: "AI Agents & Automation",
+    description: "Chat assistants, WhatsApp bots, booking and quote automation, and internal tools built around your procedures.",
   },
   {
-    title: "3D Visualizer",
-    description: "Dimensional visuals for products, brands, and interface storytelling.",
+    title: "3D, AI Visuals & Renders",
+    description: "Interior, architectural and product renders, plus AI generated images and video.",
   },
 ];
 
@@ -179,7 +181,7 @@ export const customizedCard: CustomizedCard = {
   title: "Customized",
   description: "Mix and match: pick only the services your project actually needs.",
   closingStatement:
-    "There’s no fixed package here. Every engagement is scoped around what the project needs: one service or all six, run in whatever order gets it shipped.",
+    "Every engagement is scoped around what the project needs: one service or all six, run in whatever order gets it shipped.",
 };
 
 export const secondaryServices: Service[] = [

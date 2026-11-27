@@ -14,7 +14,7 @@ type FieldCardProps = {
 // description at the foot. Hovering the card sets its graphic moving.
 export function FieldCard({ index, service, Graphic }: FieldCardProps) {
   return (
-    <li className="group relative flex aspect-[5/7] list-none flex-col overflow-hidden rounded-2xl bg-foreground p-6 text-background transition-colors duration-500 ease-out hover:bg-[color-mix(in_oklab,var(--foreground)_94%,var(--background))] motion-reduce:transition-none sm:p-7">
+    <li className="group relative flex aspect-[5/7] list-none flex-col overflow-hidden rounded-2xl bg-black p-6 text-background ring-1 ring-transparent transition-shadow duration-500 ease-out hover:ring-brand/40 motion-reduce:transition-none sm:p-7">
       <span className="font-mono text-xs uppercase tracking-[0.2em] text-background/60">
         A &mdash; {index}
       </span>

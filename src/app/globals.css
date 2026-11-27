@@ -95,6 +95,9 @@
   The machine band and every page's closing section stay pure #000000
   (--void) for now, to match the current server render; they follow the
   new server design when it lands.
+  One black per role (owner, 2026-11-27): every dark SURFACE (bands,
+  cards, panels, frames) is #000 (bg-black); #1E1E1E is only for text,
+  buttons, pills and small nodes, where its softer black reads better.
 
   Contrast (WCAG), which decides the roles:
     - Black on Off-white 14.9:1; on Mist 12.3:1.
@@ -392,11 +395,13 @@
    overlay leaves (IntroLoader sets html[data-intro="done"]) or was skipped
    (the head gate sets "skip"), then each [data-reveal] line rises in from
    a soft blur, staggered by --d. Reduced motion: shown at once; no JS:
-   the noscript rule in app/layout.tsx shows it. */
+   the noscript rule in app/layout.tsx shows it.
+   No hidden starting state: the headline is fully painted under the
+   opaque intro overlay, so Chrome's speed metric (LCP) counts it as shown
+   at once (it ignored text at 1%, tested). The rise's `both` fill drops it
+   to 0.01 the moment the overlay starts fading, so nobody sees a jump
+   (search report, owner's pick 2026-11-27). */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-statement [data-reveal] {
-    opacity: 0;
-  }
   html[data-intro="skip"] .hero-statement [data-reveal],
   html[data-intro="done"] .hero-statement [data-reveal] {
     animation: hero-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
@@ -404,7 +409,7 @@
 }
 @keyframes hero-rise {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(24px);
     filter: blur(8px);
   }
@@ -556,3 +561,75 @@ html[data-intro="skip"] .intro-loader {
   }
 }
 
+
+/* Glass routers (router-machine.tsx, use-router-life.ts): the coded status
+   LED blinks at an irregular idle rhythm; a signal (first view, hover, tap)
+   flashes it three times and glows green at the port. */
+.router-led {
+  transform: translate(-50%, -50%);
+  animation: router-led-idle var(--blink, 4.2s) ease-in-out infinite;
+}
+[data-signal] .router-led {
+  animation: router-led-signal 0.9s ease-out 1;
+}
+.router-port-glow {
+  opacity: 0;
+}
+[data-signal] .router-port-glow {
+  animation: router-port-glow 1.4s ease-out 1;
+}
+@keyframes router-led-idle {
+  0%, 100% { opacity: 0.5; }
+  7% { opacity: 1; }
+  13% { opacity: 0.45; }
+  47% { opacity: 0.55; }
+  52% { opacity: 1; }
+  58% { opacity: 0.5; }
+  80% { opacity: 0.9; }
+  84% { opacity: 0.45; }
+}
+@keyframes router-led-signal {
+  0%, 33%, 66% { opacity: 1; transform: translate(-50%, -50%) scale(1.7); }
+  16%, 50%, 83% { opacity: 0.2; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes router-port-glow {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+/* The signal's pulse of light: down the router's tail, then down its page
+   cable (lib/cables/pulse.ts sets the timing). Hidden before and after. */
+.router-tail-pulse {
+  stroke-dashoffset: var(--pulse-len);
+  opacity: 0;
+}
+[data-signal] .router-tail-pulse {
+  animation: router-tail-pulse var(--tail-dur, 0.2s) linear var(--pulse-start, 0.35s) both;
+}
+@keyframes router-tail-pulse {
+  from { stroke-dashoffset: var(--pulse-len); opacity: 1; }
+  to { stroke-dashoffset: calc(-1 * var(--tail-len, 0px)); opacity: 1; }
+}
+.cable-pulse {
+  stroke-dashoffset: var(--pulse-from);
+  animation-name: cable-pulse;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@keyframes cable-pulse {
+  from { stroke-dashoffset: var(--pulse-from); }
+  to { stroke-dashoffset: var(--pulse-to); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .router-tail-pulse,
+  .cable-pulse {
+    display: none;
+  }
+  .router-led,
+  [data-signal] .router-led,
+  [data-signal] .router-port-glow {
+    animation: none;
+  }
+  .router-led { opacity: 0.8; }
+}

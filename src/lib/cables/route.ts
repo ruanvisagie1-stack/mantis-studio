@@ -148,7 +148,11 @@ class Heap {
   }
 }
 
-function buildBaseCost(spec: GridSpec, cols: number, rows: number): Float32Array {
+function buildBaseCost(
+  spec: GridSpec,
+  cols: number,
+  rows: number,
+): Float32Array {
   const base = new Float32Array(cols * rows).fill(1);
   // Margin cost ramps from 1 at the band's inner edge to EDGE_COST at the
   // page edge; obstacles below still win where they are more expensive.
@@ -214,7 +218,8 @@ function aStar(
         const ni = nr * cols + nc;
         if (closed[ni]) continue;
         const step =
-          (dr && dc ? DIAGONAL : 1) * (dr < 0 ? UP_PENALTY : dr === 0 ? SIDEWAYS_PENALTY : 1);
+          (dr && dc ? DIAGONAL : 1) *
+          (dr < 0 ? UP_PENALTY : dr === 0 ? SIDEWAYS_PENALTY : 1);
         const tentative = g[cur] + step * cost[ni];
         if (tentative < g[ni]) {
           g[ni] = tentative;
@@ -234,7 +239,11 @@ function aStar(
 /** Catmull-Rom through the points, sampled into a dense smooth polyline.
  *  Optional unit directions pin the curve's heading at its first and last
  *  point, so it meets a straight lead-in or lead-out without a corner. */
-export function smooth(points: Point[], startDir?: Point, endDir?: Point): Point[] {
+export function smooth(
+  points: Point[],
+  startDir?: Point,
+  endDir?: Point,
+): Point[] {
   if (points.length < 2) return points;
   const n = points.length;
   // Reason: plain Catmull-Rom reuses the end point as its own neighbour,
@@ -243,7 +252,12 @@ export function smooth(points: Point[], startDir?: Point, endDir?: Point): Point
   // between that point's two neighbours, so a phantom neighbour placed off
   // the *far* neighbour, two segment-lengths along the pinned direction,
   // makes the end tangent exactly that direction (at chord length).
-  const phantom = (far: Point, at: Point, dir: Point | undefined, sign: 1 | -1): Point => {
+  const phantom = (
+    far: Point,
+    at: Point,
+    dir: Point | undefined,
+    sign: 1 | -1,
+  ): Point => {
     if (!dir) return at;
     const reach = 2 * Math.hypot(far.x - at.x, far.y - at.y);
     return { x: far.x + sign * dir.x * reach, y: far.y + sign * dir.y * reach };
@@ -262,8 +276,15 @@ export function smooth(points: Point[], startDir?: Point, endDir?: Point): Point
       const t2 = t * t;
       const t3 = t2 * t;
       const blend = (a: number, b: number, c: number, d: number) =>
-        0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
-      out.push({ x: blend(p0.x, p1.x, p2.x, p3.x), y: blend(p0.y, p1.y, p2.y, p3.y) });
+        0.5 *
+        (2 * b +
+          (-a + c) * t +
+          (2 * a - 5 * b + 4 * c - d) * t2 +
+          (-a + 3 * b - 3 * c + d) * t3);
+      out.push({
+        x: blend(p0.x, p1.x, p2.x, p3.x),
+        y: blend(p0.y, p1.y, p2.y, p3.y),
+      });
     }
   }
   out.push(points[points.length - 1]);
@@ -295,12 +316,24 @@ export function routeAll(spec: GridSpec, requests: RouteRequest[]): Point[][] {
   return requests.map((req) => {
     const noise = noiseField(cols, rows, req.seed);
     const cost = new Float32Array(cols * rows);
-    for (let i = 0; i < cost.length; i++) cost[i] = base[i] * desire[i] + noise[i] * spec.noise;
+    for (let i = 0; i < cost.length; i++)
+      cost[i] = base[i] * desire[i] + noise[i] * spec.noise;
 
     const endDir = req.endDir ?? approachDir(req.approach);
-    const approach = { x: req.end.x - endDir.x * APPROACH, y: req.end.y - endDir.y * APPROACH };
-    const lead = req.depart ? { x: req.start.x, y: req.start.y + req.depart } : null;
-    const cells = aStar(cost, cols, rows, toCell(lead ?? req.start), toCell(approach));
+    const approach = {
+      x: req.end.x - endDir.x * APPROACH,
+      y: req.end.y - endDir.y * APPROACH,
+    };
+    const lead = req.depart
+      ? { x: req.start.x, y: req.start.y + req.depart }
+      : null;
+    const cells = aStar(
+      cost,
+      cols,
+      rows,
+      toCell(lead ?? req.start),
+      toCell(approach),
+    );
 
     // Mark this route (and its immediate neighbours) as a desire path.
     for (const i of cells) {
@@ -328,9 +361,14 @@ export function routeAll(spec: GridSpec, requests: RouteRequest[]): Point[][] {
       .filter((_, i) => i % SMOOTH_STRIDE === 0)
       .map(center)
       // Only points ahead of the start (along its heading) may steer.
-      .filter((p) => (p.x - from.x) * startDir.x + (p.y - from.y) * startDir.y > spec.cell)
+      .filter(
+        (p) =>
+          (p.x - from.x) * startDir.x + (p.y - from.y) * startDir.y > spec.cell,
+      )
       .filter((p) => Math.hypot(p.x - from.x, p.y - from.y) > clearance)
-      .filter((p) => Math.hypot(p.x - approach.x, p.y - approach.y) > clearance);
+      .filter(
+        (p) => Math.hypot(p.x - approach.x, p.y - approach.y) > clearance,
+      );
     // Cables leave along their start heading (down off a port or the page
     // top, inward off a page edge) and arrive along the socket's own axis,
     // so the curve is pinned to both straight ends.
@@ -341,11 +379,17 @@ export function routeAll(spec: GridSpec, requests: RouteRequest[]): Point[][] {
 
 /** Dense polyline to an SVG path string. */
 export function toPath(points: Point[]): string {
-  return points.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  return points
+    .map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+    .join(" ");
 }
 
 /** Evenly spaced positions (with tangent angle) along a polyline. */
-export function along(points: Point[], spacing: number, offset: number): { x: number; y: number; angle: number }[] {
+export function along(
+  points: Point[],
+  spacing: number,
+  offset: number,
+): { x: number; y: number; angle: number }[] {
   const out: { x: number; y: number; angle: number }[] = [];
   let next = offset;
   let travelled = 0;

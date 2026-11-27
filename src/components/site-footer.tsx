@@ -5,6 +5,7 @@ import { FooterLink } from "@/components/footer-link";
 import { MachineBay } from "@/components/cables/machine-bay";
 import { PORTFOLIOS, studio } from "@/lib/content";
 import { ContactCta } from "@/components/home/contact-cta";
+import { WEB_DESIGN_HREF } from "@/lib/nav-links";
 
 // Layout after the user's reference, breathing-footer.framer.website,
 // measured live at 1440px (2026-09-27): a brand block (mark and a
@@ -63,6 +64,15 @@ function Labelled({ icon, children }: { icon: ReactNode; children: ReactNode }) 
     </span>
   );
 }
+/** A plain five-point star for the Google review link (no Google logo). */
+function StarIcon() {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" className={ICON} fill="currentColor">
+      <path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z" />
+    </svg>
+  );
+}
+
 const META ="font-mono text-[12px] uppercase tracking-[0.12em] text-off-white/55";
 
 export function SiteFooter() {
@@ -90,6 +100,7 @@ export function SiteFooter() {
             <div className="flex flex-col gap-6">
               <p className={LABEL}>Studio</p>
               <nav aria-label="Footer" className={LINKS}>
+                <FooterLink href={WEB_DESIGN_HREF} className={LINK_HIT}>Web Design</FooterLink>
                 <FooterLink href="/services" className={LINK_HIT}>Services</FooterLink>
                 <FooterLink href="/about" className={LINK_HIT}>Who We Are</FooterLink>
                 {PORTFOLIOS.map((portfolio) => (
@@ -102,11 +113,23 @@ export function SiteFooter() {
             <div className="flex flex-col gap-6">
               <p className={LABEL}>Connect</p>
               <div className={LINKS}>
+                {/* Visible as text so Google can match it to the Business Profile. */}
+                <FooterLink href={`tel:${studio.phoneHref}`} className={LINK_HIT}>
+                  {studio.phone}
+                </FooterLink>
+                {/* break-all: the address is wider than the column on a 320px phone. */}
+                <FooterLink href={`mailto:${studio.email}`} className={`${LINK_HIT} max-w-full break-all`}>
+                  {studio.email}
+                </FooterLink>
                 <FooterLink href={studio.social.linkedin} external className={LINK_HIT}>
                   <Labelled icon={<LinkedInIcon className={ICON} />}>LinkedIn</Labelled>
                 </FooterLink>
                 <FooterLink href={studio.social.instagram} external className={LINK_HIT}>
                   <Labelled icon={<InstagramIcon className={ICON} />}>Instagram</Labelled>
+                </FooterLink>
+                {/* Every page ends here, so past clients find it wherever they finish reading. */}
+                <FooterLink href={studio.social.googleReview} external className={LINK_HIT}>
+                  <Labelled icon={<StarIcon />}>Review us on Google</Labelled>
                 </FooterLink>
                 <FooterLink href={studio.affiliate.contra} external sponsored className={LINK_HIT}>
                   <Labelled icon={<MaskMark src="/brand/tools/contra.png" />}>Contra</Labelled>

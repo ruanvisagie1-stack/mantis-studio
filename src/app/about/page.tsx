@@ -10,6 +10,7 @@ import { LiquidImage } from "@/components/liquid-image";
 import { PORTFOLIOS } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "Who We Are | Mantis Studio",
   description: "Ruan Visagie: from ISO audited fabrication floors to independent UX consulting.",
 };

@@ -6,6 +6,7 @@ import { LiveClock } from "@/components/live-clock";
 import { ScrambleLink } from "@/components/scramble-link";
 import { LINK, TYPE } from "@/components/nav-styles";
 import { PORTFOLIOS, studio, whatsappHref } from "@/lib/content";
+import { WEB_DESIGN_HREF } from "@/lib/nav-links";
 
 // The nav's dropdown (opened by the four-square button in site-nav.tsx),
 // set exactly like the bar (2026-09-28, the user's call): the same 14px
@@ -19,6 +20,7 @@ import { PORTFOLIOS, studio, whatsappHref } from "@/lib/content";
 
 const PAGES = [
   { href: "/", label: "Home" },
+  { href: WEB_DESIGN_HREF, label: "Web Design" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "Who We Are" },
 ];
