@@ -95,6 +95,44 @@ export const CABLE_PRESETS: Record<string, CablePreset> = {
     mobileCables: 1,
     cables: [tube({ router: "router-3" }, "right", 1, LIQUID.brand)],
   },
+  // Service pages (2026-11-27): one cable each, from the page's glass
+  // router (placed in the title band, a different spot per page) to one
+  // server port.
+  "/services/web-design-and-development": {
+    seed: 71,
+    noise: 24,
+    desire: 0.8,
+    mobileCables: 1,
+    cables: [tube({ router: "router-4" }, "right", 0, LIQUID.brand)],
+  },
+  "/services/product-and-ux-design": {
+    seed: 83,
+    noise: 26,
+    desire: 0.8,
+    mobileCables: 1,
+    cables: [tube({ router: "router-9" }, "left", 0, LIQUID.brandDeep)],
+  },
+  "/services/ai-agents-and-automation": {
+    seed: 97,
+    noise: 28,
+    desire: 0.8,
+    mobileCables: 1,
+    cables: [tube({ router: "router-6" }, "right", 1, LIQUID.brand)],
+  },
+  "/services/3d-ai-visuals-and-renders": {
+    seed: 109,
+    noise: 24,
+    desire: 0.8,
+    mobileCables: 1,
+    cables: [tube({ router: "router-7" }, "right", 0, LIQUID.brandDeep)],
+  },
+  "/services/quality-and-delivery": {
+    seed: 127,
+    noise: 22,
+    desire: 0.8,
+    mobileCables: 1,
+    cables: [tube({ router: "router-8" }, "left", 0, LIQUID.brand)],
+  },
   // Privacy: no cables. The server stays in the footer, unplugged.
   "/privacy-policy": {
     seed: 63,

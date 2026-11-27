@@ -4,6 +4,7 @@ import { Reveal } from "@/components/reveal";
 import { studio } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy-policy" },
   title: "Privacy Policy | Mantis Studio",
   description: "How Mantis Studio collects, uses, and protects your information.",
 };
@@ -48,7 +49,7 @@ const sections = [
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <section className="bg-hero px-6 pt-40 pb-16 sm:px-10 sm:pt-48">
+      <section className="bg-hero px-gutter pt-40 pb-16 sm:pt-48">
         <Reveal className="mx-auto max-w-3xl">
           <p className="font-mono text-xs uppercase tracking-[0.15em] text-foreground">
             Legal
@@ -62,7 +63,7 @@ export default function PrivacyPolicyPage() {
         </Reveal>
       </section>
 
-      <section className={`${closingSectionClass} px-6 py-24 sm:px-10 sm:py-32`}>
+      <section className={`${closingSectionClass} px-gutter py-24 sm:py-32`}>
         <Reveal className="mx-auto flex max-w-3xl flex-col gap-12">
           {sections.map((section) => (
             <div key={section.title} className="flex flex-col gap-3">

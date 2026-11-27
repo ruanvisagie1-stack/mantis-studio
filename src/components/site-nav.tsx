@@ -5,6 +5,8 @@ import { useEffect, useRef, useState, type Ref } from "react";
 import { ScrambleLink, useScramble } from "@/components/scramble-link";
 import { NavMenu } from "@/components/site-nav-menu";
 import { PortfolioMenu } from "@/components/site-nav-portfolio";
+import { ServicesMenu } from "@/components/site-nav-services";
+import { WEB_DESIGN_HREF } from "@/lib/nav-links";
 import { BRAND, FOCUS, LINK, PILL } from "@/components/nav-styles";
 
 // Matched to the user's reference, tux.co, from its live computed styles
@@ -35,17 +37,14 @@ import { BRAND, FOCUS, LINK, PILL } from "@/components/nav-styles";
 // the two portfolio PDFs (site-nav-portfolio.tsx), in the same spot and
 // panel as the site menu. Only one dropdown is open at a time.
 
-type NavLink = { href: string; label: string };
-type Panel = "menu" | "portfolio";
+// Order since 2026-11-27 (user's call): the lead service, the other
+// services (a dropdown, like Portfolio), Who We Are, and Portfolio last.
+
+type Panel = "menu" | "portfolio" | "services";
 
 const MENU_ID = "site-menu";
 const PORTFOLIO_ID = "portfolio-menu";
-const PORTFOLIO_LABEL = "Portfolio";
-
-const links: NavLink[] = [
-  { href: "/services", label: "Services" },
-  { href: "/about", label: "Who We Are" },
-];
+const SERVICES_ID = "services-menu";
 
 export function SiteNav() {
   const [open, setOpen] = useState<Panel | null>(null);
@@ -54,8 +53,7 @@ export function SiteNav() {
   const headerRef = useRef<HTMLElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const portfolioToggleRef = useRef<HTMLButtonElement>(null);
-  // The Portfolio button scrambles on hover/focus like the links beside it.
-  const { textRef: portfolioTextRef, scramble: scramblePortfolio } = useScramble(PORTFOLIO_LABEL);
+  const servicesToggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
 
   // While a dropdown is open: focus its first link, close it on Escape
@@ -63,7 +61,7 @@ export function SiteNav() {
   useEffect(() => {
     if (!open) return;
     menuRef.current?.querySelector<HTMLElement>("a")?.focus();
-    const toggleRef = open === "menu" ? menuToggleRef : portfolioToggleRef;
+    const toggleRef = { menu: menuToggleRef, portfolio: portfolioToggleRef, services: servicesToggleRef }[open];
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setOpen(null);
@@ -81,7 +79,7 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <header ref={headerRef} className="fixed left-1/2 top-[15px] z-50 w-[calc(100%-2rem)] -translate-x-1/2 lg:w-[max(47.5vw,40rem)]">
+    <header ref={headerRef} className="site-nav-frame fixed z-50">
       <div className="relative flex h-[59px] items-center justify-between rounded-[10px] bg-[rgba(61,61,61,0.72)] p-[15px] backdrop-blur-[30px]">
         <Link href="/" onClick={close} className={BRAND}>
           Mantis Studio
@@ -89,21 +87,22 @@ export function SiteNav() {
 
         <div className="flex items-center gap-[10px]">
           <nav aria-label="Main" className="hidden items-center gap-[10px] sm:flex">
-            <button
+            <ScrambleLink href={WEB_DESIGN_HREF} label="Web Design" onClick={close} className={LINK} />
+            <PanelToggle
+              ref={servicesToggleRef}
+              label="Services"
+              controls={SERVICES_ID}
+              open={open === "services"}
+              onClick={() => toggle("services")}
+            />
+            <ScrambleLink href="/about" label="Who We Are" onClick={close} className={LINK} />
+            <PanelToggle
               ref={portfolioToggleRef}
-              type="button"
+              label="Portfolio"
+              controls={PORTFOLIO_ID}
+              open={open === "portfolio"}
               onClick={() => toggle("portfolio")}
-              aria-expanded={open === "portfolio"}
-              aria-controls={PORTFOLIO_ID}
-              onMouseEnter={scramblePortfolio}
-              onFocus={scramblePortfolio}
-              className={`${LINK} cursor-pointer aria-expanded:before:scale-100 aria-expanded:before:opacity-100`}
-            >
-              <span ref={portfolioTextRef}>{PORTFOLIO_LABEL}</span>
-            </button>
-            {links.map((link) => (
-              <ScrambleLink key={link.href} href={link.href} label={link.label} onClick={close} className={LINK} />
-            ))}
+            />
           </nav>
 
           <MenuToggle ref={menuToggleRef} open={open === "menu"} onClick={() => toggle("menu")} />
@@ -117,7 +116,37 @@ export function SiteNav() {
           is the positioning box, so they still line up under the bar. */}
       {open === "menu" ? <NavMenu id={MENU_ID} menuRef={menuRef} onNavigate={close} /> : null}
       {open === "portfolio" ? <PortfolioMenu id={PORTFOLIO_ID} menuRef={menuRef} onNavigate={close} /> : null}
+      {open === "services" ? <ServicesMenu id={SERVICES_ID} menuRef={menuRef} onNavigate={close} /> : null}
     </header>
+  );
+}
+
+type PanelToggleProps = {
+  ref: Ref<HTMLButtonElement>;
+  label: string;
+  controls: string;
+  open: boolean;
+  onClick: () => void;
+};
+
+/** A bar item that opens a dropdown (Services, Portfolio): a button, not a
+ *  link, whose label scrambles on hover/focus like the links beside it and
+ *  keeps its pill while its dropdown is open. */
+function PanelToggle({ ref, label, controls, open, onClick }: PanelToggleProps) {
+  const { textRef, scramble, scrambleOnHover } = useScramble(label);
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onClick}
+      aria-expanded={open}
+      aria-controls={controls}
+      onPointerEnter={scrambleOnHover}
+      onFocus={scramble}
+      className={`${LINK} cursor-pointer aria-expanded:before:scale-100 aria-expanded:before:opacity-100`}
+    >
+      <span ref={textRef}>{label}</span>
+    </button>
   );
 }
 

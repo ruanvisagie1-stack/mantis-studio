@@ -223,7 +223,13 @@ export const MACHINES: Record<MachineId, Machine> = {
     // dead black under the links.
     // Below lg the frame is 88% wide (was full width): with no lane right
     // of it, cables had to loop under the cube to reach the joins.
-    frame: { aspect: 4 / 3, width: 38, left: 54, maxWidth: 40, narrowWidth: 88 },
+    frame: {
+      aspect: 4 / 3,
+      width: 38,
+      left: 54,
+      maxWidth: 40,
+      narrowWidth: 88,
+    },
     feather: "sides",
   },
 };

@@ -21,8 +21,21 @@ struct Caption: Decodable {
     let out: Double
 }
 
+/// A transparent PNG (e.g. the wordmark) shown over a time window, centred
+/// at (x, y) in pixels from the frame's top-left, scaled to `width`.
+struct Overlay: Decodable {
+    let image: String         // path relative to the edit list
+    let `in`: Double
+    let out: Double
+    let x: Double
+    let y: Double
+    let width: Double
+    let fade: Double?         // fade in/out seconds; 0 switches hard (e.g. a ticking counter)
+}
+
 struct CaptionList: Decodable {
     let captions: [Caption]
+    let overlays: [Overlay]?
 }
 
 let fade = 0.25
@@ -79,10 +92,35 @@ func render(_ text: String, size: CGSize, root: URL) -> CIImage {
     return CIImage(cgImage: ctx.makeImage()!)
 }
 
-/// How visible a caption is at time t: fades in and out over `fade`.
-func alpha(of c: Caption, at t: Double) -> Double {
-    guard t >= c.in, t <= c.out else { return 0 }
-    return min(1, (t - c.in) / fade, (c.out - t) / fade)
+/// How visible a caption or overlay is at time t: fades in and out over
+/// `fade`, except that one running to the film's end holds to the last frame.
+func alpha(from start: Double, to end: Double, at t: Double, filmEnd: Double, fade: Double) -> Double {
+    guard t >= start, t < end else { return 0 }
+    guard fade > 0 else { return 1 }
+    let fadeOut = end >= filmEnd - 0.01 ? 1 : (end - t) / fade
+    return min(1, (t - start) / fade, fadeOut)
+}
+
+/// Place an overlay image, scaled and centred in a full-frame transparent image.
+func render(_ o: Overlay, size: CGSize, base: URL) throws -> CIImage {
+    guard let image = CIImage(contentsOf: base.appendingPathComponent(o.image)) else {
+        throw NSError(domain: "captions", code: 3, userInfo: [NSLocalizedDescriptionKey: "Cannot read \(o.image)"])
+    }
+    let s = o.width / image.extent.width
+    let w = image.extent.width * s, h = image.extent.height * s
+    // Reason: Core Image's origin is bottom-left; the edit list uses top-left.
+    return image.transformed(by: CGAffineTransform(scaleX: s, y: s)
+        .concatenating(CGAffineTransform(translationX: o.x - w / 2, y: size.height - o.y - h / 2)))
+}
+
+/// Fade an image by multiplying all four channels (premultiplied alpha).
+func faded(_ image: CIImage, by a: Double) -> CIImage {
+    image.applyingFilter("CIColorMatrix", parameters: [
+        "inputRVector": CIVector(x: CGFloat(a), y: 0, z: 0, w: 0),
+        "inputGVector": CIVector(x: 0, y: CGFloat(a), z: 0, w: 0),
+        "inputBVector": CIVector(x: 0, y: 0, z: CGFloat(a), w: 0),
+        "inputAVector": CIVector(x: 0, y: 0, z: 0, w: CGFloat(a)),
+    ])
 }
 
 func burn(editPath: String, inPath: String, outPath: String) async throws {
@@ -93,21 +131,19 @@ func burn(editPath: String, inPath: String, outPath: String) async throws {
         throw NSError(domain: "captions", code: 1, userInfo: [NSLocalizedDescriptionKey: "No video in \(inPath)"])
     }
     let size = try await track.load(.naturalSize)
-    let images = list.captions.map { render($0.text, size: size, root: root) }
+    let filmEnd = try await asset.load(.duration).seconds
+    let base = URL(fileURLWithPath: editPath).deletingLastPathComponent()
+    // Every timed layer as (in, out, fade, image), captions first, overlays on top.
+    let layers = list.captions.map { ($0.in, $0.out, fade, render($0.text, size: size, root: root)) }
+        + (try (list.overlays ?? []).map { ($0.in, $0.out, $0.fade ?? fade, try render($0, size: size, base: base)) })
 
     let video = try await AVMutableVideoComposition.videoComposition(with: asset) { request in
         let t = request.compositionTime.seconds
         var frame = request.sourceImage
-        for (c, image) in zip(list.captions, images) {
-            let a = alpha(of: c, at: t)
+        for (start, end, layerFade, image) in layers {
+            let a = alpha(from: start, to: end, at: t, filmEnd: filmEnd, fade: layerFade)
             guard a > 0 else { continue }
-            let faded = image.applyingFilter("CIColorMatrix", parameters: [
-                "inputRVector": CIVector(x: CGFloat(a), y: 0, z: 0, w: 0),
-                "inputGVector": CIVector(x: 0, y: CGFloat(a), z: 0, w: 0),
-                "inputBVector": CIVector(x: 0, y: 0, z: CGFloat(a), w: 0),
-                "inputAVector": CIVector(x: 0, y: 0, z: 0, w: CGFloat(a)),
-            ])
-            frame = faded.composited(over: frame)
+            frame = faded(image, by: a).composited(over: frame)
         }
         request.finish(with: frame.cropped(to: request.sourceImage.extent), context: nil)
     }
@@ -119,7 +155,7 @@ func burn(editPath: String, inPath: String, outPath: String) async throws {
     }
     export.videoComposition = video
     try await export.export(to: out, as: .mp4)
-    print("Saved \(outPath) (\(list.captions.count) captions, \(Int(size.width))x\(Int(size.height)))")
+    print("Saved \(outPath) (\(list.captions.count) captions, \(list.overlays?.count ?? 0) overlays, \(Int(size.width))x\(Int(size.height)))")
 }
 
 let args = CommandLine.arguments

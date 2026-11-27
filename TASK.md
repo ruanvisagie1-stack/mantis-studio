@@ -1,6 +1,87 @@
 # MANTIS.STUDIO tasks
 
+## Open (service pages, 2026-11-27)
+- Unused hero generation: the tubing figure (image-src/service-heroes/hf_..._111552).
+- Routers 4-9 are stills with coded life (2026-11-27, use-router-life.ts +
+  globals.css): status LED blinks over the still's own LED (routers.ts
+  `led`), the glass tilts up to 7° toward the mouse pivoting on the port,
+  and a signal (first view, hover, tap) flashes the LED three times and
+  glows green at the port. Owner to check the feel in a visible browser.
+  Video loops (Seedance) optional later.
+- Product & UX: client logos placed 2026-11-27 (public/clients/) from small
+  screenshots; the owner has no SVG or high-res files, so these stay.
+- Image drop folders (2026-11-27): image-src/service-heroes/ and
+  image-src/routers/ for the owner's generations.
+- 3D gallery: mantis-production image kept (owner, 2026-11-27).
+- 3D page: 12 images + 3 videos (cards 2, 7, 12) in a Cardfall-style card stack,
+  2026-11-27 (render-gallery.tsx; front video plays muted on loop while on screen;
+  sources mapped in image-src/3d-visuals/README.txt).
+
 ## Done
+- 2026-11-27: Product & UX hero v5 (two androids, hf_..._122101) and Quality
+  hero v2 (cleanroom, hf_..._122640) placed; previous exports backed up in
+  backup/before-search-fixes-2026-11-27/heroes-v4-v1/.
+- 2026-11-27: Service heroes placed: Product & UX (robot workshop, v4), AI
+  Agents (LED wall), 3D (visor), Quality (1960s technicians, v1); exported
+  with sips from image-src/service-heroes/. Glass routers placed in each
+  title band, a different spot per page (ServiceDetailPage `router` prop:
+  side + column classes): Web 4 bottom right, Product & UX 9 top left, AI 6
+  small top right, 3D 7 wide top right, Quality 8 bottom left. Wall graded
+  to Mist and port measured by scripts/prepare_router_still.py; each
+  page's cable now starts at its router's port (presets.ts).
+- 2026-11-27: Quality page copy from the owner's LinkedIn approved and
+  applied (no former employers, clients or named projects).
+- 2026-11-27: Four new service pages (product-and-ux-design,
+  ai-agents-and-automation, 3d-ai-visuals-and-renders, quality-and-delivery)
+  in the Services dropdown and sitemap; all five service pages now have a
+  top-edge cable into the footer server (presets.ts).
+- 2026-11-27: Nav reordered (user's call): WEB DESIGN · SERVICES ▾ · WHO WE
+  ARE · PORTFOLIO ▾. New Services dropdown (site-nav-services.tsx): main
+  service, core, also available, all services; non-web services jump to
+  /services#core-services and #also-available. Site menu and footer say
+  "Web Design" too. Web Design page: boxed Services label, scrambled title,
+  scroll-reveal intro, Services contact card replaces the "Start a project"
+  text (one contact block per page).
+- 2026-11-27: Owner-approved copy rewrite (lib/answers.ts): new page intro on
+  /services/web-design-and-development, price answer as a starter/custom list
+  plus hourly-rate line, new "What a custom website includes" list, locations
+  now "UK, Europe and the United States" everywhere. Backups in
+  backup/before-search-fixes-2026-11-27/*-before-rewrite.*.bak.
+- 2026-11-27: Two hero stills placed (owner generated them on Higgsfield;
+  sources in image-src/web-dev-hero/ and image-src/home-three-screens/,
+  web sizes 900/1440/2560 in public/services/web-design-and-development/
+  and public/home/three-screens-*). Split LED wall is the hero of
+  /services/web-design-and-development (ServiceDetailPage `hero` prop,
+  same LiquidImage band as Services); the three-screen wall is a
+  full-width lazy band after The Approach on the home page
+  (components/home/three-screens-band.tsx). Known flaw: the tiny vertical
+  corner text on the three screens is garbled, only a few px tall on the site.
+- 2026-11-27: Search fixes C1 to C5 and C12 (search-work/changes.json,
+  owner approved). One plain-text page /services/web-design-and-development
+  (merged from the two separate pages at the owner's request;
+  components/services/service-detail.tsx); checked at 375px wide;
+  price, where-we-work and who-we-work-with answers on Services; timeline
+  answer under How We Work on the home page; all copy in lib/answers.ts.
+  "There's no fixed package here." removed from the home closing line;
+  sitemap lists the new page. Backups in
+  backup/before-search-fixes-2026-11-27/. Not deployed yet. Open: nothing
+  on the site links to the new page yet (sitemap only), and it has no
+  hero still like Services and Who We Are.
+- 2026-11-13: iPhone native-feel pass. Custom :hover CSS (footer sweep,
+  contact ripple) gated to (hover: hover) and (pointer: fine); scramble
+  links react to mouse pointers only; home hero min-h-svh; per-page
+  theme-color (Mist, black on Services / Who We Are); controls not
+  long-press selectable; text-size-adjust 100%. Edge to edge:
+  viewport-fit=cover, section gutters now `px-gutter` (gutter + side
+  safe-area inset), nav `.site-nav-frame` clears notch/top inset, footer
+  bottom clears the home indicator. Added home-screen app support
+  (layout.tsx metadata.appleWebApp: capable, black-translucent status bar,
+  title; apple-mobile-web-app-capable added by hand since this Next
+  version's appleWebApp.capable only emits the unprefixed
+  mobile-web-app-capable tag) so a home-screen launch runs standalone with
+  the existing nav/footer safe-area padding applying to its status bar and
+  home indicator. Needs a check on a real iPhone (portrait + landscape,
+  and once added to the home screen).
 - 2026-10-04: Two portfolio PDFs replace the single 50 MB portfolio.pdf
   (public/portfolio/: Selected work, 16 pages; Full portfolio, 40 pages;
   list in lib/content.ts PORTFOLIOS). Nav bar "Portfolio" is now a button
@@ -597,7 +678,57 @@
   `external` and `current` props). Nav classes moved to
   components/nav-styles.ts, shared by bar and dropdown.
 
+## Liquid Mantis reel (PACS – Omnia, 30s) — added 2026-10-27
+
+- [x] Concept, beat grid and cut sheet (docs/reel-omnia-liquid-mantis.md) — 2026-10-27
+- [x] K1/K2 stills and clips C1–C8 generated (Higgsfield); C3/C6a/C6b/C8 backdrops keyed to #1E1E1E (reel-omnia/bgkey.py, keyclip.py) — 2026-10-27
+- [x] First cut v1: reel-omnia/export/reel-omnia-30s-v1.mp4 from reel-omnia/edit-30s.json; CapCut package in reel-omnia/capcut/ — 2026-10-27
+- [x] User reviewed v1 and moved to a new direction — 2026-10-27
+- [x] "Section — Look closer" reel (docs/reel-omnia-section.md): K1/K0 stills, M2–M7 media, S1/S2 clips, first cut reel-omnia/section/export/section-15s-v1.mp4 — 2026-10-27
+- [ ] User review of Section v1; then finish (label size, optional SFX, 7.8s cutdown, CapCut package)
+- [ ] Optional: re-render final picks at 1080p (60 credits each); 4:5 feed crop
+
+## Night Shift reel (PACS – Omnia, 23.4s, 1:47.98 → 2:11.39) — added 2026-10-28
+
+- [x] Concept chosen (M "Night Shift", from concepts A–Q); beat grid, cut sheet and prompts in docs/reel-omnia-night-shift.md — 2026-10-28
+- [x] F1 look test generated (Nano Banana Pro, 8 credits): reel-omnia/night-shift/stills/f1-option-1..4.png + f1-options-preview.png — 2026-10-28
+- [x] User rejected options 1–4; F1 v2 generated (darker flash, murky sphere, concrete studio, low angle; 8 credits): f1-option-5..8.png + f1-options-v2-preview.png — 2026-10-28
+- [x] F1 locked: option 5 with a screen edit (green wireframe mantis on the monitor, Apple logo removed) → stills/f1-wide.png; doc look block updated to the concrete studio — 2026-10-28 (screen edit: 8 credits, 2 of 4 refunded)
+- [x] F2 generated (F1 reference, 8 credits): stills/f2-option-1..4.png + f2-options-preview.png — 2026-10-28
+- [x] F2 locked: option 3 → stills/f2-wide.png — 2026-10-28
+- [x] F3 generated (F2 uploaded as reference, 8 credits): stills/f3-option-1..4.png + f3-options-preview.png — 2026-10-28
+- [x] F3 locked: option 1 → stills/f3-medium.png — 2026-10-28
+- [x] F4 generated (F3 uploaded as reference, 8 credits): stills/f4-option-1..4.png + f4-options-preview.png — 2026-10-28
+- [x] F4 locked: option 1 → stills/f4-shoulder.png — 2026-10-28
+- [x] F5 generated (F1 framing + F4 pose as references, 8 credits): stills/f5-option-1..4.png + f5-options-preview.png — 2026-10-28
+- [x] F5 locked: option 1 → stills/f5-dark.png — 2026-10-28
+- [x] F6 generated (F5 uploaded as reference, 8 credits): stills/f6-option-1..3.png + f6-options-preview.png; the 4th image was still generating after ~4 min and wasn't downloaded — 2026-10-28
+- [x] F6 locked: option 1 → stills/f6-hand.png (the late 4th image was saved later as f6-option-4.png) — 2026-10-28
+- [x] F7 generated (F6 uploaded as reference, 8 credits): stills/f7-option-1..4.png + f7-options-preview.png — 2026-10-28
+- [x] F7 locked: option 3 → stills/f7-crack.png — 2026-10-28
+- [x] F8 generated (F7 uploaded as reference, 8 credits): stills/f8-option-1..4.png + f8-options-preview.png — 2026-10-28
+- [x] F8 locked: option 2 → stills/f8-eye.png — 2026-10-28
+- [x] V1 generated (Seedance 2.0, 5s, 720p, F8 as first frame, 23 credits): clips/v1-eye.mp4 + v1-eye-contact.png. Camera and backdrop held; green flare at ~2.75s; crack creeps upward 3.5–5s. The pupil barely moves (the "looks into the lens" beat missed) — 2026-10-28
+- [x] V1 rerun (23 credits, prompt rewritten around a whole-head turn): clips/v1-eye-v2.mp4 + v1-eye-v2-contact.png. The head turns 0.5–1.75s, the antenna sweeps, and the pupil slides down toward the centre, then the head eases back by ~2.25s; a strong green flare at ~4.4s. Suggested in-point 0.25s (out 1.71s), so the cut to black lands as the pupil reaches the centre — 2026-10-28
+- [ ] User picks the V1 take/in-point (v1-eye-v2 from 0.25s recommended)
+- [ ] A1–A3 aftermath stills; V2–V3 clips (Seedance, 23 credits each)
+- [ ] Edit: flash-pop/flicker brightness envelope (new `flash` field in assemble_hero, or CapCut), date-stamp overlay, logo on A3 monitor
+
+## Social series (Instagram + LinkedIn, 3 posts) — added 2026-11-05
+Posts: services, who we are, and one unique post. Must use motion design and newly generated images and video.
+- [x] First concept "How a mantis sees" scrapped by the user after a look test (files kept in social/post-1-dont-swipe/, 24 credits) — 2026-11-05
+- [x] User picked "Living Interface": glass UI cards made of living matter. Post 1 six service cards, Post 2 a card opens into the studio with the three values, Post 3 "Spot the mantis" — 2026-11-05
+- [x] Post 1 motion test: social/living-interface/export/post-1-motion-test.mp4 (8.5s, 4:5, three of six cards, no sound). 35 credits: 12 textures + 23 Seedance. render_cards.py grades the clip back to its still; apply reel-omnia/encode_inverse_lut.npy to frames before encoding — 2026-11-05
+- [x] User liked the motion but rejected the mono labels. All film type moved to Geist (loaded from Google Fonts in layers.html); the website keeps Switzer and Fragment Mono. Options in export/font-options.png — 2026-11-05
+- [x] User confirmed Geist for all three posts — 2026-11-05
+- [x] All three films built, 4:5, looping, no sound: export/post-1-services.mp4 (13.6s), post-2-who-we-are.mp4 (11s), post-3-spot-the-mantis.mp4 (10s), plus covers. 181 credits: 20 stills + 7 Seedance clips. Scripts: film_core.py, post1_services.py, post2_studio.py, post3_spot.py, render_layers.sh, export_film.py; to re-render, dump clips/*.mp4 into clips/frames/<name>/ first (git-ignored) — 2026-11-05
+- [x] Films and copy approved; captions drafted in social/living-interface/captions.md — 2026-11-05
+- [x] User rejected the three films but liked the generated content; they stay in export/ unused. Reason not given yet — 2026-11-05
+- [x] Same content reused, 0 new credits. Traced: four 7.5s 4:5 Instagram reels in export/traced/ with covers (traced_core.py, traced_lines.py, traced_tiles.py, traced_mesh.py). What nature knows: four 3-slide LinkedIn carousels in export/nature/ as PNG and PDF (nature.py). Captions in captions-traced.md; tests in tests/test_traced_core.py — 2026-11-05
+- [ ] User reviews the reels and carousels; decides on sound (none yet) and checks the science lines and mycelium tags (Person, Agent, Check, Handoff)
+
 ## Discovered During Work
+- 2026-10-27: scripts/assemble_hero.swift now scales each shot from its own clip size (replacing the short-lived `source` field) and gained per-shot `dim`; scripts/burn_captions.swift gained `overlays` (timed PNG, e.g. the wordmark) and holds a layer to the last frame when it runs to the film's end; overlays take `fade` (0 = hard switch).
 - 2026-09-27 open items (session handoff):
   - Services page overflows at phone width (389px content on a 375px
     screen). Pre-existing.
@@ -614,3 +745,32 @@
   - 2026-09-25: Spider removed everywhere by request (footer-spider.tsx, public/footer-spider.mp4 + poster deleted; footer text shadow and .footer-link_dup text-shadow override removed with it). Prompts remain in docs/machine-prompts.md.
   - 2026-09-25: PALETTE SWITCH to the user's 'Attachment 3': White Edgar #EDEDED, Eerie Black #161616, Deep Slate Green #0D231C, Energos lime #BDEA42 (+ lime-ink #45600B, lime-ring #69891C, mist/mist-edge tints, --void #000). Tokens red->lime, stone->mist across src; contrast rules documented in globals.css. Server render still red-lit: server design is being redone (no prompts yet, per user).
   - 2026-09-25 (later): PALETTE SWITCH again, to the user's green sheet: Black #1E1E1E, Off-white #F7F1ED, Confianca #53B154 (--brand), Crescimento #012F22 (--deep), Plenitude #418F55 (--brand-ring; sheet mislabels it #53B154). Tokens are now palette-neutral (brand/deep/mist); contrast rules in globals.css.
+
+- [x] 2026-11-15: Invoice template in Pinterest "Invoice Design Template" style, editable in Pages (invoice/Mantis Studio Invoice Template.docx, built by invoice/build_invoice.py)
+
+- [x] 2026-11-15: UX resume (2 pages) in invoice style: invoice/Ruan Visagie Resume 2026.docx (build_resume.py + kit.py). Open: portfolio link placeholder.
+
+- [x] 2026-11-27: Product & UX case studies: four pages at /services/product-and-ux-design/<slug> (CRM Platform, CULT Fitness, ClarityHR, Recurring Invoices) from the Figma UI/UX deck, plus the five-card "Five projects" grid replacing Selected projects (Mantis Studio card links to Web Design). Data in src/lib/case-studies.ts, template in src/components/work/. Checked 2026-11-27 at 375, 1280x720 and 1440x900 (no overflow, all images load, pinned brief fits or scrolls inside itself); spotlight markers moved to element edges; CULT cover replaced by three sharp phone screens from Figma (old hand mockup in backup/before-cult-cover/). Open: not deployed; motion not seen in a visible browser.
+- [x] 2026-11-27: Product & UX project grid rebuilt as expanding image cards after the owner's Framer reference (audienceexpandcards.framer.website): one open card (colour, blurb, green pill link), others greyscale strips; row from lg, vertical stack below. src/components/work/work-grid.tsx (old grid in backup/before-expand-cards/). Checked at 375 and 1440: no overflow, every card's text and link fit open, closed links out of tab order. Not deployed.
+- [x] 2026-11-27: CULT cover swapped for a sharper three-screen image made from the Figma vector screens: Workout Complete in front, Home and Your Streak behind. Saved as cult-fitness/hero-screens.webp (1652x1497) under a new name so browsers do not show the cached old image. Used on the Product & UX card and on the CULT case study cover.
+- [x] 2026-11-27: Product & UX "Five projects" changed from expanding cards to big project cards (owner picked option 1). Each cover sits whole on a light panel with no cropping, and under it are the number and category, the name, the blurb and one result from the case study outcome (CRM ~60%, CULT 14, ClarityHR 16, Invoices 4, Mantis 3 weeks). Four case studies in a 2x2 grid, the Mantis Studio site full width below. Checked at 1450 and 375: no overflow, all images load, no clipped text. Old version in backup/before-project-cards/.
+- [x] 2026-11-27: Case study audit and fixes. The pinned brief was taller than the screen (about 750px in 657px), so it scrolled inside itself and hid "03 Outcome". It is now a full-width header: name, title, client chip, facts, then Goal / Challenge / Outcome in three columns. Client logos on a dark chip (Studio Mos on CRM, ClarityHR and Recurring Invoices; Malkoppi on CULT), from CLIENT_LOGOS in case-studies.ts. Outcome numbers now line up when a label wraps. Figure grids no longer crop screens that share one shape. New Mantis Studio case study (src/lib/case-study-mantis.ts, captures in work/mantis-studio/), and its card links there instead of the Web Design page. The unverified "three weeks" claim was removed. Checked all five pages at 375 and 1440 (no overflow, all images load, outcome visible, no clipped header text). Backups in backup/before-case-header/.
+  - Open: Mantis case study copy is a draft from TASK.md and PRODUCT.md, for the owner to review (stats 14 pages / 5 service pages / 1 person, timeline Aug – Sep 2026 (owner, 2026-11-27), the reflection lines).
+- [x] 2026-11-27: Pages now open at the top. Lenis (smooth scroll) lives in the root layout, so it carried its old position, or a glide that was still running, onto the next page. ScrollToTopOnNavigate in smooth-scroll.tsx jumps to the top on each new page, but not for #hash links or Back/Forward. Tested by clicking mid-glide from the grid and from Next project (lands at 0) and with Back (keeps its place). The Mantis case study client chip now shows the white Mantis logo (public/brand/mantis-studio-white.svg); tall logos get 40px of height. Client pill padding is now even (pl-5 pr-6, divider).
+- [x] 2026-11-27: Mantis Studio case study timeline set to Aug – Sep 2026 (owner).
+- [x] 2026-11-27: Closing contact card removed from every page except Web Design & Development (ServiceDetail `contact` prop; Services page and case studies end without it). Checked by page source: card only on /services/web-design-and-development.
+- [x] 2026-11-27: Product & UX "Five projects" back to expanding cards after the Framer reference, second pass: whole screens contained on a light panel (never cropped), first card open, click a card to widen it and narrow the rest; row from lg, stack below. work-grid.tsx (big-card version in backup/before-expand-v2/). Checked at 1440 (open 613px, others 123px) and 375 (tapped card opens to 544px, others 96px, no overflow).
+- [x] 2026-11-27: AI Agents page: "How a request flows" interactive canvas after "What we build" (owner's grid-paper node references, green path instead of orange). Four scenarios (website chat, WhatsApp, booking or quote, internal task) light the path step by step: comes in, understands, checks (your information, calendar, price list, procedures), ends done on its own or handed to a person. Starts when scrolled into view; reduced motion shows it whole. src/components/services/agent-flow.tsx, `feature` slot in service-detail.tsx. Checked at 1440 (row), 1024 and 375 (stacked), no overflow. Backups in backup/before-agent-flow/. Open: scenario copy is a draft for the owner to review. Not deployed.
+- [x] 2026-11-27: AI Agents hero v4 (two clear robotic hands passing a glass disc): owner generated it (image-src/service-heroes/hf_20261127_170118_...png); exported as hands-{900,1440,2560}.jpg under a new name so browsers do not show the cached shed image; alt text updated. Old hero files in backup/before-ai-hero-v4/.
+- [x] 2026-11-27: Colour audit (ui-ux-pro-max, all 14 pages scanned in Chrome at 1440). Fixed: Services "Also available" drawing cards and the Switch On video frame moved from #1E1E1E / #111 to the #000 the other dark bands use; small grey labels on the case studies, project cards, agent flow and Services stack raised to 70% black (all now 4.5:1 or more); green numbers and "After" labels on light surfaces now brand-ink (was 2.4:1); spotlight markers now black text on green (was white, 2.4:1). Backups in backup/before-colour-audit/.
+  - Owner decisions 2026-11-27: one black per role (dark surfaces #000, #1E1E1E only for text, buttons, pills and small nodes; rule in globals.css; render gallery cards moved to #000); nav grey kept; dark-green "Customized" card kept. Service pages switched to off-white bodies the same day (see below).
+- [x] 2026-11-27: Google review link (g.page/r/CbG9OUXrN5jJECE/review) added to the footer Connect column as "Review us on Google" with a star mark, so it is on every page. studio.social.googleReview in lib/content.ts.
+- [x] 2026-11-27: Service names on Home (service cards) and Services (stack list) now match the service pages: "AI Agents & Automation" (was Agentic Experience Design) and "3D, AI Visuals & Renders" (was 3D Visualizer), with descriptions from those pages; Services meta description updated. The Who We Are role tags (Agentic Experience Designer, 3D Visualizer) are roles and were left as they are. Checked at 1440 and 375.
+- [x] 2026-11-27: AI Agents hero: the middle coin is now yellow glass (#DEB63E, sampled from the owner's crate reference), so it shows colour when the pointer paints over it. Only the middle coin, as the one focal point. Tinted in code from the original (image-src/service-heroes/coin.py + tint.py, output ai-agents-hands-yellow-coin.png); served as hands-gold-{900,1440,2560}.jpg.
+- [x] 2026-11-27: Service detail pages (all five) now put their text on the off-white body like Home and Services; black is kept for the showcase bands (project cards, render gallery), the Web Design contact card and the footer. Agent flow restyled for the light page (white grid sheet with a hairline). Answer blocks, the "How a project runs" steps and the flow intro now use Home's text scale (headings 24/30px, body 18/20px), which also enlarges the Services FAQ and Home's How we work preview. Checked at 1440 and 375: no overflow, no light text left on light. Backups in backup/before-light-service-body/.
+- [x] 2026-11-27: Phone pass after the light service pages and bigger text: every page scanned at 375 and 320. Fixed: the 3D page scrolled sideways on phones (gallery counter set to nowrap pushed the arrows off screen; pre-existing); agent flow labels 9.9px -> 11.2px and its tabs 40px tall; project card toggles 32px -> 40px; case study labels 9.6-10.4px -> 11.2px. No page overflows now. Still small (pre-existing, not changed): Home role pills (26px tall), Services stack rows (17-33px), the boxed "Services" / back links (28px). Backups in backup/before-phone-pass/ (.bak so tsc skips them).
+- [x] 2026-11-27: "Where we work" rewritten (owner's request) as one shared answer for the Services page and the service pages: a one-line answer, a list by region (Johannesburg and Gauteng; Cape Town and the Western Cape; rest of South Africa; UK, Europe and the US), then "Remote projects run on Google Meet calls." lib/answers.ts (whereAnswer; whereSection now points to it).
+- [x] 2026-11-27: 44px tap areas (existing .tap-target utility: an invisible ::after, no visual change) added to the Services stack rows and the boxed "Services" / "← Product & UX Design" links. Home role pills already had it (the earlier scan measured the visible pill only); their row gap went from 16 to 20px so neighbouring tap areas no longer overlap. Measured at 375: all 44px tall, no overlaps once the stack unfolds (rows 96px apart). Backups in backup/before-tap-targets/.
+
+- [x] Search report site fixes (2026-11-27): business details for Google (ProfessionalService JSON-LD on Home: Ruan Visagie, Johannesburg, email, phone, Instagram; src/lib/business-json-ld.ts), Home title/description naming web design and development in Johannesburg, canonical address on every page, phone and email shown as text in the footer Connect column, animated letter-by-letter sentences now carry the whole sentence as plain text (sr-only). Backup: backup/before-seo-fixes/.
+- [x] Home load speed (2026-11-27, owner picked A and B): headline painted under the intro overlay (no opacity-0 start state in globals.css), hero film sources added only after window load (hero-film.tsx). Chrome LCP on a first visit went from about 3 to 5.5 s to 0.8 s locally. Backup: backup/before-home-speed/

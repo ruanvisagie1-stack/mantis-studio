@@ -1,6 +1,7 @@
 import type { Point } from "@/lib/cables/route";
 import type { CableKind } from "@/lib/cables/presets";
 import { PALETTE } from "@/lib/palette";
+import { PULSE_LENGTH, PULSE_SPEED } from "@/lib/cables/pulse";
 
 // The cable artwork, drawn once into the harness's hidden <defs> per style
 // and <use>d by every host (see cable-harness.tsx).
@@ -52,7 +53,14 @@ export type Cable = {
   /** Set on a cable that fades out upward (the outbound risers): fully
    *  transparent at `from`, fully drawn from `to` down (y, layout space). */
   fade?: Fade;
+  /** The router this cable starts at, whose signals pulse down it. */
+  router?: string;
+  /** Path length, px (for the pulse). */
+  length: number;
 };
+
+/** A signal's pulse in flight: `n` restarts it on every new signal. */
+export type Pulse = { router: string; delay: number; n: number };
 
 export type Fade = { x: number; from: number; to: number };
 
@@ -96,7 +104,7 @@ function flowStyle(c: Cable) {
 // wall, a pale tint of the liquid along the whole length, then the liquid
 // slugs flowing toward the machine. Plain strokes only: a filter over a
 // page-tall path is very expensive to paint.
-function Tube({ c, style }: { c: Cable; style: CableStyle }) {
+function Tube({ c, style, pulse }: { c: Cable; style: CableStyle; pulse?: Pulse }) {
   const dark = style === "dark";
   return (
     <g>
@@ -105,6 +113,24 @@ function Tube({ c, style }: { c: Cable; style: CableStyle }) {
       <path d={c.d} stroke={dark ? PALETTE.nearBlack : PALETTE.offWhite} strokeOpacity={dark ? 0.55 : 0.8} strokeWidth={TUBE_WALL} />
       <path d={c.d} stroke={c.color} strokeOpacity={0.3} strokeWidth={TUBE_CORE} />
       <path d={c.d} stroke={c.color} strokeWidth={TUBE_CORE} className="cable-flow" style={flowStyle(c)} />
+      {pulse && (
+        // Keyed by `n`: a new element restarts the animation (it lives in
+        // the defs, so every host's <use> copy restarts with it).
+        <path
+          key={pulse.n}
+          d={c.d}
+          stroke={c.color}
+          strokeWidth={TUBE_CORE + 1.4}
+          className="cable-pulse"
+          style={{
+            strokeDasharray: `${PULSE_LENGTH} ${c.length + PULSE_LENGTH}`,
+            animationDuration: `${(c.length / PULSE_SPEED).toFixed(2)}s`,
+            animationDelay: `${pulse.delay.toFixed(2)}s`,
+            ["--pulse-from" as string]: `${PULSE_LENGTH}px`,
+            ["--pulse-to" as string]: `${-c.length}px`,
+          }}
+        />
+      )}
       {style === "photo" && (
         <path d={c.d} stroke={PALETTE.offWhite} strokeOpacity={0.9} strokeWidth={0.7} transform={HIGHLIGHT_OFFSET} />
       )}
@@ -125,17 +151,21 @@ function Wire({ c, style }: { c: Cable; style: CableStyle }) {
   );
 }
 
-type CableDrawingProps = { cables: Cable[]; style: CableStyle; id: string };
+type CableDrawingProps = { cables: Cable[]; style: CableStyle; id: string; pulse?: Pulse | null };
 
 // Each cable is one group (tube, then its clips, then its ferrule), so a
 // fading cable's mask covers all of it.
-export function CableDrawing({ cables, style, id }: CableDrawingProps) {
+export function CableDrawing({ cables, style, id, pulse }: CableDrawingProps) {
   return (
     <>
       {cables.map((c, i) => (
         <g key={i} mask={c.fade ? `url(#${fadeMaskId(id, i)})` : undefined}>
           <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-            {c.kind === "tube" ? <Tube c={c} style={style} /> : <Wire c={c} style={style} />}
+            {c.kind === "tube" ? (
+              <Tube c={c} style={style} pulse={pulse && pulse.router === c.router ? pulse : undefined} />
+            ) : (
+              <Wire c={c} style={style} />
+            )}
           </g>
 
           {/* Little coloured clips along the tubes (ref: acrylic installation). */}

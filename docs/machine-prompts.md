@@ -439,6 +439,300 @@ Second 3.5-5: the glow eases back down smoothly to the calm idle brightness of t
 Photoreal, precise, satisfying. No strobing, no rapid flashing, no sparks, no smoke, no lens flare streaks, no colour shift away from the green, no new objects, no people, no text.
 ```
 
+## Router 4: Glass drop (Web Design, prompt ready 2026-11-27)
+
+Service-page routers (2026-11-27): one per service page, five in all, each a
+different design from an owner reference. Still only (no Seedance clip, the
+owner is short on credits); lights, port glow and tilt are coded.
+
+### Reference analysis (owner's image)
+- Object: a hand-blown glass sculpture about 60 cm tall, shaped like a fat
+  teardrop or paisley comma: a full rounded body tapering down into a tail
+  that curls to the left and ends in a small pointed, beak-like tip.
+- Glass: satin-frosted and translucent, pale lavender-violet, glowing softly
+  where light passes through. Inside, suspended as if frozen mid-swirl:
+  smoky veils of mauve, lilac and rose-brown ink curling through the body;
+  down the middle a diagonal row of five dark green ink blooms, each a soft
+  ring with a clear pale centre like a porthole, fringed with fine olive and
+  green tendrils, running from the upper left to the lower centre. Tiny air
+  bubbles in the glass near the tip; two small clear glass prongs near the
+  bottom edge.
+- Mount: a slim white rod runs from a small square white wall plate on the
+  left into the back of the glass, so it floats off the wall.
+- Setting: a white gallery corner, seen from slightly below, soft daylight,
+  the glass lit from within by the light passing through it.
+- Mood: calm, organic, precious; something liquid caught in a solid form.
+
+### Changes for the router
+- Background: the seamless page off-white #F7F1ED (the wall); no corner.
+- Port: the curled tail ends in the cable port instead of the pointed tip, a
+  round polished-steel collar facing the camera, so the page cable hangs on
+  from the drop's tail. Green status LED in the glass just above it.
+- The five green blooms in the brand greens (#53B154 and deep #012F22). They
+  read as five steps in a row (sketch, wireframe, design, build, launch): the
+  Web Design link. The lavender and mauve glass kept as in the reference.
+- Front view, slightly from below like the reference; 3:4 portrait.
+
+### Still
+```
+A hyper-realistic 8K photograph of one sculpture, seen from one angle only. This is not a character sheet or a collage: no multiple views, no close-up insets, no split panels, no second copy anywhere in the image. Use the reference image for the glass sculpture's design, colours and wall mount only: not the room corner, not the shadows of the corner. No text.
+
+THE SCULPTURE: a hand-blown glass sculpture about 60 centimetres tall, mounted on a plain wall, shaped like a fat teardrop or paisley comma: a full, smoothly rounded upper body that tapers down into a thick tail curling gently to the left and forward. The glass is satin-frosted and translucent, a pale lavender-violet, glowing softly where light passes through it, with a soft sheen on its curves. Suspended inside the glass, as if frozen mid-swirl: smoky veils and curls of mauve, lilac and rose-brown ink drifting through the whole body; and down its middle, a diagonal row of exactly five green ink blooms running from the upper left to the lower centre, each a soft round ring of deep forest green (#012F22) brightening to green (#53B154) at its edge, with a clear pale glass centre like a small porthole, fringed with fine olive and green ink tendrils. Tiny air bubbles in the glass near the tail; two small clear glass prongs on the lower edge. Real, handmade glass: slight irregularities in thickness and colour.
+
+THE MOUNT: a slim matte white rod about 20 centimetres long runs from a small square matte white plate fixed flat on the wall, to the left of the glass, into the back of the glass, so the sculpture floats about 15 centimetres off the wall, casting a soft, faintly lavender-tinted shadow on it.
+
+CABLE PORT: the curled tail of the drop does not end in a point; it ends in exactly one round cable port about 4 centimetres across, with a raised polished-steel collar set into the glass and a dark open centre, facing straight forward toward the camera. Nothing is plugged into it. A tiny Confianca green (#53B154) status LED glows softly inside the glass just above the port.
+
+CAMERA AND FRAMING: a front view of the sculpture, the camera slightly below it and looking very slightly up, 50 mm lens, vertical lines kept straight. The whole sculpture, the rod and the wall plate are in frame, from the top of the glass to the port at the tail, filling about 85% of the frame height, centred, with an even margin of off-white around it. The port sits on the vertical centre line of the frame, about 80% of the way down. 3:4 portrait.
+
+LIGHT AND BACKGROUND: the background is one seamless flat warm off-white wall, exactly #F7F1ED, from edge to edge: no corner, no wall edge, no floor line, no horizon, no gradient, no vignette, no room. Soft, even, diffused gallery daylight from above and slightly left, like a white-cube museum, passing through the glass so it glows gently from within; soft realistic shading on the curves.
+
+STYLE: hyper-realistic 8K photograph, indistinguishable from a real museum catalogue photo of a physical glass artwork, shot on a high-resolution medium-format camera. Ultra-sharp focus across the whole sculpture, extreme fine detail: the satin frosting of the glass surface, the depth of the ink swirls inside, the fine tendrils around each green bloom, the tiny bubbles, the polished steel collar of the port. Physically accurate glass, refraction and light. No CGI look, no plastic look, no illustration or 3D-render style, no over-smoothing, no blur. No text, no logos, no watermark, no people, no other objects.
+```
+
+## Router 5: Glass egg with a plume (dropped 2026-11-27: Product & UX uses Router 9)
+
+Same series as Router 4 (the owner's references are two pieces from one
+glass series), so the two routers read as a pair.
+
+### Reference analysis (owner's image)
+- Object: a hand-blown glass sculpture about 60 cm tall, shaped like a heavy
+  egg or pear: a rounded top, widest just below the middle, a full rounded,
+  slightly flattened base. No tail (unlike Router 4).
+- Glass: satin-frosted, translucent, a cool pale lavender-grey, glowing where
+  light passes through, a soft sheen along the left edge.
+- Inside: smoky veils of grey-violet ink filling the left half, with fine
+  organic details caught in them: small flower-like rosettes, branching
+  vein lines, soft curls. Sweeping diagonally from the top centre down to the
+  lower right, one bold plume of burnt-orange rust ink like a long feather,
+  with fine barbs along both sides, splitting into a second shorter branch
+  near the bottom.
+- Fittings: a small dark grey disc cap on the very top; two small clear glass
+  prongs near the base.
+- Mount: the same slim white rod and small square white wall plate on the
+  left as Router 4.
+- Setting: the same white gallery corner, seen from slightly below, soft
+  daylight. Mood: calm and organic, one clear bold line through a soft cloud.
+
+### Changes for the router
+- Background: seamless page off-white #F7F1ED; no corner.
+- Port: at the lowest point of the rounded base, a round polished-steel
+  collar facing the camera; green status LED in the glass just above it.
+- The plume in deep terracotta (#B0492A, the site's one other accent, used on
+  Who We Are) instead of the reference's brighter orange, so it sits in the
+  palette. The Product & UX link: one clear, designed line running through
+  the haze of complexity.
+- Same camera as Router 4 (front, slightly from below); 3:4 portrait.
+
+### Still
+```
+A hyper-realistic 8K photograph of one sculpture, seen from one angle only. This is not a character sheet or a collage: no multiple views, no close-up insets, no split panels, no second copy anywhere in the image. Use the reference image for the glass sculpture's design, colours and wall mount only: not the room corner, not the shadows of the corner. No text.
+
+THE SCULPTURE: a hand-blown glass sculpture about 60 centimetres tall, mounted on a plain wall, shaped like a heavy egg or pear: a rounded top, widest just below its middle, and a full, rounded, very slightly flattened base. The glass is satin-frosted and translucent, a cool pale lavender-grey, glowing softly where light passes through it, with a soft sheen along its left edge. Suspended inside the glass, as if frozen mid-swirl: smoky veils of grey-violet ink filling the left half, with fine organic details caught in them: small flower-like rosettes, thin branching vein lines and soft curls. Sweeping diagonally from the top centre down to the lower right, one bold plume of deep terracotta ink (#B0492A), shaped like a long feather, with fine barbs fanning along both sides of its shaft, splitting into a second, shorter branch near the bottom. A small dark grey disc cap sits on the very top of the glass; two small clear glass prongs sit near the base. Real, handmade glass: slight irregularities in thickness and colour.
+
+THE MOUNT: a slim matte white rod about 20 centimetres long runs from a small square matte white plate fixed flat on the wall, to the left of the glass, into the back of the glass, so the sculpture floats about 15 centimetres off the wall, casting a soft, faintly lavender-tinted shadow on it.
+
+CABLE PORT: at the lowest point of the rounded base sits exactly one round cable port about 4 centimetres across, with a raised polished-steel collar set into the glass and a dark open centre, facing straight forward toward the camera. Nothing is plugged into it. A tiny Confianca green (#53B154) status LED glows softly inside the glass just above the port.
+
+CAMERA AND FRAMING: a front view of the sculpture, the camera slightly below it and looking very slightly up, 50 mm lens, vertical lines kept straight. The whole sculpture, the rod and the wall plate are in frame, from the cap on top of the glass to the port at the base, filling about 85% of the frame height, centred, with an even margin of off-white around it. The port sits on the vertical centre line of the frame, about 80% of the way down. 3:4 portrait.
+
+LIGHT AND BACKGROUND: the background is one seamless flat warm off-white wall, exactly #F7F1ED, from edge to edge: no corner, no wall edge, no floor line, no horizon, no gradient, no vignette, no room. Soft, even, diffused gallery daylight from above and slightly left, like a white-cube museum, passing through the glass so it glows gently from within; soft realistic shading on the curves.
+
+STYLE: hyper-realistic 8K photograph, indistinguishable from a real museum catalogue photo of a physical glass artwork, shot on a high-resolution medium-format camera. Ultra-sharp focus across the whole sculpture, extreme fine detail: the satin frosting of the glass surface, the depth of the ink veils inside, the rosettes and veins, every barb of the terracotta plume, the polished steel collar of the port. Physically accurate glass, refraction and light. No CGI look, no plastic look, no illustration or 3D-render style, no over-smoothing, no blur. No text, no logos, no watermark, no people, no other objects.
+```
+
+## Router 6: Glass head with a core (AI Agents & Automation, prompt ready 2026-11-27)
+
+Owner: keep the exact style of Routers 4 and 5, change only the design. So
+the same wall-mounted glass series, mount, camera, light and background; the
+design comes from the owner's new reference.
+
+### Reference analysis (owner's image)
+- Two cast resin or glass pieces on a seamless white sweep. Used: the LEFT
+  piece only (one object per router). The right piece (a curved shell
+  fragment lying on its side) is left out.
+- Object: a hollow, faceless head shape, like the cast of a head seen from
+  the front with no features: a smooth dome, widest at the temples, tapering
+  to a short rounded neck stub at the bottom. About 35 to 40 cm tall.
+- Material: milky clear resin or glass, glossy, with soft distortions.
+- Inside: the upper half clear with white, frosty, feather-like crystal
+  textures spreading like frost on a window; the lower half pooled with deep
+  magenta-crimson pigment, fading to pink at its upper edge; at the bottom
+  centre, set in the neck, a small amber-tan object like a tiny shell or seed,
+  with a small dark hole just above it.
+- Light: soft even studio light, a faint shadow under the piece.
+- Mood: fragile, intimate, a mind with something small and warm at its core.
+
+### Changes for the router
+- Mount, camera, light and background as Routers 4 and 5: wall-mounted on the
+  slim white rod and square plate (rod into the back of the head), front view
+  slightly from below, seamless #F7F1ED, 3:4 portrait.
+- The magenta pigment becomes the brand greens (deep #012F22 rising to
+  #53B154); the frosty feathers and the amber core stay. The AI link: a head,
+  thinking, with a small warm core at its centre.
+- Port on the front of the neck stub, just below the amber core; green
+  status LED above it.
+
+### Still
+```
+A hyper-realistic 8K photograph of one sculpture, seen from one angle only. This is not a character sheet or a collage: no multiple views, no close-up insets, no split panels, no second copy anywhere in the image. Use the reference image for the LEFT head-shaped piece only: its shape, material and inner textures. Not the right-hand shell fragment, not the white studio sweep. No text.
+
+THE SCULPTURE: a hand-cast glass sculpture about 45 centimetres tall, mounted on a plain wall: a hollow, faceless human head, smooth and featureless like a cast of a head with no face, a rounded dome widest at the temples, tapering down to a short, rounded neck stub at the bottom. The glass is milky clear and glossy, with soft distortions and gentle reflections on its curves. Inside it: the upper half is clear, filled with white, frosty, feather-like crystal textures spreading outward like frost on a window; the lower half is pooled with deep forest-green pigment (#012F22) that brightens to green (#53B154) and fades into the clear glass at its upper edge, with soft feathered wisps where the two meet. At the bottom centre, set inside the neck, sits a small warm amber-tan object like a tiny polished shell or seed, about 5 centimetres tall, glowing faintly. Real, handmade glass: slight irregularities, tiny bubbles, uneven thickness.
+
+THE MOUNT: a slim matte white rod about 20 centimetres long runs from a small square matte white plate fixed flat on the wall, to the left of the head, into the back of the head, so the sculpture floats about 15 centimetres off the wall, casting a soft, faintly green-tinted shadow on it.
+
+CABLE PORT: on the front of the neck stub, just below the amber core, sits exactly one round cable port about 4 centimetres across, with a raised polished-steel collar set into the glass and a dark open centre, facing straight forward toward the camera. Nothing is plugged into it. A tiny Confianca green (#53B154) status LED glows softly inside the glass just above the port.
+
+CAMERA AND FRAMING: a front view of the sculpture, the camera slightly below it and looking very slightly up, 50 mm lens, vertical lines kept straight. The whole sculpture, the rod and the wall plate are in frame, from the top of the dome to the port on the neck, filling about 85% of the frame height, centred, with an even margin of off-white around it. The port sits on the vertical centre line of the frame, about 80% of the way down. 3:4 portrait.
+
+LIGHT AND BACKGROUND: the background is one seamless flat warm off-white wall, exactly #F7F1ED, from edge to edge: no corner, no wall edge, no floor line, no horizon, no gradient, no vignette, no room. Soft, even, diffused gallery daylight from above and slightly left, like a white-cube museum, passing through the glass so it glows gently from within; soft realistic shading on the curves.
+
+STYLE: hyper-realistic 8K photograph, indistinguishable from a real museum catalogue photo of a physical glass artwork, shot on a high-resolution medium-format camera. Ultra-sharp focus across the whole sculpture, extreme fine detail: the glossy surface, the frosty feather textures, the soft green pigment fading into clear glass, the amber core, the polished steel collar of the port. Physically accurate glass, refraction and light. No CGI look, no plastic look, no illustration or 3D-render style, no over-smoothing, no blur. No face, no text, no logos, no watermark, no people, no other objects.
+```
+
+## Router 7: Lying glass drop with lenses (3D & AI Visuals & Renders, prompt ready 2026-11-27)
+
+Owner: same style as Routers 4 to 6, only the design changes.
+
+### Reference analysis (owner's image)
+- Object: a cast glass or resin teardrop lying on its side, rounded end on
+  the left, tapering to a soft point on the right; a domed top with a gentle
+  ridge running along its spine; a flat underside. Wider than tall (about
+  2:1), roughly 50 cm long.
+- Material: milky translucent white-grey, glossy, glowing softly where light
+  passes through; the tip almost clear.
+- Inside: smoky grey-taupe ink clouds drifting through the lower body, soft
+  and blurred. Along the top ridge, a row of round rings set into the glass,
+  two clear and a third fading, each a teal-blue ring around a pale blush-pink
+  centre; a faint green tint near the tip.
+- Setting: a seamless white studio sweep, soft even light, a faint shadow.
+- Mood: quiet, polished, like a pebble or seed with eyes along its back.
+
+### Changes for the router
+- Same series treatment: wall-mounted on the slim white rod and square plate
+  (rod into the back of the drop, plate on the left), lying horizontally
+  across the wall, tip to the right; seamless #F7F1ED; front view slightly
+  from below. 4:3 landscape because the drop is wide.
+- The rings in green (#53B154 to deep #012F22) with pale blush centres kept
+  faint; three of them along the ridge. The 3D link: they read as lenses or
+  camera apertures, viewpoints along the object.
+- Port on the front of the body, bottom centre; green status LED above it.
+
+### Still
+```
+A hyper-realistic 8K photograph of one sculpture, seen from one angle only. This is not a character sheet or a collage: no multiple views, no close-up insets, no split panels, no second copy anywhere in the image. Use the reference image for the glass sculpture's shape, material and inner details only: not the studio sweep. No text.
+
+THE SCULPTURE: a cast glass sculpture about 50 centimetres long, mounted on a plain wall, shaped like a teardrop lying on its side: a full rounded end on the left tapering to a soft point on the right, a domed top with a gentle ridge running along its spine, and a flatter underside. It is about twice as long as it is tall. The glass is milky translucent white-grey and glossy, glowing softly where light passes through it, becoming almost clear toward the tip. Inside, smoky grey-taupe ink clouds drift through the lower body, soft and blurred. Along the top ridge, set into the glass, a row of exactly three round rings evenly spaced from the middle toward the tip, each a ring of green that is deep forest green (#012F22) at its outer edge and bright green (#53B154) at its inner edge, around a pale, faintly blush-pink clear centre, like small lenses; the third ring, nearest the tip, a little fainter. A faint green tint in the glass near the tip. Real, handmade glass: slight irregularities, tiny bubbles, uneven thickness.
+
+THE MOUNT: a slim matte white rod about 20 centimetres long runs from a small square matte white plate fixed flat on the wall, to the left of the glass, into the back of the glass, so the sculpture floats about 15 centimetres off the wall, lying horizontally, casting a soft, faint shadow on it.
+
+CABLE PORT: on the front of the body, at the bottom centre just above its underside, sits exactly one round cable port about 4 centimetres across, with a raised polished-steel collar set into the glass and a dark open centre, facing straight forward toward the camera. Nothing is plugged into it. A tiny Confianca green (#53B154) status LED glows softly inside the glass just above the port.
+
+CAMERA AND FRAMING: a front view of the sculpture, the camera slightly below it and looking very slightly up, 50 mm lens, vertical lines kept straight. The whole sculpture, the rod and the wall plate are in frame, filling about 80% of the frame width, centred, with an even margin of off-white around it. The port sits on the vertical centre line of the frame, about 70% of the way down. 4:3 landscape.
+
+LIGHT AND BACKGROUND: the background is one seamless flat warm off-white wall, exactly #F7F1ED, from edge to edge: no corner, no wall edge, no floor line, no horizon, no gradient, no vignette, no room. Soft, even, diffused gallery daylight from above and slightly left, like a white-cube museum, passing through the glass so it glows gently from within; soft realistic shading on the curves.
+
+STYLE: hyper-realistic 8K photograph, indistinguishable from a real museum catalogue photo of a physical glass artwork, shot on a high-resolution medium-format camera. Ultra-sharp focus across the whole sculpture, extreme fine detail: the glossy milky surface, the smoky ink clouds inside, the green lens rings and their blush centres, the ridge along the spine, the polished steel collar of the port. Physically accurate glass, refraction and light. No CGI look, no plastic look, no illustration or 3D-render style, no over-smoothing, no blur. No text, no logos, no watermark, no people, no other objects.
+```
+
+## Router 8: Molten glass face (Quality & Delivery, prompt ready 2026-11-27)
+
+Owner: same style as Routers 4 to 7, only the design changes.
+
+### Reference analysis (owner's image)
+- Object: a wall-mounted cast glass sculpture about 55 cm tall, half smooth
+  and half molten. The upper right is a smooth, glossy dome like the back of a
+  skull. Toward the left and down the front, the surface breaks up into
+  melted, rippling folds, drips, pits and bubbles, as if the glass were still
+  flowing. In the lower right a human face emerges in profile, facing right:
+  brow, closed eye, nose, lips and chin, softly modelled. Two curled glass
+  hooks like small horns or tendrils: one reaching out at the upper left, one
+  curling under at the bottom.
+- Glass: clear and pale lavender-violet, glossy, with deep crimson-red and
+  red-orange swirled through it in thick veins and pools, and darker purple
+  where the colours overlap. Strong highlights on the smooth dome.
+- Mount: a small square white wall plate behind it on the left.
+- Setting: the same white gallery corner, seen from below, soft light.
+- Mood: raw material turning into a finished form; intense and alive.
+
+### Changes for the router
+- Same series treatment: slim white rod and square wall plate on the left,
+  seamless #F7F1ED, front view slightly from below, 3:4 portrait.
+- The red becomes deep terracotta and oxblood (#B0492A, darkening to a deep
+  red-brown), the lavender kept; no other colours added.
+- The Quality link: rough molten glass on one side, a smooth polished dome on
+  the other, a calm face between them: raw work refined into a finished,
+  checked result.
+- Port: the lower curled hook ends in the port, facing the camera; green
+  status LED above it.
+
+### Still
+```
+A hyper-realistic 8K photograph of one sculpture, seen from one angle only. This is not a character sheet or a collage: no multiple views, no close-up insets, no split panels, no second copy anywhere in the image. Use the reference image for the glass sculpture's design, form and colours only: not the room corner. No text.
+
+THE SCULPTURE: a cast glass sculpture about 55 centimetres tall, mounted on a plain wall, half smooth and half molten. Its upper right is a smooth, glossy, rounded dome like the back of a skull, with strong bright highlights. Toward the left and down the front, the surface breaks up into melted, rippling folds, drips, pits and trapped bubbles, as if the glass were still flowing. In the lower right, a human face emerges in profile, facing right, softly modelled in the glass: a calm brow, a closed eye, nose, lips and chin. Two curled glass hooks like small horns or tendrils: one reaching out at the upper left, and one curling under at the bottom. The glass is clear and pale lavender-violet, with thick veins and pools of deep terracotta (#B0492A) darkening to a deep red-brown oxblood swirled through it, and darker plum where the colours overlap. Real, handmade glass: slight irregularities, tiny bubbles, uneven thickness.
+
+THE MOUNT: a slim matte white rod about 20 centimetres long runs from a small square matte white plate fixed flat on the wall, to the left of the glass, into the back of the glass, so the sculpture floats about 15 centimetres off the wall, casting a soft, faintly tinted shadow on it.
+
+CABLE PORT: the lower curled hook does not end in a point; it curls forward and ends in exactly one round cable port about 4 centimetres across, with a raised polished-steel collar set into the glass and a dark open centre, facing straight forward toward the camera. Nothing is plugged into it. A tiny Confianca green (#53B154) status LED glows softly inside the glass just above the port.
+
+CAMERA AND FRAMING: a front view of the sculpture, the camera slightly below it and looking very slightly up, 50 mm lens, vertical lines kept straight. The whole sculpture, both hooks, the rod and the wall plate are in frame, from the top of the dome to the port at the bottom, filling about 85% of the frame height, centred, with an even margin of off-white around it. The port sits on the vertical centre line of the frame, about 80% of the way down. 3:4 portrait.
+
+LIGHT AND BACKGROUND: the background is one seamless flat warm off-white wall, exactly #F7F1ED, from edge to edge: no corner, no wall edge, no floor line, no horizon, no gradient, no vignette, no room. Soft, even, diffused gallery daylight from above and slightly left, like a white-cube museum, passing through the glass so it glows gently from within; soft realistic shading on the curves.
+
+STYLE: hyper-realistic 8K photograph, indistinguishable from a real museum catalogue photo of a physical glass artwork, shot on a high-resolution medium-format camera. Ultra-sharp focus across the whole sculpture, extreme fine detail: the polished dome, the molten folds, drips and bubbles, the softly modelled face, the terracotta and oxblood veins, the polished steel collar of the port. Physically accurate glass, refraction and light. No CGI look, no plastic look, no illustration or 3D-render style, no over-smoothing, no blur. No text, no logos, no watermark, no people, no other objects.
+```
+
+## Router 9: Clear pod with a specimen lens (Product & UX, prompt ready 2026-11-27)
+
+Owner: one more design in the exact same style. It replaces Router 5 (glass
+egg with a plume) as the Product & UX router. The Product & UX link: a
+specimen under a lens, studied closely, the way UX research looks at how
+people really use a product.
+
+### Reference analysis (owner's image)
+- Object: a wall-mounted pod about 70 cm tall: a big oval dome of clear,
+  thin, rippled glass or resin skin, its surface wrinkled like water or
+  stretched film, catching bright highlights and throwing faint caustic
+  ripples onto the wall.
+- Inside it, set vertically: a tall pointed-oval lens (like a leaf or a
+  vesica shape) of polished, icy, crackled clear glass with a thin silver
+  rim. Suspended in the lens: rounded peach and sand-coloured blobs, each
+  splattered with fine black spiky ink like spores or ash bursts, four or
+  five of them from top to bottom; behind the lens, a softly glowing coral-
+  red sphere.
+- Fixings: thin tension wires to the wall on the left with small dark
+  fittings; a vertical row of tiny warm pinpoint lights on the wall at the
+  far left.
+- Camera: seen from above left at an angle, bright soft daylight.
+- Mood: a specimen under glass, biological, luminous, delicate.
+
+### Changes for the router
+- Same series treatment: slim white rod and square wall plate on the left
+  (instead of the tension wires), no light string on the wall, seamless
+  #F7F1ED, front view slightly from below, 3:4 portrait.
+- The coral-red sphere becomes a softly glowing green core (#53B154 into
+  deep #012F22); the peach blobs and black spatters kept.
+- Port: the lower point of the lens ends in the port, facing the camera;
+  green status LED above it.
+
+### Still
+```
+A hyper-realistic 8K photograph of one sculpture, seen from one angle only. This is not a character sheet or a collage: no multiple views, no close-up insets, no split panels, no second copy anywhere in the image. Use the reference image for the sculpture's design, materials and inner details only: not the room, not the wall lights, not the tension wires. No text.
+
+THE SCULPTURE: a sculpture about 70 centimetres tall, mounted on a plain wall: a large oval dome of clear, thin, rippled glass, its surface wrinkled like moving water or stretched film, catching bright highlights along its folds and throwing faint, soft caustic ripples of light onto the wall around it. Set vertically inside the dome, at its centre, is a tall pointed-oval lens shaped like a leaf, about 50 centimetres tall, made of polished, icy, finely crackled clear glass with a thin bright silver rim. Suspended inside the lens, from top to bottom, are five rounded blobs in soft peach and sand tones, each splattered with fine black spiky ink like a burst of spores or ash, the largest near the top and the bottom. Behind the lens, inside the dome, sits a softly glowing sphere about 20 centimetres across, deep forest green (#012F22) at its edge brightening to green (#53B154) at its centre, its light passing through the crackled glass. Real, handmade glass: slight irregularities, tiny bubbles, uneven thickness.
+
+THE MOUNT: a slim matte white rod about 20 centimetres long runs from a small square matte white plate fixed flat on the wall, to the left of the dome, into the back of the dome, so the sculpture floats about 15 centimetres off the wall, casting a soft, faint shadow on it.
+
+CABLE PORT: the lower point of the leaf-shaped lens ends in exactly one round cable port about 4 centimetres across, with a raised polished-steel collar and a dark open centre, set through the front of the dome and facing straight forward toward the camera. Nothing is plugged into it. A tiny Confianca green (#53B154) status LED glows softly inside the glass just above the port.
+
+CAMERA AND FRAMING: a front view of the sculpture, the camera slightly below it and looking very slightly up, 50 mm lens, vertical lines kept straight. The whole sculpture, the rod and the wall plate are in frame, from the top of the dome to its bottom edge, filling about 85% of the frame height, centred, with an even margin of off-white around it. The port sits on the vertical centre line of the frame, about 80% of the way down. 3:4 portrait.
+
+LIGHT AND BACKGROUND: the background is one seamless flat warm off-white wall, exactly #F7F1ED, from edge to edge: no corner, no wall edge, no floor line, no horizon, no gradient, no vignette, no room, no lights on the wall. Soft, even, diffused gallery daylight from above and slightly left, like a white-cube museum, passing through the glass so it glows gently from within; soft realistic shading on the curves.
+
+STYLE: hyper-realistic 8K photograph, indistinguishable from a real museum catalogue photo of a physical glass artwork, shot on a high-resolution medium-format camera. Ultra-sharp focus across the whole sculpture, extreme fine detail: the rippled skin of the dome, the crackle in the lens, the black spatters on the peach blobs, the glow of the green sphere, the silver rim, the polished steel collar of the port. Physically accurate glass, refraction and light. No CGI look, no plastic look, no illustration or 3D-render style, no over-smoothing, no blur. No text, no logos, no watermark, no people, no other objects.
+```
+
 ## Direction 6: Green server cabinet (prompts ready 2026-09-26)
 
 From two user references: a freestanding server cabinet built as a tinted

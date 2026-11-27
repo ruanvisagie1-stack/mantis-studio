@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { ROUTER_STICKY_TOP, ROUTERS, type RouterId } from "@/lib/cables/routers";
 import { presetFor, slugPattern } from "@/lib/cables/presets";
 import { PALETTE } from "@/lib/palette";
+import { useRouterLife } from "./use-router-life";
+import { PULSE_LENGTH, PULSE_START_S } from "@/lib/cables/pulse";
 
 // One router machine on the page: its seamless loop plays while it is on
 // screen, and a page cable starts at its port (presets.ts `start`).
@@ -43,6 +45,11 @@ const BOOT_LENGTH = 22;
 const PLUG_FACE = 78;
 const PLUG_CORE = 32;
 const FALLBACK_COLOR = PALETTE.brand;
+/** Coded status LED, as a share of the frame width, and its idle blink. */
+const LED_SIZE = 1.6;
+const BLINK_BASE_S = 4.2;
+/** Port glow on a signal, as a multiple of the opening width. */
+const PORT_GLOW = 2.6;
 
 type RouterMachineProps = {
   id: RouterId;
@@ -68,6 +75,9 @@ export function RouterMachine({ id, className = "", sticky = false }: RouterMach
   const spec = index >= 0 ? preset?.cables[index] : undefined;
   const color = spec?.kind === "wire" ? PALETTE.nearBlack : (spec?.color ?? FALLBACK_COLOR);
   const slugs = slugPattern(preset?.seed ?? 0, Math.max(index, 0));
+  // Glass stills (they have a coded LED) tilt and signal; video routers
+  // already move.
+  useRouterLife(frameRef, router);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -127,32 +137,42 @@ export function RouterMachine({ id, className = "", sticky = false }: RouterMach
           className="relative isolate w-full"
           style={{ aspectRatio: router.aspect }}
         >
-          {router.video ? (
-            <video
-              ref={videoRef}
-              src={router.video}
-              poster={router.poster}
-              muted
-              loop
-              playsInline
-              preload="none"
-              aria-hidden
-              className="absolute inset-0 h-full w-full object-cover"
-              style={FEATHER}
-            />
-          ) : (
-            // A still-only router (its clip is pending): same framing,
-            // grading and feathering as a clip's poster.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={router.poster}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 h-full w-full object-cover"
-              style={FEATHER}
-            />
-          )}
+          {/* The body tilts about the port, so the plug and the tail
+              (outside it) stay seated whatever the angle. */}
+          <div
+            aria-hidden
+            className="absolute inset-0 transition-transform duration-300 ease-out [transform:perspective(900px)_rotateX(var(--tilt-x,0deg))_rotateY(var(--tilt-y,0deg))]"
+            style={{ transformOrigin: `${router.port.x}% ${router.port.y}%` }}
+          >
+            {router.video ? (
+              <video
+                ref={videoRef}
+                src={router.video}
+                poster={router.poster}
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-hidden
+                className="absolute inset-0 h-full w-full object-cover"
+                style={FEATHER}
+              />
+            ) : (
+              // A still-only router (its clip is pending): same framing,
+              // grading and feathering as a clip's poster.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={router.poster}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover"
+                style={FEATHER}
+              />
+            )}
+            {router.led && <RouterLed id={router.id} led={router.led} />}
+          </div>
+          {router.led && <PortGlow router={router} />}
           <RouterTail router={router} color={color} slugs={slugs} />
         </div>
       </div>
@@ -194,6 +214,23 @@ function RouterTail({ router, color, slugs }: RouterTailProps) {
           <line x1="50%" y1="0" x2="50%" y2="100%" stroke={PALETTE.offWhite} strokeOpacity={0.8} strokeWidth={4} />
           <line x1="50%" y1="0" x2="50%" y2="100%" stroke={color} strokeOpacity={0.3} strokeWidth={1.6} />
           <line x1="50%" y1="0" x2="50%" y2="100%" stroke={color} strokeWidth={1.6} className="cable-flow" style={flow} />
+          {/* A signal's pulse of light leaving the port (globals.css). */}
+          <line
+            x1="50%"
+            y1="0"
+            x2="50%"
+            y2="100%"
+            stroke={color}
+            strokeWidth={2.6}
+            className="router-tail-pulse"
+            style={
+              {
+                strokeDasharray: `${PULSE_LENGTH} 100000`,
+                ["--pulse-len" as string]: `${PULSE_LENGTH}px`,
+                ["--pulse-start" as string]: `${PULSE_START_S}s`,
+              } as CSSProperties
+            }
+          />
         </g>
       </svg>
       {/* Graphite boot: the tube leaves the plug through a short tapered
@@ -216,5 +253,29 @@ function RouterTail({ router, color, slugs }: RouterTailProps) {
         <span className="rounded-full" style={{ width: `${PLUG_CORE}%`, height: `${PLUG_CORE}%`, background: color }} />
       </span>
     </>
+  );
+}
+
+/** The coded status LED over the still's own LED: an idle irregular blink,
+ *  and three flashes on a signal (globals.css). Each router blinks at its
+ *  own pace so two never pulse in step. */
+function RouterLed({ id, led }: { id: RouterId; led: { x: number; y: number } }) {
+  const pace = BLINK_BASE_S + (Number(id.split("-")[1]) % 5) * 0.37;
+  return (
+    <span
+      className="router-led pointer-events-none absolute aspect-square rounded-full bg-[#b8ffc8] mix-blend-screen shadow-[0_0_6px_2px_rgb(83_177_84/0.9),0_0_16px_6px_rgb(83_177_84/0.45)]"
+      style={{ left: `${led.x}%`, top: `${led.y}%`, width: `${LED_SIZE}%`, ["--blink" as string]: `${pace.toFixed(2)}s` }}
+    />
+  );
+}
+
+/** Green light spilling from the port while a signal leaves through it. */
+function PortGlow({ router }: { router: (typeof ROUTERS)[RouterId] }) {
+  return (
+    <span
+      aria-hidden
+      className="router-port-glow pointer-events-none absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full mix-blend-screen [background:radial-gradient(circle,rgb(83_177_84/0.85),rgb(83_177_84/0.35)_40%,transparent_70%)]"
+      style={{ left: `${router.port.x}%`, top: `${router.port.y}%`, width: `${router.opening.width * PORT_GLOW}%` }}
+    />
   );
 }

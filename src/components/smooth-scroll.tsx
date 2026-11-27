@@ -1,7 +1,8 @@
 "use client";
 
 import { ReactLenis, useLenis } from "lenis/react";
-import { useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 // Drives Lenis from GSAP's own ticker (instead of Lenis's internal rAF loop)
@@ -50,6 +51,33 @@ function GsapLenisSync() {
   return null;
 }
 
+// Lenis lives in the root layout, so it survives client-side navigation and
+// keeps easing toward its old target (or a click made mid-glide) on the new
+// page. Jump to the top on every page change, unless the link has a #hash
+// or it was Back/Forward (the browser restores that position itself).
+function ScrollToTopOnNavigate() {
+  const lenis = useLenis();
+  const pathname = usePathname();
+  const historyMove = useRef(false);
+
+  useEffect(() => {
+    const onPop = () => {
+      historyMove.current = true;
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  useEffect(() => {
+    const fromHistory = historyMove.current;
+    historyMove.current = false;
+    if (!lenis || fromHistory || window.location.hash) return;
+    lenis.scrollTo(0, { immediate: true, force: true });
+  }, [lenis, pathname]);
+
+  return null;
+}
+
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const subscribeReducedMotion = (onChange: () => void) => {
   const query = window.matchMedia(REDUCED_MOTION);
@@ -69,6 +97,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   return (
     <ReactLenis root options={{ autoRaf: false }}>
       <GsapLenisSync />
+      <ScrollToTopOnNavigate />
       {children}
     </ReactLenis>
   );

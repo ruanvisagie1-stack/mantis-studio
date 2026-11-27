@@ -69,7 +69,7 @@ export function AboutTeaser() {
     <section className={`${closingSectionClass} relative`}>
       <RoleLightbox roles={ROLES} current={current} flicker={flicker} onNext={() => show(next)} label={faceLabel} />
 
-      <div className="mx-auto flex max-w-3xl flex-col gap-10 px-6 py-16 sm:px-10 xl:static xl:max-w-none xl:p-0">
+      <div className="mx-auto flex max-w-3xl flex-col gap-10 px-gutter py-16 xl:static xl:max-w-none xl:p-0">
         {/* The quote, on the dark wall left of the pillar. */}
         <div className="flex flex-col items-start gap-8 xl:absolute xl:left-[7%] xl:top-[14%] xl:w-[30%]">
           <ScrambleInText as="h2" text="Who We Are" className={sectionKickerDarkClass} />
@@ -85,7 +85,8 @@ export function AboutTeaser() {
           <p className="font-mono text-xs uppercase tracking-[0.15em] text-background/60">
             Or pick a role
           </p>
-          <div className="flex flex-wrap gap-x-3 gap-y-4">
+          {/* gap-y-5 keeps the pills' 44px tap areas (tap-target) from overlapping. */}
+          <div className="flex flex-wrap gap-x-3 gap-y-5">
             {positioningTags.map((tag, i) => {
               const on = current === i + 1;
               return (

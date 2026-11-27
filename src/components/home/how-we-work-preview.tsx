@@ -2,10 +2,12 @@ import { Reveal } from "@/components/reveal";
 import { HowWeWork } from "@/components/home/how-we-work";
 import { processSteps } from "@/lib/content";
 import { sectionKickerClass } from "@/lib/kicker";
+import { AnswerBlock } from "@/components/answer-block";
+import { timeAnswer } from "@/lib/answers";
 
 export function HowWeWorkPreview() {
   return (
-    <section className="bg-background px-6 py-24 sm:px-10 sm:py-32">
+    <section className="bg-background px-gutter py-24 sm:py-32">
       <div className="mx-auto flex max-w-6xl flex-col gap-16">
         {/* A lead line one step under the page's 24-30px statements (The
             Approach, Who We Are), so the four step cards stay the focus;
@@ -21,6 +23,11 @@ export function HowWeWorkPreview() {
         </Reveal>
 
         <HowWeWork steps={processSteps} />
+
+        {/* The timeline answer customers ask Google (lib/answers.ts, C4). */}
+        <Reveal className="max-w-3xl">
+          <AnswerBlock answer={timeAnswer} />
+        </Reveal>
       </div>
     </section>
   );

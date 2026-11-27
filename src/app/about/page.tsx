@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { PALETTE } from "@/lib/palette";
 import { Reveal } from "@/components/reveal";
 import { ScrollRevealText } from "@/components/scroll-reveal-text";
 import { ValuesList } from "@/components/about/values-list";
@@ -9,9 +10,13 @@ import { LiquidImage } from "@/components/liquid-image";
 import { PORTFOLIOS } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "Who We Are | Mantis Studio",
   description: "Ruan Visagie: from ISO audited fabrication floors to independent UX consulting.",
 };
+
+// The page opens on a black hero, so the mobile status bar matches it.
+export const viewport: Viewport = { themeColor: PALETTE.black };
 
 // Three values, each a literal read of a piece of copy already established
 // elsewhere on the site — not concepts borrowed from anywhere else — so the
@@ -78,7 +83,7 @@ export default function AboutPage() {
           copy. On phones the router follows the bio, so its cable drops
           straight on toward Our Values. The router is kept out of the
           Reveal: a transformed ancestor would move it under its cable. */}
-      <section className="bg-background px-6 pb-24 sm:px-10 sm:pb-32">
+      <section className="bg-background px-gutter pb-24 sm:pb-32">
         <div className="mx-auto grid max-w-6xl items-center gap-12 pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           <Reveal className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
             {/* The page's h1, styled as the shared boxed section label. */}
@@ -102,7 +107,7 @@ export default function AboutPage() {
 
       {/* Off-white like the page's other light sections (bg-background),
           between the bio above and the black Toolkit & Roles below. */}
-      <section className="relative overflow-hidden bg-background px-6 py-24 text-foreground sm:px-10 sm:py-32">
+      <section className="relative overflow-hidden bg-background px-gutter py-24 text-foreground sm:py-32">
         <Reveal className="relative mx-auto max-w-5xl text-center">
           <h2 className="font-display font-normal text-4xl tracking-[-0.03em] sm:text-5xl">Our Values</h2>
           <ValuesList values={values} />
@@ -120,10 +125,10 @@ export default function AboutPage() {
       <section className={`${closingSectionClass} relative`}>
         <h2 className="sr-only">Toolkit &amp; Roles</h2>
         <ToolkitLightbox />
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 mx-auto max-w-5xl px-6 pt-8 sm:px-10 sm:pt-12">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 mx-auto max-w-5xl px-gutter pt-8 sm:pt-12">
           <span className={sectionKickerDarkClass}>Toolkit &amp; Roles</span>
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-5xl justify-end px-6 pb-5 sm:px-10 sm:pb-7">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-5xl justify-end px-gutter pb-5 sm:pb-7">
           <a
             href={PORTFOLIOS[1].href}
             target="_blank"

@@ -29,14 +29,38 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  // If the site is added to the iOS home screen, this makes it launch as
+  // its own standalone app instead of a bookmarked Safari tab. "black-
+  // translucent" draws the page under the status bar (matching
+  // viewport-fit=cover below) rather than pushing content down behind an
+  // opaque bar, so the fixed nav's own top padding (env(safe-area-inset-top),
+  // .site-nav-frame in globals.css) is what clears the status bar.
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Mantis Studio",
+  },
+  other: {
+    // Next's `appleWebApp.capable` (this version) only emits the standard
+    // mobile-web-app-capable tag below; iOS versions before 17.4 need the
+    // apple- prefixed one too, so it's added by hand.
+    "apple-mobile-web-app-capable": "yes",
+  },
 };
 
-// Browser chrome: the mobile address bar / status bar takes the site's
-// off-white (the body colour), and the page declares itself light, so an
-// OS dark mode doesn't restyle form controls or scrollbars on it.
+// Browser chrome: the mobile status bar takes the colour at the very top
+// of the page, which is the Mist hero band on Home and Privacy (Services
+// and Who We Are open on black and override this in their own viewport
+// export). The site is light-only, so one value serves both OS schemes,
+// and colorScheme stops an OS dark mode restyling controls/scrollbars.
+// viewportFit "cover" paints the page under the notch / Dynamic Island and
+// home indicator instead of letterboxing it in the body colour. Content is
+// padded back out with env(safe-area-inset-*): px-gutter on every section,
+// .site-nav-frame on the fixed nav, the footer's bottom (globals.css).
 export const viewport: Viewport = {
-  themeColor: PALETTE.offWhite,
+  themeColor: PALETTE.mist,
   colorScheme: "light",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

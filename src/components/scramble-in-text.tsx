@@ -72,7 +72,11 @@ export function ScrambleInText({
   // JSX (not createElement) so the ref is passed as a prop, which the
   // react-hooks/refs lint rule accepts; same element, same output.
   return (
-    <Tag ref={containerRef} className={className} aria-label={text}>
+    <Tag ref={containerRef} className={className}>
+      {/* The whole sentence as plain text, for screen readers and search
+          crawlers that read the letter spans as "F e w e r" (search report,
+          2026-11-27). aria-label is not read on a <p>, so it was dropped. */}
+      <span className="sr-only">{text}</span>
       {words.map((word, wordIndex) => (
         <Fragment key={wordIndex}>
           {/* See scroll-reveal-text.tsx: adjacent inline-block spans are still
