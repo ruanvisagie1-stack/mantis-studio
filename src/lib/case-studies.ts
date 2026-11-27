@@ -174,12 +174,12 @@ export const CASE_STUDIES: CaseStudy[] = [
         kicker: "Spotlight",
         title: "User management, up close.",
         text: "The screen admins use most, rebuilt so every core task takes two clicks.",
-        shot: shot(CRM, "spotlight", 1599, 1022, "The User Management screen: sidebar, search and filters, and a table of employees with status chips and row actions."),
+        shot: shot(CRM, "spotlight", 1563, 975, "The User Management screen: sidebar, search and filters, and a table of employees with status chips and row actions."),
         notes: [
-          { title: "Sidebar-first navigation", text: "Every section is one click from anywhere: the core of the 7 → 2 clicks result.", x: 17.5, y: 16.8 },
-          { title: "Find before you scroll", text: "Search and filters sit above the table, scoped to the list you’re in.", x: 41, y: 18 },
-          { title: "Status you can scan", text: "Status chips carry text labels, so meaning never relies on colour alone.", x: 58.5, y: 27 },
-          { title: "Actions where the data is", text: "View, edit and delete live on each row instead of in separate admin screens.", x: 78, y: 27 },
+          { title: "Sidebar-first navigation", text: "Every section is one click from anywhere: the core of the 7 → 2 clicks result.", x: 16.8, y: 17.4 },
+          { title: "Find before you scroll", text: "Search and filters sit above the table, scoped to the list you’re in.", x: 40.8, y: 18.7 },
+          { title: "Status you can scan", text: "Status chips carry text labels, so meaning never relies on colour alone.", x: 58.7, y: 28.1 },
+          { title: "Actions where the data is", text: "View, edit and delete live on each row instead of in separate admin screens.", x: 78.6, y: 28.1 },
         ],
       },
       {
