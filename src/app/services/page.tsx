@@ -41,8 +41,8 @@ export default function ServicesPage() {
         {/* Greyscale until the pointer paints the colour back in
             (components/liquid-image.tsx). */}
         <LiquidImage
-          src="/services/hero-1440.jpg"
-          srcSet="/services/hero-900.jpg 900w, /services/hero-1440.jpg 1440w, /services/hero-2560.jpg 2560w"
+          src="/services/hero-1440.webp"
+          srcSet="/services/hero-900.webp 900w, /services/hero-1440.webp 1440w, /services/hero-2560.webp 2560w"
           // Reason: from lg, when the band is narrower than 21:9 the image
           // is scaled to its height, so it renders wider than the
           // viewport: ~177vh (75vh x 2.36) rather than 100vw.

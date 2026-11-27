@@ -31,7 +31,8 @@ export type ServiceDetail = {
   gallery?: { title: string; items: GalleryItem[] };
   /** Optional link after the sections, e.g. a portfolio PDF. */
   link?: { href: string; label: string; external?: boolean };
-  /** Optional 21:9 hero still: `base` + "-900/-1440/-2560.jpg". */
+  /** Optional 21:9 hero still: `base` + "-900/-1440/-2560.webp" (the .jpg
+   *  sources sit beside them; WebP is about a third of the size). */
   hero?: { base: string; alt: string };
   /** Optional router machine in the title band, where the page cable
    *  starts (presets.ts). `side` is its side from lg; `className` sizes
@@ -53,8 +54,8 @@ function ServiceHero({ base, alt }: { base: string; alt: string }) {
     <section className="relative overflow-hidden bg-black pt-[90px] lg:min-h-[75svh] lg:pt-0">
       {/* Greyscale until the pointer paints the colour back in. */}
       <LiquidImage
-        src={`${base}-1440.jpg`}
-        srcSet={`${base}-900.jpg 900w, ${base}-1440.jpg 1440w, ${base}-2560.jpg 2560w`}
+        src={`${base}-1440.webp`}
+        srcSet={`${base}-900.webp 900w, ${base}-1440.webp 1440w, ${base}-2560.webp 2560w`}
         // Reason: from lg the band is scaled to its height when narrower
         // than 21:9, so it renders ~177vh wide (75vh x 2.36), as on Services.
         sizes="(min-width: 1024px) and (max-aspect-ratio: 2357/1000) 177vh, 100vw"

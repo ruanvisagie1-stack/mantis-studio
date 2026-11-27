@@ -64,8 +64,8 @@ export default function AboutPage() {
         {/* Greyscale until the pointer paints the colour back in
             (components/liquid-image.tsx). */}
         <LiquidImage
-          src="/about/hero-1440.jpg"
-          srcSet="/about/hero-900.jpg 900w, /about/hero-1440.jpg 1440w, /about/hero-2560.jpg 2560w"
+          src="/about/hero-1440.webp"
+          srcSet="/about/hero-900.webp 900w, /about/hero-1440.webp 1440w, /about/hero-2560.webp 2560w"
           // Reason: same as Services: from lg, when the band is narrower
           // than 21:9 the image is scaled to its height (~177vh wide).
           sizes="(min-width: 1024px) and (max-aspect-ratio: 2357/1000) 177vh, 100vw"
