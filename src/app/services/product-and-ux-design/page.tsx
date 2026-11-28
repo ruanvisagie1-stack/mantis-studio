@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ServiceDetailPage } from "@/components/services/service-detail";
-import { quoteSection, whereSection } from "@/lib/answers";
 import { PORTFOLIOS } from "@/lib/content";
 import { WebPageJsonLd } from "@/components/web-page-json-ld";
 
@@ -41,8 +40,6 @@ export default function ProductAndUxDesignPage() {
                 "Product design looks at the whole product: who uses it, what they need to get done and how each flow gets them there. UX and UI design shape the screens themselves: layout, hierarchy, interaction, and the component system that keeps every screen consistent.",
               ],
             },
-            whereSection,
-            quoteSection,
           ],
           work: { title: "Five projects. One way of working." },
           link: {

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ServiceDetailPage } from "@/components/services/service-detail";
-import { quoteSection } from "@/lib/answers";
 import { WebPageJsonLd } from "@/components/web-page-json-ld";
 import { AlsoAvailableCards } from "@/components/services/also-available-cards";
 
@@ -94,7 +93,6 @@ export default function QualityAndDeliveryPage() {
                 "That background is also why every Mantis Studio design project is checked against its brief before it is called finished: nothing ships until it holds up.",
               ],
             },
-            quoteSection,
           ],
         }}
       />

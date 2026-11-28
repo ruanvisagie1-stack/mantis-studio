@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ServiceDetailPage } from "@/components/services/service-detail";
 import { AgentFlow } from "@/components/services/agent-flow";
-import { quoteSection, whereSection } from "@/lib/answers";
 import { WebPageJsonLd } from "@/components/web-page-json-ld";
 
 // AI agents and automation (owner's brief, 2026-11-27): only what the
@@ -62,8 +61,6 @@ export default function AiAgentsAndAutomationPage() {
                 "This is what the industry calls agentic experience design: deciding what the AI does on its own, what it checks with a person first, and making sure customers can always tell which one they are talking to.",
               ],
             },
-            whereSection,
-            quoteSection,
           ],
           steps: {
             title: "How a project runs",
