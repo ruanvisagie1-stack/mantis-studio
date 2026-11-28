@@ -8,7 +8,6 @@ import { ROUTER_STICKY_TOP } from "@/lib/cables/routers";
 import {
   SERVICE_ACCENT,
   SERVICE_DISC,
-  SERVICE_DISC_INK,
 } from "@/lib/service-accents";
 import { ServiceCard, serviceIcons } from "@/components/service-card";
 
@@ -344,8 +343,6 @@ export function ExplodedStack({ services }: ExplodedStackProps) {
                         title={service.title}
                         description={service.description}
                         icon={serviceIcons[i]}
-                        disc={SERVICE_DISC}
-                        ink={SERVICE_DISC_INK}
                         compact={!isWide}
                       />
                     </span>

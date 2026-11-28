@@ -112,7 +112,7 @@ export function SiteFooter() {
               <p className={LABEL}>Studio</p>
               <nav aria-label="Footer" className={LINKS}>
                 <FooterLink href={WEB_DESIGN_HREF} className={LINK_HIT}>Web Design</FooterLink>
-                <FooterLink href="/services" className={LINK_HIT}>Services</FooterLink>
+                <FooterLink href="/#services" className={LINK_HIT}>Services</FooterLink>
                 <FooterLink href="/about" className={LINK_HIT}>Who We Are</FooterLink>
                 {PORTFOLIOS.map((portfolio) => (
                   <FooterLink key={portfolio.href} href={portfolio.href} external className={LINK_HIT}>

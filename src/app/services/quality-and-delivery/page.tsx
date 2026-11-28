@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ServiceDetailPage } from "@/components/services/service-detail";
 import { quoteSection } from "@/lib/answers";
 import { WebPageJsonLd } from "@/components/web-page-json-ld";
+import { AlsoAvailableCards } from "@/components/services/also-available-cards";
 
 // Quality & Delivery (owner's brief, 2026-11-27): QA/QC, audits and
 // project delivery, from the owner's LinkedIn experience (approved copy,
@@ -21,6 +22,14 @@ export default function QualityAndDeliveryPage() {
       <ServiceDetailPage
         page={{
           title: "Quality and Delivery",
+          // The three services at a glance, moved from the Services page
+          // (owner, 2026-11-28); the written detail follows.
+          overview: (
+            <div>
+              <h2 className="sr-only">Services</h2>
+              <AlsoAvailableCards />
+            </div>
+          ),
           router: {
             id: "router-8",
             side: "left",

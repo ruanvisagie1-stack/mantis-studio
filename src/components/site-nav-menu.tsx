@@ -21,7 +21,7 @@ import { WEB_DESIGN_HREF } from "@/lib/nav-links";
 const PAGES = [
   { href: "/", label: "Home" },
   { href: WEB_DESIGN_HREF, label: "Web Design" },
-  { href: "/services", label: "Services" },
+  { href: "/#services", label: "Services" },
   { href: "/about", label: "Who We Are" },
 ];
 

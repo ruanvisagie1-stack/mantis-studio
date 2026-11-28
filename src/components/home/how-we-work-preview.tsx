@@ -2,8 +2,7 @@ import { Reveal } from "@/components/reveal";
 import { HowWeWork } from "@/components/home/how-we-work";
 import { processSteps } from "@/lib/content";
 import { sectionKickerClass } from "@/lib/kicker";
-import { AnswerBlock } from "@/components/answer-block";
-import { timeAnswer } from "@/lib/answers";
+import Link from "next/link";
 
 export function HowWeWorkPreview() {
   return (
@@ -24,9 +23,19 @@ export function HowWeWorkPreview() {
 
         <HowWeWork steps={processSteps} />
 
-        {/* The timeline answer customers ask Google (lib/answers.ts, C4). */}
-        <Reveal className="max-w-3xl">
-          <AnswerBlock answer={timeAnswer} />
+        {/* The timeline answer moved to the Web Design page (owner,
+            2026-11-28: it repeated that page word for word); this line
+            links straight to its chapter there. */}
+        <Reveal>
+          <p className="font-sans text-base text-foreground sm:text-lg">
+            Timelines, prices and how a project runs:{" "}
+            <Link
+              href="/services/web-design-and-development#how-long-it-takes"
+              className="underline underline-offset-4 hover:text-brand-ink"
+            >
+              Web Design &amp; Development &rarr;
+            </Link>
+          </p>
         </Reveal>
       </div>
     </section>

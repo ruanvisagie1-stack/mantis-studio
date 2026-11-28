@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type Dispatch, type PointerEvent, type SetStateAction } from "react";
 
 const keyOf = (item: GalleryItem) => item.base ?? item.video?.src ?? item.alt;
 
@@ -13,6 +13,11 @@ export type GalleryItem = {
   /** "contain" shows the whole frame (a portrait clip) on the card's black. */
   fit?: "cover" | "contain";
   alt: string;
+  /** Name and one-line description in the details panel (render-showcase.tsx). */
+  title: string;
+  description: string;
+  /** How it was made, in the owner's words (2026-11-28), and the tools as chips. */
+  made: { how: string; tools: string[] };
   /** Short label under the stack, e.g. "Interior render". */
   kind: string;
   /** object-position for the crop, when the subject is off centre. */
@@ -55,9 +60,15 @@ function cardStyle(depth: number, falling: boolean) {
   };
 }
 
-export function RenderGallery({ items }: { items: GalleryItem[] }) {
+type RenderGalleryProps = {
+  items: GalleryItem[];
+  /** The front card, owned by RenderShowcase so its details panel and list follow the stack. */
+  active: number;
+  setActive: Dispatch<SetStateAction<number>>;
+};
+
+export function RenderGallery({ items, active, setActive }: RenderGalleryProps) {
   const count = items.length;
-  const [active, setActive] = useState(0);
   const [falling, setFalling] = useState<number | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
@@ -119,10 +130,8 @@ export function RenderGallery({ items }: { items: GalleryItem[] }) {
     else next();
   };
 
-  const current = items[active];
-
   return (
-    <div role="region" aria-roledescription="carousel" aria-label="Selected work" className="mx-auto max-w-4xl">
+    <div role="region" aria-roledescription="carousel" aria-label="Selected work" className="min-w-0">
       {/* Top padding leaves room for the cards peeking out above. */}
       <div
         ref={stackRef}
@@ -156,12 +165,8 @@ export function RenderGallery({ items }: { items: GalleryItem[] }) {
         })}
       </div>
 
-      <div className="mt-6 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.2em] text-background/70">
-        {/* Wraps on narrow phones rather than pushing the arrows off screen. */}
-        <p aria-live="polite" className="flex min-w-0 items-center gap-2">
-          <span aria-hidden className="size-1 shrink-0 bg-brand" />
-          {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")} &middot; {current.kind}
-        </p>
+      {/* The number, title and type now live in RenderShowcase's panel. */}
+      <div className="mt-6 flex justify-end">
         <span className="flex shrink-0 gap-2">
           <StackButton label="Previous image" onClick={previous}>←</StackButton>
           <StackButton label="Next image" onClick={next}>→</StackButton>

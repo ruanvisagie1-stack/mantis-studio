@@ -1,6 +1,13 @@
 # MANTIS.STUDIO tasks
 
 ## Open (service pages, 2026-11-27)
+- Service pages, option B: more chapter drawings once the owner has judged
+  the Where we work map (ideas: web design covers = wireframe building up,
+  how long it takes = filling timeline, how a project runs = steps lighting).
+- 3D page showcase: owner to say client work vs concept per piece, and
+  review the 15 drafted titles and descriptions (3D page.tsx).
+- Mantis Studio case study shows the removed Services hero as a showcase
+  image (case-study-mantis.ts); kept for now.
 - Unused hero generation: the tubing figure (image-src/service-heroes/hf_..._111552).
 - Routers 4-9 are stills with coded life (2026-11-27, use-router-life.ts +
   globals.css): status LED blinks over the still's own LED (routers.ts
@@ -18,6 +25,165 @@
   sources mapped in image-src/3d-visuals/README.txt).
 
 ## Done
+- 2026-11-28: Where we work map: JOHANNESBURG name moved clear of the dot and ring, centred on the dot.
+- 2026-11-28: Google Meet line icon (redrawn from the owner's image, `meet-icon.tsx`) before "Remote projects run on Google Meet calls." via `afterIcon` in answers.ts.
+- 2026-11-28: Where we work map: the flight path now leaves Johannesburg heading up and curves off to the north-west (up-left), plane nose up-left; the abroad row marker turned to match (owner).
+- 2026-11-28: Where we work map: map and flight path now drawn complete and still (no draw-on animation); the four location rows come up one by one as you scroll, and the Google Meet line moved under them in the right column (phones keep it below the list). A pinned version was tried and dropped: the page cable cut across the pinned map and the chapter marker jumped ahead (owner).
+- 2026-11-28: Where we work map: JOHANNESBURG name now centred exactly on the dot's height (was sitting high), 8px clear of the ring at 1440 (owner; moved closer on request, was 23px).
+- 2026-11-28: Where we work map: city dots moved to their real positions (owner caught Johannesburg off). Outline georeferenced to a lon/lat grid (checked on Durban, PE, Eswatini, Agulhas); Johannesburg 26.20S 28.05E now (1052,415), Cape Town 33.93S 18.42E now on the coast at (208,1200), it was ~0.75 deg too far north. Cape Town name moved left of its dot over the sea on two lines so it does not cross the coast.
+- 2026-11-28: Toolkit board, Tools screen: "Nano Banana" ran past the board's right padding (equal-thirds columns; the board scales as one, so on every screen size). Columns now hug their content and spread edge to edge; no font sizes changed. Checked on phone in Chrome and Mobile Safari.
+- 2026-11-28: Phone legibility: every 11.2px (0.7rem) mono label is now 12px below 640px and unchanged from tablet up (case study facts and client pill, before/after labels, stats, Product and UX card labels, AI agents diagram steps, 3D "Type / Made with"). Map city names left as they are (map is tablet-up only). Checked: nothing under 12px on phones, no overflow at 320/375; "04 / SaaS feature" still truncates at 320 only, as it did before (owner).
+- 2026-11-28: Where we work map: the Johannesburg dot pulses (owner): a
+  green ring grows and fades every 2.4s (globals.css map-pulse), off under
+  reduced motion. Backups: reach-map-v3.tsx.bak, globals-v2.css.bak.
+- 2026-11-28: Where we work map decluttered (owner): only the names
+  JOHANNESBURG and CAPE TOWN on the map (small mono labels), joined by a
+  dashed green route; a dashed flight path leaves Johannesburg to the
+  north-east with a small plane (Material "flight" glyph, Apache 2.0) for
+  UK/Europe/US clients (owner's reference image-src/flight-path-reference.png).
+  All four answers moved beside the map as hairline rows, each with the
+  map's marker (green dot, dark dot, outline dot, plane). Dashed lines draw
+  through a mask so the dashes stay put. Plane angle rounded (server/browser
+  hydration mismatch). Checked at 1440 and 768, no console errors. Backup:
+  reach-map-v2.tsx.bak.
+- 2026-11-28: Where we work map redrawn as South Africa (owner's reference,
+  image-src/sa-map-reference.webp): outline and Lesotho traced from it into
+  src/lib/sa-outline.ts (~230 points), only Johannesburg (green) and Cape
+  Town marked, joined by a green route; labels inside the outline. The rest
+  of South Africa and the UK/Europe/US sit beside the map as hairline rows
+  (below it until lg). Same scroll draw as before. Checked at 1440 and 768;
+  phones keep the plain rows. Backup: reach-map-v1.tsx.bak.
+- 2026-11-28: Where we work reach map (owner's pick B, first drawing;
+  services/reach-map.tsx): a schematic hairline map, Johannesburg hub in
+  green, a ring for the rest of South Africa, arcs to Cape Town, the UK and
+  Europe, and the US. Scroll-scrubbed GSAP draw (hub, then lines, then dots
+  and labels), complete under reduced motion. Labels are the chapter's item
+  text as HTML, so the FAQ JSON-LD still matches. Shown from sm up
+  (Answer.visual = "reach-map" in answers.ts); phones keep the rows. Checked
+  at 1440, 768 and 375. Backups: service-chapter-v2, answers-v2 .bak in
+  backup/before-chapter-marker-2026-11-28/.
+- 2026-11-28: Service pages decluttered (owner's pick A + C; all pages using
+  ServiceDetailPage). A: the sticky list of chapter titles is now one chapter
+  marker (chapter-index.tsx): a large number that rolls up to the chapter
+  being read (globals.css chapter-roll, off under reduced motion), its title
+  under it, and progress ticks that jump to each chapter. The chapters'
+  numbered headings are lg:sr-only, so each title shows once on desktop and
+  still shows on phones. C: list items are hairline rows (label | detail,
+  stacked on phones; the inline ", " / ": " lead-in is dropped), tags one
+  dotted line. "when I am in Cape Town" -> "when we are in Cape Town"
+  (answers.ts). Checked at 1440 and 375, no overflow. Backups in
+  backup/before-chapter-marker-2026-11-28/.
+- 2026-11-28: Toolkit: Figma uses the owner's mark (black rounded tile with
+  the logo cut out), public/brand/tools/figma.png; source image-src/toolkit/
+  logos/figma-source.png. Old figma.svg kept unused (backup figma.svg.bak).
+- 2026-11-28: Toolkit: Nano Banana now uses the owner's banana mark
+  (public/brand/tools/nano-banana.png, cut out as a one-colour alpha PNG;
+  source image-src/toolkit/logos/nano-banana-source.png). Backup: content-v4.ts.bak.
+- 2026-11-28: Toolkit Tools grid evened to 4 x 4 (owner's option 1): Build
+  + Tailwind (public/brand/tools/tailwindcss.svg, the official logo path),
+  Code & AI + Nano Banana (Nano Banana Pro, short name so it fits; "NB"
+  monogram until the owner sends a mark). Tool names no longer wrap
+  (whitespace-nowrap in toolkit-screens.tsx). Backups: content-v3.ts.bak,
+  toolkit-screens.tsx.bak in backup/before-about-copy-2026-11-28/.
+- 2026-11-28: 3ds Max added back to the toolkit (Tools screen, Design & 3D,
+  under Blender) with the owner's mark, cut out as a one-colour alpha PNG
+  (public/brand/tools/3dsmax.png; source image-src/toolkit/logos/
+  3dsmax-source.png). The Workflow "Visualise" row picks up the mark too.
+  Backup: content-v2.ts.bak.
+- 2026-11-28: 3D page heading and its WebPage JSON-LD name renamed to
+  "3D & AI Visuals & Renders in Johannesburg" to match the menu (owner).
+  The browser-tab title (metadata) is unchanged. Backup: 3d-page-v4.tsx.bak.
+- 2026-11-28: Who We Are copy brought in line with the site. Bio is the
+  owner's wording, in one voice ("we" for the studio, Ruan by name; "comes
+  with me" became "comes with us"): services named as the pages are
+  (websites, digital products, AI agents and automation, 3D renders and AI
+  visuals), "first sketch to launch". "One Set of Hands" also says "to
+  launch"; "in house" -> "in-house" twice; meta description rewritten.
+  Toolkit Workflow "Visualise" now lists Blender, 3ds Max, Higgsfield (Nano
+  Banana Pro and Seedance run inside Higgsfield; five tools wrapped).
+  content.ts service title "3D, AI Visuals & Renders" -> "3D & AI Visuals &
+  Renders" to match the menu. Backups in backup/before-about-copy-2026-11-28/.
+- 2026-11-28: 3D showcase: the sculpture still (Bubble-gum bust) now shows
+  under the AI visuals tab (owner). Its Type stays "Product still", as it was
+  made in Blender; the tab filter takes that kind too. Tabs: All 15,
+  Interiors 6, AI visuals 9. Backup: render-showcase-v5.tsx.bak.
+- 2026-11-28: 3D showcase: "Mantis, up close" (video) is now card 1 and
+  Open-plan living card 2; the rest keep their order. Backup: 3d-page-v3.tsx.bak.
+- 2026-11-28: 3D showcase: "Exterior & product" tab removed (owner); it held
+  only the sculpture still, which stays under All. Tabs: All 15, Interiors 6,
+  AI visuals 8. Backup: render-showcase-v4.tsx.bak.
+- 2026-11-28: 3D showcase: Rooftop terrace, Bedroom and pool and Coffee
+  table styling relabelled "AI visual" (owner), so tabs now read All 15,
+  Interiors 6, Exterior & product 1, AI visuals 8. Gap between the filter
+  tabs and the stack 32px -> 48px (64px from sm), so the stacked cards behind
+  no longer crowd the tabs. Backups: 3d-page-v2 and render-showcase-v3 .bak.
+- 2026-11-28: 3D showcase panel: the numbered list of titles is removed
+  (owner), and the details panel is centred on the card stack (lg:self-center;
+  measured 2px off at 1440). Backup: render-showcase-v2.tsx.bak.
+- 2026-11-28: 3D showcase fixes. The stack is bigger: the gallery band is
+  now max-w-7xl and the panel 16rem (18rem from 2xl), so the stack is 912px
+  at 1280 and 992px at 1440 (it was 896). Panel sync re-checked from a fresh
+  load (Next, list jump, filter); the owner's out-of-sync view was a stale tab
+  after a dev server restart. "Made with" row added to the panel: tool chips
+  plus the owner's sentence per piece (`made` in 3D page.tsx, from the
+  owner's list). Backups in backup/before-render-showcase-2026-11-28/.
+- 2026-11-28: 3D page Selected Work rebuilt as a showcase (owner's pick A + C,
+  services/render-showcase.tsx): filter tabs (All, Interiors, Exterior &
+  product, AI visuals, with counts; one sideways row on phones), the card
+  stack, and a details panel (number, title, description, type) that follows
+  the front card, over a clickable list of every piece (desktop). Stack now
+  controlled (render-gallery.tsx active/setActive). Backups in
+  backup/before-render-showcase-2026-11-28/.
+- 2026-11-28: Home How We Work: the "How long does a website take?" answer
+  (repeated the Web Design page word for word) replaced by one line linking
+  to /services/web-design-and-development#how-long-it-takes. Its FAQ markup
+  moved off the home page onto the Web Design page (now 4 questions: cost,
+  where, who, how long). timeAnswer in lib/answers.ts is now unused.
+  Backups in backup/before-home-timeline-2026-11-28/.
+- 2026-11-28: Home What We Do cards lifted: the stack column no longer gets
+  a top padding of 30% of the router height (was ~218px at 1440x900, ~282px
+  of empty page under the label). Cards now start 64px under the label and
+  still pin at the same height beside the router (services-stack.tsx).
+  Backup: backup/before-remove-services-2026-11-28/services-stack-before-lift.tsx.bak.
+- 2026-11-28: Mantis Studio case study: "14 pages" -> "13 pages" (Scope fact
+  and outcome line), after /services was removed.
+- 2026-11-28: /services removed (owner: it repeated the service pages).
+  308 redirect /services -> /#services (home What We Do, new id).
+  Repointed: site menu, footer, 404 and the service pages' Services label
+  to /#services; nav dropdown "All services" removed; home "Full
+  breakdown" now "Web Design & Development ->"; sitemap entry and cable
+  preset removed. Hero, Switch it on film and stills kept for social in
+  social/services-page/ (README lists what is where); exploded diagram and
+  Switch it on components kept in src. Page backed up in
+  backup/before-remove-services-2026-11-28/. Production build passes.
+- 2026-11-28: Moved from the Services page (still on it too until it is
+  removed): the Also Available field cards now sit above "What this
+  covers" on Quality & Delivery (services/also-available-cards.tsx, new
+  ServiceDetail `overview` prop); the pricing / where / who FAQ markup now
+  also on Web Design & Development, built from that page's visible text.
+  Backups in backup/before-move-cards-faq-2026-11-28/.
+- 2026-11-28: Product & UX project cards (work-grid.tsx) now show an overview
+  only: name, a plain one-line summary with no figures (blurbs rewritten in
+  case-studies.ts), then client and timeline on a hairline in the case study
+  header's mono style, and View case study. The outcome stat (e.g. ~60%
+  navigation depth) is gone from the cards; figures stay in the case
+  studies. Card sizes unchanged. Backups in
+  backup/before-card-overviews-2026-11-28/.
+- 2026-11-28: Service page text rebuilt as chapters (owner's pick A + C).
+  From lg a sticky index (services/chapter-index.tsx) lists the chapters,
+  highlights the one being read and fills a green cable line dot to dot;
+  clicks glide there via Lenis. Each chapter (services/service-chapter.tsx):
+  numbered small heading, first sentence as a large word-by-word lead, rest
+  as body, items as hairline cards, optional tag chips (Answer.tags: Built
+  with on Web, Who we work with in sharedServiceSections), steps as numbered
+  rows. Copy unchanged. All five service pages use it; the AI flow widens
+  over the index from lg. Backups in backup/before-chapters-2026-11-28/.
+- 2026-11-28: Service cards restyled to Brilean's card (measured off
+  brilean.com): flat page-colour card, 1px grey border, 16px radius, 24px
+  padding, no shadow, bare 40px grey icon, 28px light title. Home stack and
+  Services page labels both use it. tsconfig now excludes backup/ (old
+  .tsx snapshots were type-checked and would break next build). Backups in
+  backup/before-brilean-cards-2026-11-28/.
 - 2026-11-27: Product & UX hero v5 (two androids, hf_..._122101) and Quality
   hero v2 (cleanroom, hf_..._122640) placed; previous exports backed up in
   backup/before-search-fixes-2026-11-27/heroes-v4-v1/.
@@ -779,4 +945,4 @@ Posts: services, who we are, and one unique post. Must use motion design and new
 - [x] Search Console: /sitemap.xml submitted 2026-11-27 (14 URLs, served 200 as XML, listed in robots.txt). Status read "Couldn't fetch" straight after submitting, which Google often shows before its first real read.
 - [ ] Recheck Search Console > Sitemaps in a day or two: status should be "Success" with 14 discovered pages. If it still says "Couldn't fetch", remove it and submit it again.
 - [x] GEO audit fixes (2026-11-27, owner asked for items 1 to 5 of the geo-optimizer-skill audit; live site scored 54/100 average, home 63; reports in search-work/geo/). (1) Hidden text: four inline opacity:0 fades with text (home Tap-the-light face, About toolkit face, Services exploded-stack labels) moved to classes or a --label-fade variable, and the footer band's inline background-color to --band-backdrop; same look, checked in the browser. (2) public/llms.txt. (3) authors meta (Ruan Visagie, /about) on every page; dateModified on the home WebPage from SITE_UPDATED in lib/site.ts (update by hand when copy changes). (4) Home JSON-LD is now a graph: ProfessionalService (sameAs LinkedIn + Instagram), Person, WebSite, WebPage. (5) FAQPage markup from the visible answers (Services: cost, where, who; home: timeline) via lib/faq-json-ld.ts. geo's own checks on the local build: hidden text clean on all 10 page types, WebSite + FAQ found, byline passes. Backups in backup/before-geo-fixes-2026-11-27/. Deployed 2026-11-28 (PR #17, merged); live re-audit: average 54 -> 61, home 63 -> 77, Services 56 -> 67, every page up 6 or more; ChatGPT 35 -> 73, Perplexity 35 -> 65 (search-work/geo/*-2026-11-28). Footer copyright row now shows "Updated 27 November 2026" in a <time> tag, formatted from SITE_UPDATED (owner's yes, 2026-11-27; stacks under the copyright at 375, no overflow); G-DATES passes on home, still a warning on other pages, which have no dateModified in their JSON-LD. Open: brand-name check still fails because geo reads the H1's sr-only "Mantis Studio: " without its space and the title leads with the search terms (kept on purpose, search report F1).
-- [x] dateModified on every page (2026-11-28, owner's request): WebPage JSON-LD (name, url, author Ruan Visagie in full, WebSite, dateModified = SITE_UPDATED) on all 13 non-home pages through components/web-page-json-ld.tsx; home's WebPage built by the same webPageNode in lib/business-json-ld.ts. The footer's visible "Updated" date is on every page, so geo's G-DATES and G-BYLINE pass on all 14 built pages. Backups in backup/before-page-dates-2026-11-28/. Note: SITE_UPDATED is one site-wide date; bump it when copy changes.
+- [x] dateModified on every page (2026-11-28, owner's request): WebPage JSON-LD (name, url, author Ruan Visagie in full, WebSite, dateModified = SITE_UPDATED) on all 13 non-home pages through components/web-page-json-ld.tsx; home's WebPage built by the same webPageNode in lib/business-json-ld.ts. The footer's visible "Updated" date is on every page, so geo's G-DATES and G-BYLINE pass on all 14 built pages. Backups in backup/before-page-dates-2026-11-28/. Note: SITE_UPDATED is one site-wide date; bump it when copy changes. Deployed 2026-11-28 (PR #18); live re-audit: average 61 -> 71, every page but home up 8 to 11, all 14 pages now 66 to 77 (search-work/geo/sitemap-2026-11-28-dates.json).

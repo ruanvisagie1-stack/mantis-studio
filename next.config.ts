@@ -23,6 +23,14 @@ const nextConfig: NextConfig = {
         destination: "/portfolio/ruan-visagie-portfolio-full.pdf",
         permanent: true,
       },
+      {
+        // The All Services page was removed (owner, 2026-11-28): it
+        // repeated the service pages. Old links land on the home page's
+        // What We Do section.
+        source: "/services",
+        destination: "/#services",
+        permanent: true,
+      },
     ];
   },
 };

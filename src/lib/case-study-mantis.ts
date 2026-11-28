@@ -19,7 +19,7 @@ export const MANTIS_STUDY: CaseStudy = {
   blurb: "My own studio site: brand, art direction, design and a hand-coded Next.js build, by one person.",
   facts: [
     { label: "Type", value: "Website · Brand · Development" },
-    { label: "Scope", value: "14 pages · Motion · Custom build" },
+    { label: "Scope", value: "13 pages · Motion · Custom build" },
     { label: "Client", value: "Mantis Studio (own studio)" },
     { label: "Timeline", value: "Aug – Sep 2026" },
     { label: "Role", value: "Designer and developer" },
@@ -29,7 +29,7 @@ export const MANTIS_STUDY: CaseStudy = {
   challenge:
     "One person doing brand, art direction, copy, design and code, for a services list that runs from web and UX design to 3D and quality work.",
   outcome:
-    "A 14-page site built from scratch in Next.js, with its own visual system, motion, and a case study for every UX project.",
+    "A 13-page site built from scratch in Next.js, with its own visual system, motion, and a case study for every UX project.",
   cover: page("home", "The Mantis Studio home page: “Not everything that evolves is human.” over a film of green cell cultures."),
   sections: [
     {

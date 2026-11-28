@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { PALETTE } from "@/lib/palette";
 import { ServiceDetailPage } from "@/components/services/service-detail";
-import { sharedServiceSections } from "@/lib/answers";
+import { costAnswer, sharedServiceSections, whereAnswer } from "@/lib/answers";
+import { faqJsonLd } from "@/lib/faq-json-ld";
 import { WebPageJsonLd } from "@/components/web-page-json-ld";
 
 // One page for both services (owner's call, 2026-11-27), merged from the
@@ -16,10 +17,24 @@ export const metadata: Metadata = {
 // The page opens on the black hero, so the mobile status bar matches it.
 export const viewport: Viewport = { themeColor: PALETTE.black };
 
+// Pricing, where, who and how long as FAQ markup for AI search, moved from
+// the Services page and the home page (owner, 2026-11-28). Each answer is the text shown on this
+// page, as Google requires.
+const sharedSection = (title: string) => sharedServiceSections.find((section) => section.title === title);
+const whoSection = sharedSection("Who it is for");
+const timeSection = sharedSection("How long it takes");
+const webFaq = faqJsonLd([
+  { question: costAnswer.title, answer: costAnswer },
+  { question: "Where does Mantis Studio work?", answer: whereAnswer },
+  ...(whoSection ? [{ question: "Who does Mantis Studio work with?", answer: whoSection }] : []),
+  ...(timeSection ? [{ question: "How long does a website take?", answer: timeSection }] : []),
+]);
+
 export default function WebDesignAndDevelopmentPage() {
   return (
     <>
       <WebPageJsonLd path="/services/web-design-and-development" name="Web Design and Development in Johannesburg" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: webFaq }} />
       <ServiceDetailPage
         page={{
           contact: true,
@@ -38,6 +53,7 @@ export default function WebDesignAndDevelopmentPage() {
               paragraphs: [
                 "Marketing websites, product sites and web interfaces, and redesigns of existing sites. Builds are done in Framer, Webflow or Next.js, with GSAP for motion, picked to suit the project and who will update it after launch.",
               ],
+              tags: { label: "Built with", items: ["Framer", "Webflow", "Next.js", "GSAP"] },
             },
             ...sharedServiceSections,
           ],

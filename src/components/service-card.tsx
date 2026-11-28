@@ -8,8 +8,8 @@ import type { CSSProperties, ReactNode } from "react";
 // Eighth pass (2026-10-21, the user's pick, style A of three): plain UI
 // line icons with familiar metaphors instead of drawings of objects: a pen
 // nib, </>, a component grid, a cursor, a person and a spark, a cube and
-// sliders. One weight (1.5 on a 24 grid, about 2px at the 32px slot),
-// round caps and joins, brand ink green on the Off-white disc. One glyph
+// sliders. One weight (1.25 on a 24 grid, about 2px at the 40px slot),
+// round caps and joins, grey on the bare card (ninth pass below). One glyph
 // per primaryServices entry, same fixed order, plus the closing
 // "Customized" card. (Earlier passes drew octagon plates, then line
 // drawings of the interactive Hairline drafts' objects.)
@@ -24,7 +24,7 @@ function LineIcon({ children }: { children: ReactNode }) {
       className="h-full w-full"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeWidth={1.25}
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -76,61 +76,54 @@ type ServiceCardProps = {
   title: string;
   description: string;
   icon: ReactNode;
-  /** Disc colour behind the icon. */
-  disc: string;
-  /** Icon colour on the disc (default white; dark on a light disc). */
-  ink?: string;
-  /** The closing Customized card: a brand ink green card instead of white. */
+  /** The closing Customized card: a brand ink green card instead of the page colour. */
   dark?: boolean;
   /** Narrow slot below sm (the Services exploded-stack labels on phones, ~180px
-   *  wide): no icon disc, tighter padding, smaller type and long words may
-   *  wrap, so the text column isn't squeezed to ~33px and can't push the
-   *  page wider than the screen. From sm it matches the normal card. */
+   *  wide): no icon, tighter padding, smaller type and long words may
+   *  wrap, so the text column isn't squeezed and can't push the page wider
+   *  than the screen. From sm it matches the normal card. */
   compact?: boolean;
 };
 
-// A service as a floating white card (ref: rollover-cards.framer.website,
-// the user's pick): a hairline-bordered white card with a 22px radius, a
-// solid disc carrying the service's line icon, then the title and its
-// one-line brief. Nothing else: no labels, numbers or barcodes. A soft
-// offset shadow lifts it off the off-white page so the stack reads as
-// cards floating beside the machine. Every disc is Off-white with a brand
-// ink green icon (lib/service-accents.ts); the closing Customized card is
-// the odd one out: a brand ink green card (the icons' own green, lighter
-// than Crescimento, user's call 2026-10-09) with off-white copy at 85%
-// so the brief keeps 4.8:1, closing the stack. The cards
-// aren't links, so they carry no hover lift that would promise one.
-export function ServiceCard({ title, description, icon, disc, ink, dark = false, compact = false }: ServiceCardProps) {
+// Ninth pass (2026-11-28, the user's pick): Brilean's service card, measured
+// off brilean.com at 1600px. A flat card in the page's own colour with a 1px
+// grey hairline, 16px radius and 24px padding, no shadow and no disc: a bare
+// 40px grey icon, 48px of air, then a large light title (28px, 1.15 leading,
+// -0.05em tracking) over a 16px brief in full ink, 16px apart. The closing
+// Customized card keeps the same build in brand ink green.
+// The cards aren't links, so they carry no hover lift that would promise one.
+export function ServiceCard({ title, description, icon, dark = false, compact = false }: ServiceCardProps) {
   return (
     <div
-      className={`flex items-center rounded-[22px] border sm:gap-5 sm:p-3.5 sm:pr-7 ${
-        compact ? "gap-0 p-3 [overflow-wrap:anywhere]" : "gap-4 p-3 pr-6"
+      className={`flex items-center rounded-[16px] border sm:p-6 ${
+        compact ? "p-3 [overflow-wrap:anywhere]" : "p-5"
       } ${
         dark
-          ? "border-[rgba(247,241,237,0.16)] bg-brand-ink shadow-[0_1px_2px_rgba(39,105,65,0.2),0_18px_36px_-16px_rgba(39,105,65,0.55)]"
-          : "border-[rgba(30,30,30,0.1)] bg-white shadow-[0_1px_2px_rgba(30,30,30,0.05),0_18px_36px_-18px_rgba(30,30,30,0.3)]"
+          ? "border-[rgba(247,241,237,0.2)] bg-brand-ink"
+          : "border-[rgba(30,30,30,0.18)] bg-background"
       }`}
     >
       <div
-        className={`h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full sm:flex sm:h-14 sm:w-14 ${
-          compact ? "hidden" : "flex"
-        } ${
-          dark ? "text-brand-ink" : "text-white"
+        className={`mr-5 h-10 w-10 shrink-0 sm:mr-12 sm:block ${compact ? "hidden" : "block"} ${
+          dark ? "text-off-white/70" : "text-foreground/60"
         }`}
-        style={{ background: disc, color: ink, "--disc": disc } as CSSProperties}
+        // The Customized sliders punch their knobs out in the card's own colour.
+        style={{ "--disc": dark ? "var(--brand-ink)" : "var(--background)" } as CSSProperties}
       >
-        <div className="h-8 w-8">{icon}</div>
+        {icon}
       </div>
-      <div className="flex min-w-0 flex-col gap-1">
+      <div className="flex min-w-0 max-w-[30rem] flex-col gap-2 sm:gap-4">
         <h3
-          className={`font-display font-medium leading-tight tracking-[-0.02em] sm:text-xl ${compact ? "text-base" : "text-lg"} ${
-            dark ? "text-off-white" : "text-foreground"
-          }`}
+          className={`font-display font-normal leading-[1.15] tracking-[-0.05em] sm:text-[28px] ${
+            compact ? "text-lg" : "text-2xl"
+          } ${dark ? "text-off-white" : "text-foreground"}`}
         >
           {title}
         </h3>
         <p
-          className={`font-sans text-sm leading-snug sm:text-base ${dark ? "text-off-white/85" : "text-foreground/70"}`}
+          className={`font-sans leading-[1.2] tracking-[-0.01em] ${compact ? "text-sm" : "text-base"} sm:text-base ${
+            dark ? "text-off-white/85" : "text-foreground"
+          }`}
         >
           {description}
         </p>
