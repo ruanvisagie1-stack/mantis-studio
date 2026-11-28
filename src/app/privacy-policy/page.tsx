@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { closingSectionClass } from "@/lib/kicker";
 import { Reveal } from "@/components/reveal";
 import { studio } from "@/lib/content";
+import { WebPageJsonLd } from "@/components/web-page-json-ld";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy-policy" },
@@ -49,6 +50,7 @@ const sections = [
 export default function PrivacyPolicyPage() {
   return (
     <>
+      <WebPageJsonLd path="/privacy-policy" name="Privacy Policy" />
       <section className="bg-hero px-gutter pt-40 pb-16 sm:pt-48">
         <Reveal className="mx-auto max-w-3xl">
           <p className="font-mono text-xs uppercase tracking-[0.15em] text-foreground">

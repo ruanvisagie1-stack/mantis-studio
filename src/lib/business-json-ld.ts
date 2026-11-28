@@ -36,18 +36,32 @@ const website = {
   publisher: { "@id": business["@id"] },
 };
 
-const homePage = {
-  "@type": "WebPage",
-  "@id": `${SITE_URL}/#webpage`,
-  url: SITE_URL,
-  name: "Web Design and Development in Johannesburg | Mantis Studio",
-  isPartOf: { "@id": website["@id"] },
-  about: { "@id": business["@id"] },
-  author: { "@id": founder["@id"] },
-  dateModified: SITE_UPDATED,
-};
+/** A page's WebPage node. dateModified is the site-wide SITE_UPDATED,
+ *  the same date the footer shows on every page. */
+function webPageNode(path: string, name: string) {
+  const url = `${SITE_URL}${path}`;
+  return {
+    "@type": "WebPage",
+    "@id": `${url}/#webpage`,
+    url,
+    name,
+    // Full objects, not bare @id references: other pages don't carry the
+    // home graph those ids point to, and Google reads each page alone.
+    isPartOf: { "@type": "WebSite", "@id": website["@id"], name: website.name, url: website.url },
+    author: founder,
+    dateModified: SITE_UPDATED,
+  };
+}
+
+const homePage = webPageNode("", "Web Design and Development in Johannesburg | Mantis Studio");
 
 const graph = { "@context": "https://schema.org", "@graph": [business, founder, website, homePage] };
 
 /** Ready for a <script type="application/ld+json">; `<` escaped per the Next.js JSON-LD guide. */
 export const businessJsonLd = JSON.stringify(graph).replace(/</g, "\\u003c");
+
+/** WebPage JSON-LD for any page but home (which has the full graph above),
+ *  so every page carries its author and update date (geo G-DATES, 2026-11-28). */
+export function webPageJsonLd(path: string, name: string): string {
+  return JSON.stringify({ "@context": "https://schema.org", ...webPageNode(path, name) }).replace(/</g, "\\u003c");
+}
