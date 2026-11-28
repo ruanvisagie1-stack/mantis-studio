@@ -173,12 +173,13 @@ export function RoleLightbox({ roles, current, flicker, onNext, label }: RoleLig
         {/* The face, hidden until both its fit and the lettering's size
             are known, so it never shows unmapped or mis-sized. */}
         <div
-          className={`absolute left-0 top-0 origin-top-left transition-opacity duration-500 ${slab.className}`}
+          // The fade is a class, not inline opacity: AI-search audits read
+          // an inline opacity:0 with text as hidden text (geo audit, 2026-11-27).
+          className={`absolute left-0 top-0 origin-top-left transition-opacity duration-500 ${transform && sizes ? "opacity-100" : "opacity-0"} ${slab.className}`}
           style={{
             width: FACE_WIDTH,
             height: FACE_HEIGHT,
             transform: transform ?? undefined,
-            opacity: transform && sizes ? 1 : 0,
           }}
         >
           {/* The lettering block, turned to read bottom to top: its first

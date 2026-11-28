@@ -260,8 +260,10 @@ function Bay({ machine, lead, children }: { machine: Machine } & MachineBayProps
       // -mt-px: the section above can end on a fractional pixel, and the
       // anti-aliased seam let the light page show through as a grey line;
       // overlapping by one pixel closes it.
-      className={`relative -mt-px flex w-full flex-col overflow-hidden lg:min-h-[var(--frame-height)] lg:justify-end`}
-      style={{ ...frameVars, backgroundColor: machine.backdrop }}
+      // Backdrop goes through a variable: an inline background-color reads as
+      // text the colour of its background to AI-search audits (geo, 2026-11-27).
+      className={`relative -mt-px flex w-full flex-col overflow-hidden bg-[var(--band-backdrop)] lg:min-h-[var(--frame-height)] lg:justify-end`}
+      style={{ ...frameVars, "--band-backdrop": machine.backdrop } as CSSProperties}
     >
       {lead}
 

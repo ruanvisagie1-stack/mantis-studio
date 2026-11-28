@@ -19,6 +19,9 @@ import { PALETTE } from "@/lib/palette";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Mantis Studio",
+  // meta name="author" + link rel="author" on every page: Google asks who
+  // made the content (geo audit G-BYLINE, 2026-11-27).
+  authors: [{ name: "Ruan Visagie", url: "/about" }],
   description:
     "Mantis Studio: design and development studio. Web design, web development, product design, UI/UX design.",
   openGraph: {

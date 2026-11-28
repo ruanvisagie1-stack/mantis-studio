@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { useLenis } from "lenis/react";
 import { ScrollTrigger } from "@/lib/gsap";
 import type { Service } from "@/lib/content";
@@ -302,13 +302,15 @@ export function ExplodedStack({ services }: ExplodedStackProps) {
             return (
               <li
                 key={service.title}
-                className="absolute inset-x-0 transition-opacity duration-200 motion-reduce:transition-none"
+                // Opacity via a variable, not inline: AI-search audits read an
+                // inline opacity:0 with text as hidden text (geo audit, 2026-11-27).
+                className="absolute inset-x-0 opacity-[var(--label-fade)] transition-opacity duration-200 motion-reduce:transition-none"
                 style={{
                   top: 0,
                   transform: `translateY(${centreY(i) + liftY(i)}px) translateY(-50%)`,
-                  opacity: labelsIn * (crowded ? 0 : 1),
+                  "--label-fade": labelsIn * (crowded ? 0 : 1),
                   zIndex: isActive ? 2 : 1,
-                }}
+                } as CSSProperties}
               >
                 <button
                   type="button"

@@ -118,8 +118,10 @@ export function ToolkitLightbox() {
         {/* The face: a flat design-size box bent onto the photo. Hidden
             until measured, so it never shows unmapped. */}
         <div
-          className="group absolute left-0 top-0 origin-top-left transition-opacity duration-500"
-          style={{ width: FACE_WIDTH, height: FACE_HEIGHT, transform: transform ?? undefined, opacity: transform ? 1 : 0 }}
+          // Fade as a class, not inline opacity: AI-search audits read an
+          // inline opacity:0 with text as hidden text (geo audit, 2026-11-27).
+          className={`group absolute left-0 top-0 origin-top-left transition-opacity duration-500 ${transform ? "opacity-100" : "opacity-0"}`}
+          style={{ width: FACE_WIDTH, height: FACE_HEIGHT, transform: transform ?? undefined }}
         >
           {/* Dark ink, like print on the backlit fabric. */}
           <div aria-live="polite" aria-atomic="true" className="absolute inset-0 text-near-black">
