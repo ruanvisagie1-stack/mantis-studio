@@ -8,6 +8,7 @@ import { ToolkitLightbox } from "@/components/about/toolkit-lightbox";
 import { closingSectionClass, sectionKickerClass, sectionKickerDarkClass } from "@/lib/kicker";
 import { LiquidImage } from "@/components/liquid-image";
 import { PORTFOLIOS } from "@/lib/content";
+import { WebPageJsonLd } from "@/components/web-page-json-ld";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -52,6 +53,7 @@ const bio = [
 export default function AboutPage() {
   return (
     <>
+      <WebPageJsonLd path="/about" name="Who We Are" />
       {/* Hero: a 21:9 still (docs/about-hero-prompt.md), the partner of the
           Services hero: a warm lightbox cube in a dark hall, "Who We Are" on
           its left face and the Mantis Studio logo on its right. Same

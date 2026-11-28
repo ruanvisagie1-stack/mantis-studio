@@ -13,6 +13,7 @@ import { LiquidImage } from "@/components/liquid-image";
 import { AnswerBlock } from "@/components/answer-block";
 import { costAnswer, whereAnswer, whoAnswer } from "@/lib/answers";
 import { faqJsonLd } from "@/lib/faq-json-ld";
+import { WebPageJsonLd } from "@/components/web-page-json-ld";
 
 // The three answers shown below, as FAQ markup for AI search (geo audit, 2026-11-27).
 const servicesFaq = faqJsonLd([
@@ -35,6 +36,7 @@ export const viewport: Viewport = { themeColor: PALETTE.black };
 export default function ServicesPage() {
   return (
     <>
+      <WebPageJsonLd path="/services" name="Services" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: servicesFaq }} />
       {/* Hero: a 21:9 still (docs/services-hero-prompt.md): a lightbox
           pavilion in a dark hall, the green mantis on its black end panel

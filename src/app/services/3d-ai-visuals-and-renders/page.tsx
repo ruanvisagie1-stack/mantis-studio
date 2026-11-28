@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ServiceDetailPage } from "@/components/services/service-detail";
 import { quoteSection, whereSection } from "@/lib/answers";
 import type { GalleryItem } from "@/components/services/render-gallery";
+import { WebPageJsonLd } from "@/components/web-page-json-ld";
 
 // 3D & AI visuals and renders (owner's brief, 2026-11-27). Client names
 // stay private. Gallery sources: image-src/3d-visuals (README.txt maps each
@@ -106,59 +107,62 @@ const gallery: GalleryItem[] = [
 
 export default function ThreeDAiVisualsPage() {
   return (
-    <ServiceDetailPage
-      page={{
-        title: "3D, AI Visuals and Renders in Johannesburg",
-        router: {
-          id: "router-7",
-          side: "right",
-          className: "w-64 self-start sm:w-72 lg:w-[26rem] lg:self-start lg:-mt-6",
-        },
-        hero: {
-          base: "/services/3d-ai-visuals-and-renders/hero",
-          alt: "A man with a shaved head looks into the camera through a clear cylindrical visor ringed in black, a red circuit board wired with coloured leads mounted inside it beside his cheek, against a pale ribbed backdrop.",
-        },
-        intro:
-          "Mantis Studio turns floor plans, client drawings and briefs into photorealistic renders, images and video. You describe what you see; I do the creative work, then model, generate and deliver it in your direction and style.",
-        gallery: { title: "Selected work", items: gallery },
-        sections: [
-          {
-            title: "What renders and visuals cover",
-            paragraphs: [],
-            items: [
-              {
-                label: "Interior and architectural renders",
-                text: " from floor plans and drawings, so your clients see the space before it is built, the way interior designers present a scheme",
-              },
-              {
-                label: "Product renders",
-                text: " and 3D visuals for brands, products and launches",
-              },
-              {
-                label: "AI images and video",
-                text: " generated from your brief, for campaigns, social media and websites",
-              },
-            ],
+    <>
+      <WebPageJsonLd path="/services/3d-ai-visuals-and-renders" name="3D, AI Visuals and Renders in Johannesburg" />
+      <ServiceDetailPage
+        page={{
+          title: "3D, AI Visuals and Renders in Johannesburg",
+          router: {
+            id: "router-7",
+            side: "right",
+            className: "w-64 self-start sm:w-72 lg:w-[26rem] lg:self-start lg:-mt-6",
           },
-          {
-            title: "How it is made",
-            paragraphs: [
-              "Spaces and products are modelled in Blender and 3ds Max, then lit, textured and rendered. Higgsfield is used alongside them for AI generated images and video, so a project can move from still renders to motion in the same style.",
-            ],
+          hero: {
+            base: "/services/3d-ai-visuals-and-renders/hero",
+            alt: "A man with a shaved head looks into the camera through a clear cylindrical visor ringed in black, a red circuit board wired with coloured leads mounted inside it beside his cheek, against a pale ribbed backdrop.",
           },
-          whereSection,
-          quoteSection,
-        ],
-        steps: {
-          title: "How a project runs",
-          items: [
-            "Brief: your plans, drawings, references and the style you have in mind.",
-            "Model: the space or product built in 3D from your drawings.",
-            "Render and generate: images and video in your chosen style, with review rounds.",
-            "Deliver: final files sized for print, web and social.",
+          intro:
+            "Mantis Studio turns floor plans, client drawings and briefs into photorealistic renders, images and video. You describe what you see; I do the creative work, then model, generate and deliver it in your direction and style.",
+          gallery: { title: "Selected work", items: gallery },
+          sections: [
+            {
+              title: "What renders and visuals cover",
+              paragraphs: [],
+              items: [
+                {
+                  label: "Interior and architectural renders",
+                  text: " from floor plans and drawings, so your clients see the space before it is built, the way interior designers present a scheme",
+                },
+                {
+                  label: "Product renders",
+                  text: " and 3D visuals for brands, products and launches",
+                },
+                {
+                  label: "AI images and video",
+                  text: " generated from your brief, for campaigns, social media and websites",
+                },
+              ],
+            },
+            {
+              title: "How it is made",
+              paragraphs: [
+                "Spaces and products are modelled in Blender and 3ds Max, then lit, textured and rendered. Higgsfield is used alongside them for AI generated images and video, so a project can move from still renders to motion in the same style.",
+              ],
+            },
+            whereSection,
+            quoteSection,
           ],
-        },
-      }}
-    />
+          steps: {
+            title: "How a project runs",
+            items: [
+              "Brief: your plans, drawings, references and the style you have in mind.",
+              "Model: the space or product built in 3D from your drawings.",
+              "Render and generate: images and video in your chosen style, with review rounds.",
+              "Deliver: final files sized for print, web and social.",
+            ],
+          },
+        }}
+      />
+    </>
   );
 }

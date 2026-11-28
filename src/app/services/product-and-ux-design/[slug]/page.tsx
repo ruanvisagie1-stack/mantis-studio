@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyPage } from "@/components/work/case-study-page";
 import { CASE_STUDIES, caseStudyHref, getCaseStudy } from "@/lib/case-studies";
+import { WebPageJsonLd } from "@/components/web-page-json-ld";
 
 // One static page per case study in lib/case-studies.ts; any other slug 404s.
 export const dynamicParams = false;
@@ -23,5 +24,10 @@ export async function generateMetadata({ params }: PageProps<"/services/product-
 export default async function CaseStudyRoute({ params }: PageProps<"/services/product-and-ux-design/[slug]">) {
   const study = getCaseStudy((await params).slug);
   if (!study) notFound();
-  return <CaseStudyPage study={study} />;
+  return (
+    <>
+      <WebPageJsonLd path={caseStudyHref(study.slug)} name={study.name} />
+      <CaseStudyPage study={study} />
+    </>
+  );
 }
