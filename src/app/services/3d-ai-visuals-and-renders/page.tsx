@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ServiceDetailPage } from "@/components/services/service-detail";
-import { quoteSection, whereSection } from "@/lib/answers";
 import type { GalleryItem } from "@/components/services/render-gallery";
 import { WebPageJsonLd } from "@/components/web-page-json-ld";
 
@@ -197,8 +196,6 @@ export default function ThreeDAiVisualsPage() {
                 "Spaces and products are modelled in Blender and 3ds Max, then lit, textured and rendered. Higgsfield is used alongside them for AI generated images and video, so a project can move from still renders to motion in the same style.",
               ],
             },
-            whereSection,
-            quoteSection,
           ],
           steps: {
             title: "How a project runs",

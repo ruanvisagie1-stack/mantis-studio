@@ -64,9 +64,9 @@ export const includesAnswer: Answer = {
 
 export const timeAnswer: Answer = { title: "How long does a website take?", paragraphs: [timing, slowdowns] };
 
-/** "Where we work", one version for the Services page and every service
- *  page: a one-line answer, then how each region works (owner's rewrite
- *  request, 2026-11-27). */
+/** "Where we work": a one-line answer, then how each region works (owner's
+ *  rewrite request, 2026-11-27). Shown only on the Web Design page, which
+ *  holds the studio-wide information (owner, 2026-11-28). */
 export const whereAnswer: Answer = {
   title: "Where we work",
   paragraphs: ["Mantis Studio is based in Johannesburg and works with clients across South Africa and abroad."],
@@ -83,12 +83,6 @@ export const whereAnswer: Answer = {
 
 export const whoAnswer: Answer = { title: "Who we work with", paragraphs: [`Mostly ${whoWeWorkWith}.`] };
 
-/** The service pages use the same "Where we work" as the Services page. */
-export const whereSection: Answer = whereAnswer;
-
-/** Pricing without the website price list, for the non-website services. */
-export const quoteSection: Answer = { title: "How pricing works", paragraphs: [pricingIntro], after: [hourlyRate] };
-
 /** The sections the web design page shares with the answers above. */
 export const sharedServiceSections: Answer[] = [
   {
@@ -99,7 +93,7 @@ export const sharedServiceSections: Answer[] = [
       items: ["Small businesses", "Redesigns", "Startups", "Agencies", "Engineering and manufacturing"],
     },
   },
-  whereSection,
+  whereAnswer,
   { ...costAnswer, title: "How pricing works" },
   includesAnswer,
   { title: "How long it takes", paragraphs: [`${timing} ${slowdowns}`] },
