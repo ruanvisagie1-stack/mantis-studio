@@ -77,15 +77,6 @@ export const CABLE_PRESETS: Record<string, CablePreset> = {
     mobileCables: 1,
     cables: [tube({ router: "router-1" }, "right", 0, LIQUID.brand)],
   },
-  // Services: one cable, from Router 2 left of the layer stack to the
-  // server's left port; nothing is drawn above it.
-  "/services": {
-    seed: 29,
-    noise: 26,
-    desire: 0.72,
-    mobileCables: 1,
-    cables: [tube({ router: "router-2" }, "left", 0, LIQUID.brandDeep)],
-  },
   // Who We Are: one cable, from Router 3 beside the bio (right column)
   // to the server's middle port; nothing is drawn above it.
   "/about": {

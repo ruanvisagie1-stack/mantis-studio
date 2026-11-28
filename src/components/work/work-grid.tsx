@@ -20,15 +20,14 @@ type WorkItem = {
   cover: { src: string; alt: string; width: number; height: number };
   /** Device mockups float on the panel; flat screens get a frame. */
   framed: boolean;
-  result: { value: string; label: string };
+  /** Client and timeline, from the case study's own facts. */
+  meta: string[];
 };
 
-const study = (slug: string, statIndex = 0): WorkItem => {
+const study = (slug: string): WorkItem => {
   const s = getCaseStudy(slug);
   if (!s) throw new Error(`No case study "${slug}"`);
-  const outcome = s.sections.find((section) => section.kind === "outcome");
-  const result = outcome?.kind === "outcome" ? outcome.stats[statIndex] : undefined;
-  if (!result) throw new Error(`Case study "${slug}" has no outcome stat ${statIndex}`);
+  const fact = (label: string) => s.facts.find((f) => f.label === label)?.value;
   return {
     href: caseStudyHref(slug),
     category: s.category,
@@ -36,7 +35,7 @@ const study = (slug: string, statIndex = 0): WorkItem => {
     blurb: s.blurb,
     cover: s.cover,
     framed: !s.cover.bare,
-    result,
+    meta: [fact("Client"), fact("Timeline")].filter((v): v is string => Boolean(v)),
   };
 };
 
@@ -59,7 +58,7 @@ const ITEMS: WorkItem[] = [
 ];
 
 const EASE = "duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none";
-const LABEL = "font-mono text-[0.7rem] uppercase tracking-[0.18em]";
+const LABEL = "font-mono text-xs sm:text-[0.7rem] uppercase tracking-[0.18em]";
 
 function ToggleIcon({ open }: { open: boolean }) {
   // A plus that turns 45° into a cross when its card is open.
@@ -145,10 +144,14 @@ function Card({ item, index, open, onToggle, panelId }: CardProps) {
           }`}
         >
           <div className="overflow-hidden">
-            <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-foreground/70 sm:text-[0.95rem]">
+            {/* Overview only (owner, 2026-11-28): one plain summary, then
+                client and timeline on a hairline, in the case study
+                header's mono style. Figures live in the case study. */}
+            <p className="mt-3 max-w-lg font-sans text-sm leading-relaxed text-foreground/75 sm:mt-4 sm:text-lg">
               {item.blurb}
             </p>
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-foreground/10 pt-4 sm:mt-6 sm:gap-4 sm:pt-5">
+              <p className={`${LABEL} text-foreground/70`}>{item.meta.join(" · ")}</p>
               <Link
                 href={item.href}
                 className="inline-flex items-center gap-3 rounded-full bg-foreground py-2.5 pl-5 pr-4 font-sans text-sm font-medium text-background transition-colors hover:bg-brand hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
@@ -158,10 +161,6 @@ function Card({ item, index, open, onToggle, panelId }: CardProps) {
                   <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
                 </svg>
               </Link>
-              <p className="flex items-baseline gap-2">
-                <span className="font-display text-2xl tracking-[-0.02em] text-brand-ink">{item.result.value}</span>
-                <span className={`${LABEL} text-foreground/70`}>{item.result.label}</span>
-              </p>
             </div>
           </div>
         </div>

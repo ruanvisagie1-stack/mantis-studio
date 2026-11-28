@@ -5,7 +5,6 @@ import { CASE_STUDIES, caseStudyHref } from "@/lib/case-studies";
 // /sitemap.xml: every public page. Add new routes here when they ship.
 const PAGES: { path: string; priority: number; changeFrequency: "monthly" | "yearly" }[] = [
   { path: "", priority: 1, changeFrequency: "monthly" },
-  { path: "/services", priority: 0.9, changeFrequency: "monthly" },
   { path: "/services/web-design-and-development", priority: 0.9, changeFrequency: "monthly" },
   { path: "/services/product-and-ux-design", priority: 0.8, changeFrequency: "monthly" },
   ...CASE_STUDIES.map((study) => ({ path: caseStudyHref(study.slug), priority: 0.7, changeFrequency: "monthly" as const })),

@@ -13,6 +13,13 @@ export type Answer = {
   paragraphs: string[];
   items?: AnswerItem[];
   after?: string[];
+  /** Optional chips summarising the answer (service pages only, 2026-11-28). */
+  tags?: { label: string; items: string[] };
+  /** Optional drawing that shows the items from sm up (service pages,
+   *  2026-11-28); phones keep the plain list. */
+  visual?: "reach-map";
+  /** Optional icon before the closing paragraphs (owner, 2026-11-28). */
+  afterIcon?: "google-meet";
 };
 
 export const whoWeWorkWith =
@@ -65,11 +72,13 @@ export const whereAnswer: Answer = {
   paragraphs: ["Mantis Studio is based in Johannesburg and works with clients across South Africa and abroad."],
   items: [
     { label: "Johannesburg and Gauteng", text: ": in person or remotely, whichever suits the project." },
-    { label: "Cape Town and the Western Cape", text: ": remotely, with in-person meetings when I am in Cape Town." },
+    { label: "Cape Town and the Western Cape", text: ": remotely, with in-person meetings when we are in Cape Town." },
     { label: "The rest of South Africa", text: ": remotely." },
     { label: "The UK, Europe and the United States", text: ": remotely." },
   ],
+  visual: "reach-map",
   after: ["Remote projects run on Google Meet calls."],
+  afterIcon: "google-meet",
 };
 
 export const whoAnswer: Answer = { title: "Who we work with", paragraphs: [`Mostly ${whoWeWorkWith}.`] };
@@ -82,7 +91,14 @@ export const quoteSection: Answer = { title: "How pricing works", paragraphs: [p
 
 /** The sections the web design page shares with the answers above. */
 export const sharedServiceSections: Answer[] = [
-  { title: "Who it is for", paragraphs: [`We work with ${whoWeWorkWith}.`] },
+  {
+    title: "Who it is for",
+    paragraphs: [`We work with ${whoWeWorkWith}.`],
+    tags: {
+      label: "Who we work with",
+      items: ["Small businesses", "Redesigns", "Startups", "Agencies", "Engineering and manufacturing"],
+    },
+  },
   whereSection,
   { ...costAnswer, title: "How pricing works" },
   includesAnswer,

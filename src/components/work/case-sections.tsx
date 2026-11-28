@@ -91,11 +91,11 @@ function Compare({ section }: { section: Extract<CaseSection, { kind: "compare" 
             {row.stage && <p className={`${LABEL} px-1 text-foreground/80`}>{row.stage}</p>}
             <div className="grid gap-2 sm:grid-cols-2 sm:gap-3">
               <p className={`rounded-xl bg-foreground/[0.05] px-5 py-4 ${BODY}`}>
-                <span className={`${LABEL} mb-1 block text-[0.7rem] text-foreground/70 sm:hidden`}>{beforeLabel}</span>
+                <span className={`${LABEL} mb-1 block text-xs sm:text-[0.7rem] text-foreground/70 sm:hidden`}>{beforeLabel}</span>
                 {row.before}
               </p>
               <p className="relative rounded-xl bg-white px-5 py-4 font-sans text-sm leading-relaxed text-foreground ring-1 ring-brand/40 sm:text-base">
-                <span className={`${LABEL} mb-1 block text-[0.7rem] text-brand-ink sm:hidden`}>{afterLabel}</span>
+                <span className={`${LABEL} mb-1 block text-xs sm:text-[0.7rem] text-brand-ink sm:hidden`}>{afterLabel}</span>
                 {row.after}
               </p>
             </div>
@@ -116,7 +116,7 @@ function Spotlight({ section }: { section: Extract<CaseSection, { kind: "spotlig
           <span
             key={note.title}
             aria-hidden
-            className="absolute flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand font-mono text-[0.7rem] text-black ring-4 ring-white/80 sm:size-8 sm:text-xs"
+            className="absolute flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand font-mono text-xs text-black ring-4 ring-white/80 sm:size-8"
             style={{ left: `${note.x}%`, top: `${note.y}%` }}
           >
             {i + 1}
@@ -176,7 +176,7 @@ function Outcome({ section }: { section: Extract<CaseSection, { kind: "outcome" 
         {section.stats.map((stat) => (
           // justify-end puts the value at the top in a reversed column, so values line up when a label wraps.
           <div key={stat.label} className="flex flex-col-reverse justify-end gap-2">
-            <dt className={`${LABEL} text-[0.7rem] leading-snug text-background/70 sm:text-xs`}>{stat.label}</dt>
+            <dt className={`${LABEL} text-xs leading-snug text-background/70`}>{stat.label}</dt>
             <dd className="font-display text-3xl tracking-[-0.03em] text-brand sm:text-5xl">{stat.value}</dd>
           </div>
         ))}

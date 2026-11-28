@@ -8,15 +8,19 @@ import { sectionKickerClass } from "@/lib/kicker";
 
 export function ServicesPreview() {
   return (
-    <section className="bg-background px-gutter py-24 sm:py-32">
+    // id: where the old /services URL and every "Services" link now land
+    // (next.config.ts redirect, 2026-11-28).
+    <section id="services" className="scroll-mt-16 bg-background px-gutter py-24 sm:py-32">
       <div className="mx-auto flex max-w-6xl flex-col gap-16">
         <Reveal className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <h2 className={sectionKickerClass}>What We Do</h2>
+          {/* Was "Full breakdown" to the removed Services page; now the
+              main service page, so the home page still links into one. */}
           <Link
-            href="/services"
+            href="/services/web-design-and-development"
             className="tap-target relative font-mono text-xs uppercase tracking-[0.15em] text-foreground hover:text-brand-ink"
           >
-            Full breakdown &rarr;
+            Web Design &amp; Development &rarr;
           </Link>
         </Reveal>
 

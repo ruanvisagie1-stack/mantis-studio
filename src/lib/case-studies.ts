@@ -63,7 +63,8 @@ export type CaseStudy = {
   name: string;
   /** The page's one-line brief, its h1 subtitle. */
   title: string;
-  /** Card label and blurb on the Product & UX page. */
+  /** Card label and blurb on the Product & UX page: a plain overview, no
+   *  figures (owner, 2026-11-28; the numbers live in the case study). */
   category: string;
   blurb: string;
   facts: { label: string; value: string }[];
@@ -121,7 +122,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "CRM Platform",
     title: "Rebuilding a SaaS dashboard from the ground up.",
     category: "SaaS",
-    blurb: "A cluttered SaaS dashboard rebuilt around sidebar-first navigation. 9 user flows, 7 → 2 clicks per task.",
+    blurb: "A cluttered SaaS dashboard redesigned around clear navigation, so people can sign up, review data and find what they need.",
     facts: [
       { label: "Type", value: "SaaS · Web app · Full redesign" },
       { label: "Scope", value: "9 flows · Sidebar-first navigation" },
@@ -222,7 +223,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "CULT Fitness",
     title: "A fitness app designed for the moment of use.",
     category: "iOS app",
-    blurb: "A focused fitness app for Malkoppi, designed for the moment of use. 14 hi-fi screens, 6 core flows.",
+    blurb: "A fitness app for Malkoppi that brings workouts, progress, nutrition and profile into one focused experience, built for quick glances mid-workout.",
     facts: [
       { label: "Type", value: "iOS app · UI/UX design · Design system" },
       { label: "Scope", value: "14 hi-fi screens · 6 core flows" },
@@ -320,7 +321,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "ClarityHR",
     title: "Redesigning the employee onboarding experience.",
     category: "Web app",
-    blurb: "HR onboarding platform that guides new hires from offer to full productivity. 16 user flows, 8 hi-fi screens.",
+    blurb: "An onboarding platform that guides new hires from offer to full productivity, replacing scattered emails and spreadsheets with one clear journey.",
     facts: [
       { label: "Type", value: "HR · Web app · UI/UX design" },
       { label: "Scope", value: "16 flows · 8 hi-fi screens" },
@@ -417,7 +418,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "Recurring Invoices",
     title: "Recurring invoices for an SME accounting platform.",
     category: "SaaS feature",
-    blurb: "Recurring invoices for an SME accounting platform: automation balanced with error prevention.",
+    blurb: "Recurring invoices for an SME accounting platform: repeat invoices sent automatically, with full control over what goes out, to whom and when.",
     facts: [
       { label: "Type", value: "SaaS feature · UX design · Accounting" },
       { label: "Scope", value: "Make recurring · Schedules · Alerts" },

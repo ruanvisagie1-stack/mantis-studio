@@ -65,7 +65,7 @@ const OUTCOMES: { id: Outcome; title: string }[] = [
 
 const LAST_STEP = 3;
 const STEP_MS = 1100;
-const LABEL = "font-mono text-[0.7rem] uppercase tracking-[0.16em]";
+const LABEL = "font-mono text-xs sm:text-[0.7rem] uppercase tracking-[0.16em]";
 const EASE = "transition-[background-color,color,box-shadow,opacity,border-color] duration-500 motion-reduce:transition-none";
 
 /** A node on the canvas: white until the path reaches it, then dark. */

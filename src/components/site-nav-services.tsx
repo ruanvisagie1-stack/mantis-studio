@@ -7,7 +7,8 @@ import { CORE_SERVICE_PAGES, EXTRA_SERVICE_PAGES, WEB_DESIGN_HREF, type ServiceP
 
 // The bar's Services dropdown (2026-11-27, the user's call): the lead
 // service first with its green dot, then the core and "Also available"
-// service pages (lib/nav-links.ts), then the whole Services page. Same
+// service pages (lib/nav-links.ts). The All Services link went with that
+// page (2026-11-28). Same
 // panel as the Portfolio dropdown and the site menu.
 
 const LABEL = `${TYPE} px-[5px] py-[5px] text-white/60`;
@@ -37,10 +38,6 @@ export function ServicesMenu({ id, menuRef, onNavigate }: ServicesMenuProps) {
 
       <Group label="Core" pages={CORE_SERVICE_PAGES} onNavigate={onNavigate} />
       <Group label="Also available" pages={EXTRA_SERVICE_PAGES} onNavigate={onNavigate} />
-
-      <div className="border-t border-white/15 pt-3">
-        <ScrambleLink href="/services" label="All services →" onClick={onNavigate} className={ITEM} />
-      </div>
     </nav>
   );
 }

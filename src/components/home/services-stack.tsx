@@ -3,7 +3,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import type { CustomizedCard, Service } from "@/lib/content";
-import { SERVICE_DISC, SERVICE_DISC_INK } from "@/lib/service-accents";
 import { ROUTER_STICKY_TOP } from "@/lib/cables/routers";
 import { ServiceCard, serviceIcons as icons } from "@/components/service-card";
 
@@ -35,7 +34,6 @@ type ServicesStackProps = {
 
 export function ServicesStack({ services, customized, aside }: ServicesStackProps) {
   const asideRef = useRef<HTMLDivElement>(null);
-  const columnRef = useRef<HTMLDivElement>(null);
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const counterRef = useRef<HTMLSpanElement>(null);
@@ -69,15 +67,16 @@ export function ServicesStack({ services, customized, aside }: ServicesStackProp
       // component's own tweens (GSAP's pin machinery is the only thing that
       // ever sets its `position`) makes refresh safe regardless of when it
       // fires.
-      // Beside the router, the cards pin partway down it (PIN_DEPTH), and
-      // the column starts that far down too, so before and during pinning
-      // the stack sits level with the machine's upper body.
+      // Beside the router, the cards pin partway down it (PIN_DEPTH), so
+      // while stacking they sit level with the machine's upper body. The
+      // column no longer starts that far down (owner, 2026-11-28): the
+      // padding left ~280px of empty page under "What We Do" before the
+      // first card, so the cards now start right under the label and
+      // scroll up to the pin point.
       const asideEl = asideRef.current;
       const sticky = asideEl?.querySelector<HTMLElement>("[data-router-sticky]");
-      const column = columnRef.current;
       const besideRouter = Boolean(sticky) && window.matchMedia(ASIDE_QUERY).matches;
       const pinOffset = besideRouter && sticky ? Math.round(sticky.offsetHeight * PIN_DEPTH) : 0;
-      if (column) column.style.paddingTop = pinOffset ? `${pinOffset}px` : "";
       const pinTop = NAV_CLEARANCE + pinOffset;
 
       // Uniform stack (2026-10-09): briefs wrap to one, two or three
@@ -172,7 +171,6 @@ export function ServicesStack({ services, customized, aside }: ServicesStackProp
       return () => {
         window.removeEventListener("resize", sizeAside);
         if (asideEl) asideEl.style.height = "";
-        if (column) column.style.paddingTop = "";
         counterTrigger.kill();
         scrollTriggers.forEach((st) => st.kill());
         timelines.forEach((tl) => tl.kill());
@@ -200,7 +198,6 @@ export function ServicesStack({ services, customized, aside }: ServicesStackProp
         </div>
       )}
       <div
-        ref={columnRef}
         className="mx-auto w-full max-w-[30rem] lg:order-1 lg:mx-0 lg:max-w-none"
       >
         {/* The cards are solid and pin over each other, so their text rects
@@ -227,8 +224,6 @@ export function ServicesStack({ services, customized, aside }: ServicesStackProp
                     title={service.title}
                     description={service.description}
                     icon={icons[i]}
-                    disc={SERVICE_DISC}
-                    ink={SERVICE_DISC_INK}
                     dark={isCustomized}
                   />
                 </div>

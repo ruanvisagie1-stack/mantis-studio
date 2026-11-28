@@ -64,16 +64,17 @@ export type Tool = {
 export type ToolGroup = { label: string; tools: Tool[] };
 
 // Ordered by discipline (user's list, 2026-09-27; Webflow replaced 3ds
-// Max). Webflow and Higgsfield marks were cut out of the user's app-icon
+// Max, and 3ds Max came back 2026-11-28 with the owner's mark). Webflow and Higgsfield marks were cut out of the user's app-icon
 // renders (image-src/toolkit/logos/) as one-colour alpha PNGs, so they
 // print in the same ink as the Simple Icons SVGs.
 export const toolGroups: ToolGroup[] = [
   {
     label: "Design & 3D",
     tools: [
-      { name: "Figma", icon: "/brand/tools/figma.svg" },
+      { name: "Figma", icon: "/brand/tools/figma.png" },
       { name: "Affinity", icon: "/brand/tools/affinity.png" },
       { name: "Blender", icon: "/brand/tools/blender.svg" },
+      { name: "3ds Max", icon: "/brand/tools/3dsmax.png" },
     ],
   },
   {
@@ -82,6 +83,7 @@ export const toolGroups: ToolGroup[] = [
       { name: "Framer", icon: "/brand/tools/framer.svg" },
       { name: "Webflow", icon: "/brand/tools/webflow.png" },
       { name: "Next.js", icon: "/brand/tools/nextdotjs.svg" },
+      { name: "Tailwind", icon: "/brand/tools/tailwindcss.svg" },
     ],
   },
   {
@@ -90,6 +92,8 @@ export const toolGroups: ToolGroup[] = [
       { name: "GSAP", icon: "/brand/tools/gsap.svg" },
       { name: "Claude", icon: "/brand/tools/claude.svg" },
       { name: "Higgsfield", icon: "/brand/tools/higgsfield.png" },
+      // Nano Banana Pro, short so it fits one line; mark from the owner (2026-11-28).
+      { name: "Nano Banana", icon: "/brand/tools/nano-banana.png" },
     ],
   },
 ];
@@ -102,7 +106,7 @@ export type WorkflowStep = { stage: string; line: string; tools: string[] };
 export const workflowSteps: WorkflowStep[] = [
   { stage: "Brief & research", line: "Audit the goals, map the problem.", tools: ["Claude", "Figma"] },
   { stage: "Design", line: "Structure first, then surface.", tools: ["Figma", "Affinity"] },
-  { stage: "Visualise", line: "3D, renders and motion.", tools: ["Blender", "Higgsfield"] },
+  { stage: "Visualise", line: "3D, renders and motion.", tools: ["Blender", "3ds Max", "Higgsfield"] },
   {
     stage: "Build",
     line: "Prototype to production.",
@@ -138,7 +142,7 @@ export const primaryServices: Service[] = [
     description: "Chat assistants, WhatsApp bots, booking and quote automation, and internal tools built around your procedures.",
   },
   {
-    title: "3D, AI Visuals & Renders",
+    title: "3D & AI Visuals & Renders",
     description: "Interior, architectural and product renders, plus AI generated images and video.",
   },
 ];

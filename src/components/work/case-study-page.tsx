@@ -31,7 +31,7 @@ function ClientChip({ study }: { study: CaseStudy }) {
       />
       <span aria-hidden className="h-8 w-px bg-background/15" />
       <span className="flex flex-col">
-        <span className={`${LABEL} text-[0.7rem] text-background/70`}>Client</span>
+        <span className={`${LABEL} text-xs sm:text-[0.7rem] text-background/70`}>Client</span>
         <span className="font-sans text-sm">{client}</span>
       </span>
     </p>
@@ -64,8 +64,8 @@ function Header({ study }: { study: CaseStudy }) {
         <dl className="flex flex-col self-end border-b border-foreground/10">
           {study.facts.map((fact) => (
             <div key={fact.label} className="grid grid-cols-[6.5rem_1fr] gap-3 border-t border-foreground/10 py-3">
-              <dt className={`${LABEL} text-[0.7rem] text-foreground/70`}>{fact.label}</dt>
-              <dd className={`${LABEL} text-[0.7rem] leading-relaxed text-foreground`}>{fact.value}</dd>
+              <dt className={`${LABEL} text-xs sm:text-[0.7rem] text-foreground/70`}>{fact.label}</dt>
+              <dd className={`${LABEL} text-xs sm:text-[0.7rem] leading-relaxed text-foreground`}>{fact.value}</dd>
             </div>
           ))}
         </dl>
@@ -92,7 +92,7 @@ function Cover({ study }: { study: CaseStudy }) {
   return (
     <div className="flex flex-col gap-3">
       {study.note && (
-        <p className={`${LABEL} w-fit rounded-md bg-foreground px-3 py-1.5 text-[0.7rem] text-background`}>{study.note}</p>
+        <p className={`${LABEL} w-fit rounded-md bg-foreground px-3 py-1.5 text-xs sm:text-[0.7rem] text-background`}>{study.note}</p>
       )}
       {mockup ? (
         <div className="flex items-center justify-center rounded-3xl bg-white px-6 py-10 sm:px-12 sm:py-16">

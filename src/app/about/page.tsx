@@ -13,7 +13,7 @@ import { WebPageJsonLd } from "@/components/web-page-json-ld";
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
   title: "Who We Are | Mantis Studio",
-  description: "Ruan Visagie: from ISO audited fabrication floors to independent UX consulting.",
+  description: "Mantis Studio is an independent design studio in Johannesburg, led by Ruan Visagie, with 14 years of QA/QC behind it.",
 };
 
 // The page opens on a black hero, so the mobile status bar matches it.
@@ -31,12 +31,12 @@ const values = [
   {
     title: "Held to Spec",
     description:
-      "Nothing ships until it holds up under inspection: an instinct carried over from 14 years of client and in house compliance audits on a fabrication floor, now applied to interfaces instead of steel.",
+      "Nothing ships until it holds up under inspection: an instinct carried over from 14 years of client and in-house compliance audits on a fabrication floor, now applied to interfaces instead of steel.",
   },
   {
     title: "One Set of Hands",
     description:
-      "Fewer hands, fewer handoffs. One person carries every project from first sketch to shipped code, so nothing gets diluted in a handoff that never happens.",
+      "Fewer hands, fewer handoffs. One person carries every project from first sketch to launch, so nothing gets diluted in a handoff that never happens.",
   },
   {
     title: "Still Watching After Launch",
@@ -46,8 +46,9 @@ const values = [
 ];
 
 const bio = [
-  "Mantis Studio is an independent design studio in Johannesburg, South Africa, led by Ruan Visagie. We design and build websites, digital products, agentic experiences, and 3D visuals, carrying every project from first sketch to shipped code.",
-  "Before design, I spent 14 years in QA/QC across energy, mining, and fabrication, running client and in house compliance audits. That standard comes with me: considered work, clear communication, and nothing shipped until it holds up.",
+  "Mantis Studio is an independent design studio in Johannesburg, South Africa, led by Ruan Visagie. We design and build websites, digital products, AI agents and automation, and 3D renders and AI visuals, carrying every project from first sketch to launch.",
+  // Owner's wording (2026-11-28), in one voice: "we" for the studio, Ruan by name.
+  "Before design, Ruan spent 14 years in QA/QC across energy, mining, and fabrication, running client and in-house compliance audits. That standard comes with us: considered work, clear communication, and nothing shipped until it holds up.",
 ];
 
 export default function AboutPage() {

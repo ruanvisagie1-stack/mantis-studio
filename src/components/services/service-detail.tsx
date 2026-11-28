@@ -2,14 +2,16 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { LiquidImage } from "@/components/liquid-image";
-import { AnswerBlock } from "@/components/answer-block";
+import { ChapterIndex } from "@/components/services/chapter-index";
+import { ServiceChapter, ServiceSteps, chapterId } from "@/components/services/service-chapter";
 import { closingSectionClass, sectionKickerClass, sectionKickerDarkClass } from "@/lib/kicker";
 import { ScrambleInText } from "@/components/scramble-in-text";
 import { ScrollRevealText } from "@/components/scroll-reveal-text";
 import { ContactCard } from "@/components/services/contact-card";
 import type { Answer } from "@/lib/answers";
 import { ProjectCard, type Project } from "@/components/services/project-card";
-import { RenderGallery, type GalleryItem } from "@/components/services/render-gallery";
+import type { GalleryItem } from "@/components/services/render-gallery";
+import { RenderShowcase } from "@/components/services/render-showcase";
 import { WorkGrid } from "@/components/work/work-grid";
 import { RouterMachine } from "@/components/cables/router-machine";
 import type { RouterId } from "@/lib/cables/routers";
@@ -41,6 +43,9 @@ export type ServiceDetail = {
   /** The closing contact card: only the Web Design page has it (owner,
    *  2026-11-27). */
   contact?: boolean;
+  /** Optional piece above the first section, e.g. the Quality page's
+   *  "Also Available" cards (also-available-cards.tsx). */
+  overview?: ReactNode;
   /** Optional wide interactive piece after the first section, e.g. the AI
    *  page's agent flow (agent-flow.tsx). */
   feature?: ReactNode;
@@ -74,6 +79,10 @@ function ServiceHero({ base, alt }: { base: string; alt: string }) {
  *  into the footer. Text first, so Google and its AI answers can read it. */
 export function ServiceDetailPage({ page }: { page: ServiceDetail }) {
   const [first, ...rest] = page.sections;
+  const chapters = [...page.sections, ...(page.steps ? [page.steps] : [])].map(({ title }) => ({
+    id: chapterId(title),
+    title,
+  }));
   return (
     <>
       {page.hero && <ServiceHero base={page.hero.base} alt={page.hero.alt} />}
@@ -89,7 +98,7 @@ export function ServiceDetailPage({ page }: { page: ServiceDetail }) {
           <Reveal className={`${page.router ? "min-w-0 flex-1" : "mx-auto"} max-w-3xl pr-8 sm:pr-0`}>
             {/* The boxed section label used on the other pages ("WHAT WE DO"),
               kept as the link back to Services. */}
-            <Link href="/services" className={`tap-target relative ${sectionKickerClass} transition-colors hover:bg-foreground/[0.12]`}>
+            <Link href="/#services" className={`tap-target relative ${sectionKickerClass} transition-colors hover:bg-foreground/[0.12]`}>
               Services
             </Link>
             {/* Same entrance and scroll reveal as the home and Who We Are
@@ -127,70 +136,71 @@ export function ServiceDetailPage({ page }: { page: ServiceDetail }) {
       {page.gallery && (
         <section className={`${closingSectionClass} px-gutter py-24 sm:py-32`}>
           {/* pr-8 below sm: the page cable's lane on phones, as below. */}
-          <Reveal className="mx-auto max-w-6xl pr-8 sm:pr-0">
+          {/* 7xl, wider than the page's 6xl: the stack shares the row with
+              its details panel and must stay at least as big as it was on
+              its own (owner, 2026-11-28: "now too small"). */}
+          <Reveal className="mx-auto max-w-7xl pr-8 sm:pr-0">
             <h2 className={`${sectionKickerDarkClass} mb-8`}>{page.gallery.title}</h2>
-            <RenderGallery items={page.gallery.items} />
+            <RenderShowcase items={page.gallery.items} />
           </Reveal>
         </section>
       )}
 
       {/* The text runs on the off-white body, like Home and Services; black
           is kept for the showcase bands above and the closing contact and
-          footer (owner, 2026-11-27). */}
+          footer (owner, 2026-11-27). From lg a sticky chapter index runs
+          beside it (owner's pick, 2026-11-28). */}
       <section className="bg-background px-gutter py-24 text-foreground sm:py-32">
         {/* pr-8 below sm: a free lane for the page cable on phones. */}
-        <Reveal className="mx-auto flex max-w-3xl flex-col gap-12 pr-8 sm:pr-0">
-          {/* What the service is, then the proof (projects and the
-              portfolio link), then the practical answers. */}
-          {first && <AnswerBlock answer={first} />}
+        <div className="mx-auto max-w-6xl pr-8 sm:pr-0 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
+          <ChapterIndex chapters={chapters} />
+          <div className="mx-auto flex max-w-3xl flex-col gap-20 lg:mx-0 lg:max-w-none">
+            {/* What the service is, then the proof (projects and the
+                portfolio link), then the practical answers. */}
+            {page.overview}
+            {first && <ServiceChapter answer={first} number={1} />}
 
-          {page.feature && (
-            // From sm it breaks out of the text column to the page's 6xl width.
-            <div className="relative sm:left-1/2 sm:w-[calc(100vw-2*var(--gutter))] sm:max-w-6xl sm:-translate-x-1/2">
-              {page.feature}
-            </div>
-          )}
+            {page.feature && (
+              // From sm it breaks out of the text column to the page's 6xl
+              // width; from lg it widens left over the index, covering it
+              // while it passes.
+              <div className="relative sm:left-1/2 sm:w-[calc(100vw-2*var(--gutter))] sm:max-w-6xl sm:-translate-x-1/2 lg:left-0 lg:z-10 lg:-ml-[18rem] lg:w-auto lg:max-w-none lg:translate-x-0 lg:bg-background">
+                {page.feature}
+              </div>
+            )}
 
-          {page.projects && (
-            <div className="flex flex-col gap-6">
-              <h2 className="font-display font-medium text-2xl tracking-[-0.01em] text-foreground sm:text-3xl">
-                {page.projects.title}
-              </h2>
-              <ul className="grid gap-3 sm:grid-cols-3">
-                {page.projects.items.map((project, i) => (
-                  <ProjectCard key={project.name} project={project} index={i + 1} />
-                ))}
-              </ul>
-            </div>
-          )}
+            {page.projects && (
+              <Reveal className="flex flex-col gap-6">
+                <h2 className="font-display font-medium text-2xl tracking-[-0.01em] text-foreground sm:text-3xl">
+                  {page.projects.title}
+                </h2>
+                <ul className="grid gap-3 sm:grid-cols-3">
+                  {page.projects.items.map((project, i) => (
+                    <ProjectCard key={project.name} project={project} index={i + 1} />
+                  ))}
+                </ul>
+              </Reveal>
+            )}
 
-          {page.link && (
-            <a
-              href={page.link.href}
-              {...(page.link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="-mt-6 w-fit font-sans text-base text-foreground underline underline-offset-4 hover:text-brand-ink sm:text-lg"
-            >
-              {page.link.label}
-            </a>
-          )}
+            {page.link && (
+              <a
+                href={page.link.href}
+                {...(page.link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="-mt-12 w-fit font-sans text-base text-foreground underline underline-offset-4 hover:text-brand-ink sm:text-lg"
+              >
+                {page.link.label}
+              </a>
+            )}
 
-          {rest.map((section) => (
-            <AnswerBlock key={section.title} answer={section} />
-          ))}
+            {rest.map((section, i) => (
+              <ServiceChapter key={section.title} answer={section} number={i + 2} />
+            ))}
 
-          {page.steps && (
-            <div className="flex flex-col gap-3">
-              <h2 className="font-display font-medium text-2xl tracking-[-0.01em] text-foreground sm:text-3xl">
-                {page.steps.title}
-              </h2>
-              <ol className="flex list-decimal flex-col gap-3 pl-6 font-sans text-lg leading-relaxed text-foreground/70 sm:text-xl">
-                {page.steps.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ol>
-            </div>
-          )}
-        </Reveal>
+            {page.steps && (
+              <ServiceSteps title={page.steps.title} items={page.steps.items} number={page.sections.length + 1} />
+            )}
+          </div>
+        </div>
       </section>
 
       {/* The page's one contact block: the Services closing card (email and

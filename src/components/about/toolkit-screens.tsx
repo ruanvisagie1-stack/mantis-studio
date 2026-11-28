@@ -64,7 +64,9 @@ function Tools() {
   return (
     <>
       <h3 className={`${TITLE} text-[120px]`}>Tools</h3>
-      <div className="mt-16 grid grid-cols-3 gap-x-10">
+      {/* Columns hug their widest row and spread edge to edge: equal thirds
+          pushed "Nano Banana" past the board's right padding (2026-11-28). */}
+      <div className="mt-16 grid grid-cols-[repeat(3,max-content)] justify-between gap-x-8">
         {toolGroups.map((group) => (
           <div key={group.label} className="flex flex-col gap-12">
             <p className={`${MONO} text-[28px] opacity-60`}>{group.label}</p>
@@ -73,7 +75,7 @@ function Tools() {
             {group.tools.map((tool) => (
               <div key={tool.name} className="flex h-[68px] items-center gap-5">
                 <ToolMark tool={tool} size={68} />
-                <span className="font-sans text-[36px] font-medium leading-none">{tool.name}</span>
+                <span className="whitespace-nowrap font-sans text-[36px] font-medium leading-none">{tool.name}</span>
               </div>
             ))}
           </div>

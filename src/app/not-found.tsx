@@ -27,7 +27,7 @@ export default function NotFound() {
           <Link href="/" className={LINK}>
             Back to home &rarr;
           </Link>
-          <Link href="/services" className={LINK}>
+          <Link href="/#services" className={LINK}>
             See services &rarr;
           </Link>
         </div>
