@@ -6,6 +6,17 @@ import { MachineBay } from "@/components/cables/machine-bay";
 import { PORTFOLIOS, studio } from "@/lib/content";
 import { ContactCta } from "@/components/home/contact-cta";
 import { WEB_DESIGN_HREF } from "@/lib/nav-links";
+import { SITE_UPDATED } from "@/lib/site";
+
+// The visible twin of the home page's JSON-LD dateModified (Google wants
+// the date on the page too; geo audit G-DATES, 2026-11-27). UTC so server
+// and browser format the same day.
+const updatedLabel = new Date(`${SITE_UPDATED}T00:00:00Z`).toLocaleDateString("en-ZA", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 // Layout after the user's reference, breathing-footer.framer.website,
 // measured live at 1440px (2026-09-27): a brand block (mark and a
@@ -148,6 +159,9 @@ export function SiteFooter() {
           <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>
               &copy; {year} {studio.name}
+            </span>
+            <span>
+              Updated <time dateTime={SITE_UPDATED}>{updatedLabel}</time>
             </span>
             <FooterLink href="/privacy-policy" className={LINK_HIT}>Privacy Policy</FooterLink>
           </p>

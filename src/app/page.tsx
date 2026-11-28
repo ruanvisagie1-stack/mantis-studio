@@ -6,6 +6,11 @@ import { HowWeWorkPreview } from "@/components/home/how-we-work-preview";
 import { AboutTeaser } from "@/components/home/about-teaser";
 import type { Metadata } from "next";
 import { businessJsonLd } from "@/lib/business-json-ld";
+import { timeAnswer } from "@/lib/answers";
+import { faqJsonLd } from "@/lib/faq-json-ld";
+
+// The timeline answer shown in How We Work, as FAQ markup (geo audit, 2026-11-27).
+const homeFaq = faqJsonLd([{ question: timeAnswer.title, answer: timeAnswer }]);
 
 // What and where in the title, the terms people search (search report F1, 2026-11-27).
 export const metadata: Metadata = {
@@ -19,6 +24,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: businessJsonLd }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeFaq }} />
       <Hero />
       <Positioning />
       <ThreeScreensBand />

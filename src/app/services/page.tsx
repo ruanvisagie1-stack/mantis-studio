@@ -12,6 +12,14 @@ import { primaryServices, secondaryServices } from "@/lib/content";
 import { LiquidImage } from "@/components/liquid-image";
 import { AnswerBlock } from "@/components/answer-block";
 import { costAnswer, whereAnswer, whoAnswer } from "@/lib/answers";
+import { faqJsonLd } from "@/lib/faq-json-ld";
+
+// The three answers shown below, as FAQ markup for AI search (geo audit, 2026-11-27).
+const servicesFaq = faqJsonLd([
+  { question: costAnswer.title, answer: costAnswer },
+  { question: "Where does Mantis Studio work?", answer: whereAnswer },
+  { question: "Who does Mantis Studio work with?", answer: whoAnswer },
+]);
 
 export const metadata: Metadata = {
   alternates: { canonical: "/services" },
@@ -27,6 +35,7 @@ export const viewport: Viewport = { themeColor: PALETTE.black };
 export default function ServicesPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: servicesFaq }} />
       {/* Hero: a 21:9 still (docs/services-hero-prompt.md): a lightbox
           pavilion in a dark hall, the green mantis on its black end panel
           and "Mantis Studio Services" along its side. From lg it covers

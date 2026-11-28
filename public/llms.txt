@@ -1,0 +1,32 @@
+# Mantis Studio
+
+> Design and development studio in Johannesburg, South Africa, run by Ruan Visagie. Web design and development, product and UX design, AI agents and automation, and 3D, AI visuals and renders. Websites start from R5,000, with a free consultation and a fixed quote before work begins.
+
+Mantis Studio works with small businesses, startups, agencies and engineering and manufacturing companies, in person in Johannesburg and Gauteng and remotely across South Africa, the UK, Europe and the United States.
+
+Contact: info@mantisstudio.co.za, +27 82 300 7854 (phone and WhatsApp).
+
+## Services
+
+- [Services overview](https://www.mantisstudio.co.za/services): every service, prices, where we work and who we work with
+- [Web design and development](https://www.mantisstudio.co.za/services/web-design-and-development): websites for small businesses, startups and engineering firms; prices, timelines and what a custom website includes
+- [Product and UX design](https://www.mantisstudio.co.za/services/product-and-ux-design): product, UX and UI design for platforms, dashboards and mobile apps, from user flows to a component system
+- [AI agents and automation](https://www.mantisstudio.co.za/services/ai-agents-and-automation): chat assistants, WhatsApp bots, booking and quote automation, and internal tools built around your own procedures
+- [3D, AI visuals and renders](https://www.mantisstudio.co.za/services/3d-ai-visuals-and-renders): interior, architectural and product renders, and AI generated images and video
+- [Quality and delivery](https://www.mantisstudio.co.za/services/quality-and-delivery): ISO 9001 quality systems, audit readiness, QC inspections and project delivery for fabrication, manufacturing and construction
+
+## Case studies
+
+- [CRM Platform](https://www.mantisstudio.co.za/services/product-and-ux-design/crm-platform)
+- [CULT Fitness](https://www.mantisstudio.co.za/services/product-and-ux-design/cult-fitness)
+- [ClarityHR](https://www.mantisstudio.co.za/services/product-and-ux-design/clarityhr)
+- [Recurring Invoices](https://www.mantisstudio.co.za/services/product-and-ux-design/recurring-invoices)
+- [Mantis Studio](https://www.mantisstudio.co.za/services/product-and-ux-design/mantis-studio)
+
+## About
+
+- [Who we are](https://www.mantisstudio.co.za/about): Ruan Visagie, from ISO audited fabrication floors to independent UX consulting
+
+## Optional
+
+- [Privacy policy](https://www.mantisstudio.co.za/privacy-policy)
