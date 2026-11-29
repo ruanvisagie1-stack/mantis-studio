@@ -1,8 +1,6 @@
-import type { ReactNode } from "react";
 import { LiveClock } from "@/components/live-clock";
-import { InstagramIcon, LinkedInIcon } from "@/components/icons";
 import { FooterLink } from "@/components/footer-link";
-import { MachineBay } from "@/components/cables/machine-bay";
+import { FooterBand } from "@/components/footer-band";
 import { PORTFOLIOS, studio } from "@/lib/content";
 import { ContactCta } from "@/components/home/contact-cta";
 import { WEB_DESIGN_HREF } from "@/lib/nav-links";
@@ -18,160 +16,104 @@ const updatedLabel = new Date(`${SITE_UPDATED}T00:00:00Z`).toLocaleDateString("e
   timeZone: "UTC",
 });
 
-// Layout after the user's reference, breathing-footer.framer.website,
-// measured live at 1440px (2026-09-27): a brand block (mark and a
-// one-line tagline) beside link columns with accent
-// labels, a divider, and a copyright bar pinned to the bottom, on a plain
-// black band (the reference's drifting glows and a plus-mark grid were
-// tried and removed by request, 2026-09-27, as was its rounded top edge,
-// which let the page background show at the corners).
-// Type and rhythm follow the reference: 14px links 38px apart, 12px
-// wide-tracked labels, 12px bottom bar. The reference's "Let's talk"
-// button and an Email link were dropped by request: the contact block
-// above the footer already offers email and WhatsApp.
-// Audit pass: only real link groups get a column (the old "Info" column
-// mixed a link with plain text), so Privacy, the location and the live
-// clock moved to the bottom bar, and the tagline no longer repeats there.
-// The footer stays in the open black left of the footer machine: from lg
-// it ends at 54vw (the glass pavilion starts at ~58vw, machines.ts),
-// measured from the page column's left edge.
-// 2026-09-27 pass: the lightbox frame shrank (54% -> 40% wide), so the
-// band dropped from 40.5vw to 30vw tall and lost the dead black above the
-// bottom bar; the content moved onto the page column; links got 44px tap
-// rows on phones.
-// 2026-10-03 compaction (user: "long footer, big sections of black"):
-// brand and link columns now share one row from lg (was xl), so at
-// 1024-1279 the brand no longer stacks above the links; the content is
-// narrowed from 64vw to 54vw so the two link columns sit together
-// instead of spanning the band; tighter row gaps. ~140px shorter at lg.
+// After macmillan.studio's footer (owner, 2026-11-29; replaces the
+// breathing-footer column layout of 2026-09-27, kept in
+// backup/saapro-type-macmillan-footer-2026-11-29/): a full-screen Moss band
+// (footer-band.tsx), a live clock in the top corner, the wordmark set
+// huge across the width in two staggered lines, then one row in the
+// reference's style (place and coordinates, socials with arrows, contact,
+// copyright). Everything the old footer carried stays, in a quiet second
+// row: the studio links, portfolios, affiliates, Privacy and the
+// Updated date Google reads.
+// The top right corner belongs to the fixed logo and the bottom right to
+// the menu button (site-nav.tsx), so the clock sits top left and both rows
+// keep clear of the button on the right.
 
-const LABEL = "font-mono text-[12px] uppercase tracking-[0.22em] text-brand";
-const LINKS = "flex flex-col items-start font-sans text-[14px] leading-5 text-off-white/70 sm:gap-[18px]";
-/** 44px tap rows on phones; the reference's 38px rhythm from sm. */
-const LINK_HIT = "py-3 sm:py-0";
-/** 14px marks beside the Connect labels, matching the 14px link text. */
-const ICON = "size-3.5 shrink-0";
+// Johannesburg's city-centre coordinates, the reference's location line.
+const COORDS = "26.2041° S, 28.0473° E";
+const ROW = "font-sans text-lg leading-[1.3] tracking-[-0.01em] text-sprout sm:text-xl";
+const QUIET = "font-sans text-sm leading-5 tracking-[-0.01em] text-on-moss-500";
+/** 44px tap rows on phones. */
+const LINK_HIT = "py-2.5 sm:py-0";
 
-/** A brand mark that is a solid glyph on transparent (public/brand/tools),
- *  used as a mask over currentColor so it matches its label and flips with
- *  it on hover (FooterLink renders its children twice). */
-function MaskMark({ src }: { src: string }) {
+/** An external link with the reference's trailing arrow. */
+function Out({ href, children, sponsored }: { href: string; children: string; sponsored?: boolean }) {
   return (
-    <span
-      aria-hidden
-      className={`${ICON} bg-current [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]`}
-      style={{ maskImage: `url(${src})` }}
-    />
+    <FooterLink href={href} external sponsored={sponsored} className={LINK_HIT}>
+      {children}&nbsp;&#8599;
+    </FooterLink>
   );
 }
-
-/** Label with its mark after the word, so the column's labels stay
- *  left-aligned. */
-function Labelled({ icon, children }: { icon: ReactNode; children: ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-2">
-      {children}
-      {icon}
-    </span>
-  );
-}
-/** A plain five-point star for the Google review link (no Google logo). */
-function StarIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" className={ICON} fill="currentColor">
-      <path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z" />
-    </svg>
-  );
-}
-
-const META ="font-mono text-[12px] uppercase tracking-[0.12em] text-off-white/55";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
+  const city = studio.location.split(",")[0];
 
   return (
-    <MachineBay lead={<ContactCta />}>
-      <div className="relative flex flex-1 flex-col justify-between gap-10 lg:max-w-[calc(54vw-max(2.5rem,(100vw-72rem)/2))] lg:gap-12">
-        <div className="flex flex-col gap-10 lg:flex-row lg:justify-between lg:gap-10">
-          <div className="flex max-w-[19rem] flex-col items-start lg:max-w-[14rem] xl:max-w-[16rem]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/mantis-studio-white.svg"
-              alt="Mantis Studio"
-              width={32}
-              height={48}
-              className="block h-12 w-auto"
-            />
-            <p className="mt-5 font-sans text-[14px] leading-[1.6] text-off-white/70">
-              Design and development studio in {studio.location.split(",")[0]}. Built to outlast time.
-            </p>
-          </div>
+    <FooterBand lead={<ContactCta />}>
+      <p className={`flex items-center gap-2 ${ROW}`}>
+        <span aria-hidden className="size-2.5 bg-sprout/60" />
+        <LiveClock />
+        <span>SAST</span>
+      </p>
 
-          <div className="grid grid-cols-2 gap-x-10 sm:grid-cols-[repeat(2,minmax(7.5rem,auto))] sm:gap-x-12 xl:gap-x-16">
-            <div className="flex flex-col gap-6">
-              <p className={LABEL}>Studio</p>
-              <nav aria-label="Footer" className={LINKS}>
-                <FooterLink href={WEB_DESIGN_HREF} className={LINK_HIT}>Web Design</FooterLink>
-                <FooterLink href="/#services" className={LINK_HIT}>Services</FooterLink>
-                <FooterLink href="/about" className={LINK_HIT}>Who We Are</FooterLink>
-                {PORTFOLIOS.map((portfolio) => (
-                  <FooterLink key={portfolio.href} href={portfolio.href} external className={LINK_HIT}>
-                    {portfolio.label}
-                  </FooterLink>
-                ))}
-              </nav>
-            </div>
-            <div className="flex flex-col gap-6">
-              <p className={LABEL}>Connect</p>
-              <div className={LINKS}>
-                {/* Visible as text so Google can match it to the Business Profile. */}
-                <FooterLink href={`tel:${studio.phoneHref}`} className={LINK_HIT}>
-                  {studio.phone}
-                </FooterLink>
-                {/* break-all: the address is wider than the column on a 320px phone. */}
-                <FooterLink href={`mailto:${studio.email}`} className={`${LINK_HIT} max-w-full break-all`}>
-                  {studio.email}
-                </FooterLink>
-                <FooterLink href={studio.social.linkedin} external className={LINK_HIT}>
-                  <Labelled icon={<LinkedInIcon className={ICON} />}>LinkedIn</Labelled>
-                </FooterLink>
-                <FooterLink href={studio.social.instagram} external className={LINK_HIT}>
-                  <Labelled icon={<InstagramIcon className={ICON} />}>Instagram</Labelled>
-                </FooterLink>
-                {/* Every page ends here, so past clients find it wherever they finish reading. */}
-                <FooterLink href={studio.social.googleReview} external className={LINK_HIT}>
-                  <Labelled icon={<StarIcon />}>Review us on Google</Labelled>
-                </FooterLink>
-                <FooterLink href={studio.affiliate.contra} external sponsored className={LINK_HIT}>
-                  <Labelled icon={<MaskMark src="/brand/tools/contra.png" />}>Contra</Labelled>
-                </FooterLink>
-                <FooterLink href={studio.affiliate.higgsfield} external sponsored className={LINK_HIT}>
-                  <Labelled icon={<MaskMark src="/brand/tools/higgsfield.png" />}>Higgsfield</Labelled>
-                </FooterLink>
-              </div>
-            </div>
+      {/* The wordmark as type, lowercase bold like the lockup; the name
+          is read once, by the copyright line below. */}
+      <p
+        aria-hidden
+        className="my-auto select-none py-12 font-sans text-[22vw] font-bold leading-[0.8] tracking-[-0.05em] text-sprout"
+      >
+        <span className="block">mantis</span>
+        <span className="block text-right">.studio</span>
+      </p>
+
+      <div className="flex flex-col gap-8 sm:pr-20">
+        <div className={`grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto] lg:items-end ${ROW}`}>
+          <p>
+            {city}&mdash;{COORDS}
+          </p>
+          <div className="flex flex-col items-start">
+            <Out href={studio.social.linkedin}>LinkedIn</Out>
+            <Out href={studio.social.instagram}>Instagram</Out>
+            {/* Every page ends here, so past clients find it wherever they finish reading. */}
+            <Out href={studio.social.googleReview}>Review us</Out>
           </div>
+          <div className="flex min-w-0 flex-col items-start">
+            {/* Visible as text so Google can match it to the Business Profile. */}
+            <FooterLink href={`tel:${studio.phoneHref}`} className={LINK_HIT}>
+              {studio.phone}
+            </FooterLink>
+            {/* break-all: the address is wider than the column on a 320px phone. */}
+            <FooterLink href={`mailto:${studio.email}`} className={`${LINK_HIT} max-w-full break-all`}>
+              {studio.email}
+            </FooterLink>
+          </div>
+          <p>
+            &copy;{year} {studio.name}
+          </p>
         </div>
 
-        <div
-          className={`flex flex-col gap-4 border-t border-off-white/10 pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-8 ${META}`}
-        >
-          <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>
-              &copy; {year} {studio.name}
-            </span>
+        <div className={`flex flex-col gap-3 border-t border-cream/15 pt-5 lg:flex-row lg:items-center lg:justify-between ${QUIET}`}>
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5">
+            <FooterLink href={WEB_DESIGN_HREF} className={LINK_HIT}>Web Design</FooterLink>
+            <FooterLink href="/#services" className={LINK_HIT}>Services</FooterLink>
+            <FooterLink href="/about" className={LINK_HIT}>Who We Are</FooterLink>
+            {PORTFOLIOS.map((portfolio) => (
+              <FooterLink key={portfolio.href} href={portfolio.href} external className={LINK_HIT}>
+                {portfolio.label}
+              </FooterLink>
+            ))}
+            <Out href={studio.affiliate.contra} sponsored>Contra</Out>
+            <Out href={studio.affiliate.higgsfield} sponsored>Higgsfield</Out>
+          </nav>
+          <p className="flex flex-wrap items-center gap-x-5">
+            <FooterLink href="/privacy-policy" className={LINK_HIT}>Privacy Policy</FooterLink>
             <span>
               Updated <time dateTime={SITE_UPDATED}>{updatedLabel}</time>
             </span>
-            <FooterLink href="/privacy-policy" className={LINK_HIT}>Privacy Policy</FooterLink>
-          </p>
-          <p className="flex items-center gap-3">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
-            {studio.location.split(",")[0]}
-            <LiveClock className="text-off-white" />
           </p>
         </div>
       </div>
-    </MachineBay>
+    </FooterBand>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrambleInText } from "@/components/scramble-in-text";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { caseStudyHref, getCaseStudy } from "@/lib/case-studies";
@@ -57,8 +58,8 @@ const ITEMS: WorkItem[] = [
   },
 ];
 
-const EASE = "duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none";
-const LABEL = "font-mono text-xs sm:text-[0.7rem] uppercase tracking-[0.18em]";
+const EASE = "duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
+const LABEL = "font-sans text-sm tracking-[-0.01em]";
 
 function ToggleIcon({ open }: { open: boolean }) {
   // A plus that turns 45° into a cross when its card is open.
@@ -82,7 +83,7 @@ function Card({ item, index, open, onToggle, panelId }: CardProps) {
   return (
     <li
       // Grows wide (lg row) or tall (stack below lg) when open.
-      className={`group relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-background text-foreground transition-[flex-grow,height] ${EASE} lg:h-auto lg:basis-0 ${
+      className={`group relative flex min-w-0 flex-col overflow-hidden rounded-[20px] bg-background text-foreground transition-[flex-grow,height] ${EASE} lg:h-auto lg:basis-0 ${
         open ? "h-[34rem] lg:grow-[5]" : "h-24 cursor-pointer lg:grow"
       }`}
       // A closed card opens from anywhere on it; the button is the keyboard
@@ -90,7 +91,7 @@ function Card({ item, index, open, onToggle, panelId }: CardProps) {
       onClick={open ? undefined : onToggle}
     >
       <div className="flex items-start justify-between gap-3 p-5">
-        <p className={`${LABEL} truncate pt-2 text-foreground/70`}>
+        <p className={`${LABEL} truncate pt-2 text-black-700`}>
           {String(index + 1).padStart(2, "0")}
           {/* Closed strips in the lg row are too narrow for the category. */}
           <span className={open ? "" : "lg:hidden"}> / {item.category}</span>
@@ -121,7 +122,7 @@ function Card({ item, index, open, onToggle, panelId }: CardProps) {
           loading="lazy"
           decoding="async"
           className={`h-auto max-h-full w-auto max-w-full object-contain transition-[filter,opacity] ${EASE} ${
-            item.framed ? "rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.06),0_18px_40px_-18px_rgba(0,0,0,0.3)] ring-1 ring-black/10" : ""
+            item.framed ? "rounded-[12px] shadow-raise ring-1 ring-black/10" : ""
           } ${open ? "" : "opacity-70 grayscale group-hover:opacity-100 group-hover:grayscale-0"}`}
         />
       </div>
@@ -147,11 +148,11 @@ function Card({ item, index, open, onToggle, panelId }: CardProps) {
             {/* Overview only (owner, 2026-11-28): one plain summary, then
                 client and timeline on a hairline, in the case study
                 header's mono style. Figures live in the case study. */}
-            <p className="mt-3 max-w-lg font-sans text-sm leading-relaxed text-foreground/75 sm:mt-4 sm:text-lg">
+            <p className="mt-3 max-w-lg font-sans text-base leading-relaxed text-black-700 sm:mt-4 sm:text-lg">
               {item.blurb}
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-foreground/10 pt-4 sm:mt-6 sm:gap-4 sm:pt-5">
-              <p className={`${LABEL} text-foreground/70`}>{item.meta.join(" · ")}</p>
+              <p className={`${LABEL} text-black-700`}>{item.meta.join(" · ")}</p>
               <Link
                 href={item.href}
                 className="inline-flex items-center gap-3 rounded-full bg-foreground py-2.5 pl-5 pr-4 font-sans text-sm font-medium text-background transition-colors hover:bg-brand hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
@@ -174,7 +175,7 @@ export function WorkGrid({ title }: { title: string }) {
   const id = useId();
   return (
     <div className="flex flex-col gap-10">
-      <h2 className="font-display text-3xl font-normal tracking-[-0.02em] text-background sm:text-4xl">{title}</h2>
+      <ScrambleInText as="h2" text={title} className="font-display text-3xl font-normal tracking-[-0.02em] text-background sm:text-4xl" />
       <ul className="flex flex-col gap-3 lg:h-[38rem] lg:flex-row">
         {ITEMS.map((item, i) => (
           <Card

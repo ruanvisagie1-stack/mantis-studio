@@ -10,7 +10,7 @@ import { FACE_HEIGHT, FACE_WIDTH, SCREENS, ToolkitScreen } from "@/components/ab
 // Live HTML screens (toolkit-screens.tsx) are bent onto that face with a
 // CSS matrix3d, so the text stays real, sharp and editable. Clicking the
 // face (or pressing Enter/Space, or the arrow keys) cycles Start -> Tools
-// -> Workflow -> Positioning; each change dips the face's light like a
+// -> Workflow -> Roles; each change dips the face's light like a
 // stuttering tube and swaps the screen while it's dark.
 //
 // Flashing (WCAG 2.3.1): one dip per change, and changes are ignored
@@ -120,7 +120,7 @@ export function ToolkitLightbox() {
         <div
           // Fade as a class, not inline opacity: AI-search audits read an
           // inline opacity:0 with text as hidden text (geo audit, 2026-11-27).
-          className={`group absolute left-0 top-0 origin-top-left transition-opacity duration-500 ${transform ? "opacity-100" : "opacity-0"}`}
+          className={`group absolute left-0 top-0 origin-top-left transition-opacity duration-300 ${transform ? "opacity-100" : "opacity-0"}`}
           style={{ width: FACE_WIDTH, height: FACE_HEIGHT, transform: transform ?? undefined }}
         >
           {/* Dark ink, like print on the backlit fabric. */}
@@ -130,7 +130,7 @@ export function ToolkitLightbox() {
 
           {/* The light dipping: a black veil over the face, replayed per change. */}
           {flicker > 0 && (
-            <div key={flicker} aria-hidden className="lightbox-flicker pointer-events-none absolute inset-0 bg-black" />
+            <div key={flicker} aria-hidden className="lightbox-flicker pointer-events-none absolute inset-0 bg-moss" />
           )}
 
           <button

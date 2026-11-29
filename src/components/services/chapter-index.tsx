@@ -6,8 +6,10 @@ import { ScrollTrigger } from "@/lib/gsap";
 
 export type Chapter = { id: string; title: string };
 
-/** Where a chapter counts as "being read": its top crossing mid-screen. */
-const READ_LINE = "top 50%";
+/** Where a chapter counts as "being read": its top hairline passing 60%
+ *  of the screen, so the marker turns over once the new chapter's lead is
+ *  in view, not after it is half read (owner's review, 2026-11-29). */
+const READ_LINE = "top 60%";
 /** Clears the fixed nav when jumping to a chapter. */
 const JUMP_OFFSET = -128;
 
@@ -28,12 +30,15 @@ export function ChapterIndex({ chapters }: { chapters: Chapter[] }) {
     const targets = ids.split("|").map((id) => document.getElementById(id));
     if (targets.some((t) => !t)) return;
     // Scroll-tied, not timed, so it stays on under reduced motion.
+    // The chapter being read is the last one whose top has passed the
+    // line, so a target can be a zero-height anchor (stacked chapters,
+    // stack-box.tsx) as well as a whole section.
     const triggers = targets.map((el, i) =>
       ScrollTrigger.create({
         trigger: el,
         start: READ_LINE,
-        end: "bottom 50%",
-        onToggle: (self) => self.isActive && setActive(i),
+        onEnter: () => setActive(i),
+        onLeaveBack: () => setActive(Math.max(0, i - 1)),
       }),
     );
     return () => triggers.forEach((t) => t.kill());
@@ -50,11 +55,11 @@ export function ChapterIndex({ chapters }: { chapters: Chapter[] }) {
           <span key={active} className="chapter-roll text-[88px] tracking-[-0.06em] text-foreground">
             {pad(active + 1)}
           </span>
-          <span className="text-sm text-foreground/40">/ {pad(chapters.length)}</span>
+          <span className="text-sm text-black-500">/ {pad(chapters.length)}</span>
         </p>
         {/* The live region stays mounted; only its keyed child replays. */}
         <div aria-live="polite" className="overflow-hidden">
-          <p key={current.id} className="chapter-roll font-sans text-lg leading-snug text-brand-ink">
+          <p key={current.id} className="chapter-roll font-sans text-xl leading-snug text-brand-ink">
             {current.title}
           </p>
         </div>
@@ -71,11 +76,11 @@ export function ChapterIndex({ chapters }: { chapters: Chapter[] }) {
                   e.preventDefault();
                   lenis.scrollTo(`#${chapter.id}`, { offset: JUMP_OFFSET });
                 }}
-                // Tall hit area around a 2px tick.
-                className="group flex h-6 cursor-pointer items-center focus-visible:outline-none"
+                // 44px-tall hit area around a 2px tick (UI/UX audit, 2026-11-29: was 24).
+                className="group flex h-11 cursor-pointer items-center focus-visible:outline-none"
               >
                 <span
-                  className={`h-0.5 w-full transition-colors duration-500 group-hover:bg-foreground/50 group-focus-visible:bg-brand ${
+                  className={`h-0.5 w-full transition-colors duration-200 group-hover:bg-foreground/50 group-focus-visible:bg-brand ${
                     i <= active ? "bg-brand" : "bg-foreground/15"
                   }`}
                 />

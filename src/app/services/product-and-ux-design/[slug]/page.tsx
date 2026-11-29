@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CaseStudyPage } from "@/components/work/case-study-page";
 import { CASE_STUDIES, caseStudyHref, getCaseStudy } from "@/lib/case-studies";
 import { WebPageJsonLd } from "@/components/web-page-json-ld";
+import { PageTheme } from "@/components/page-theme";
 
 // One static page per case study in lib/case-studies.ts; any other slug 404s.
 export const dynamicParams = false;
@@ -26,6 +27,7 @@ export default async function CaseStudyRoute({ params }: PageProps<"/services/pr
   if (!study) notFound();
   return (
     <>
+      <PageTheme name="product" />
       <WebPageJsonLd path={caseStudyHref(study.slug)} name={study.name} />
       <CaseStudyPage study={study} />
     </>

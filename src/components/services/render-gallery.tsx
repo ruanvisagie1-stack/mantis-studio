@@ -149,7 +149,7 @@ export function RenderGallery({ items, active, setActive }: RenderGalleryProps) 
             <div
               key={keyOf(item)}
               aria-hidden={depth !== 0}
-              className="absolute inset-x-0 bottom-0 aspect-[4/3] origin-top overflow-hidden rounded-2xl bg-black shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] transition-[transform,opacity] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:aspect-video"
+              className="absolute inset-x-0 bottom-0 aspect-[4/3] origin-top overflow-hidden rounded-[20px] bg-moss shadow-float transition-[transform,opacity] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:aspect-video"
               style={cardStyle(depth, isFalling)}
             >
               <CardMedia
@@ -227,7 +227,7 @@ function StackButton({ label, onClick, children }: { label: string; onClick: () 
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="flex size-11 cursor-pointer items-center justify-center rounded-md bg-background/10 text-base text-background transition-colors hover:bg-background/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      className="flex size-11 cursor-pointer items-center justify-center rounded-[6px] bg-foreground/[0.06] text-base text-foreground transition-colors hover:bg-foreground/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
     >
       {children}
     </button>

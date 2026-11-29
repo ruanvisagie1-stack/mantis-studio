@@ -4,6 +4,7 @@ import { ServiceDetailPage } from "@/components/services/service-detail";
 import { costAnswer, sharedServiceSections, whereAnswer } from "@/lib/answers";
 import { faqJsonLd } from "@/lib/faq-json-ld";
 import { WebPageJsonLd } from "@/components/web-page-json-ld";
+import { PageTheme } from "@/components/page-theme";
 
 // One page for both services (owner's call, 2026-11-27), merged from the
 // approved C1 and C2 copy in search-work/changes.json.
@@ -21,7 +22,7 @@ export const viewport: Viewport = { themeColor: PALETTE.black };
 // the Services page and the home page (owner, 2026-11-28). Each answer is the text shown on this
 // page, as Google requires.
 const sharedSection = (title: string) => sharedServiceSections.find((section) => section.title === title);
-const whoSection = sharedSection("Who it is for");
+const whoSection = sharedSection("Clients we serve");
 const timeSection = sharedSection("How long it takes");
 const webFaq = faqJsonLd([
   { question: costAnswer.title, answer: costAnswer },
@@ -33,12 +34,14 @@ const webFaq = faqJsonLd([
 export default function WebDesignAndDevelopmentPage() {
   return (
     <>
+      <PageTheme name="web" />
       <WebPageJsonLd path="/services/web-design-and-development" name="Web Design and Development in Johannesburg" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: webFaq }} />
       <ServiceDetailPage
         page={{
           contact: true,
-          title: "Web Design and Development in Johannesburg",
+          lastChapter: "Where we work",
+          title: "Design & Development Studio in Johannesburg. We sketch every site by hand, then build it ourselves, so what you approve is exactly what goes live.",
           intro:
             "Mantis Studio designs and builds websites for businesses in Johannesburg, Gauteng and Cape Town, across South Africa, and for clients in the UK, Europe and the United States. Your site is designed and developed by the same person, from the first sketch to launch, so nothing is lost in a handoff between designer and developer.",
           sections: [
@@ -60,16 +63,11 @@ export default function WebDesignAndDevelopmentPage() {
           steps: {
             title: "How a project runs",
             items: [
-              "Align: goals, constraints and who the site has to convince, agreed before any design starts.",
-              "Design: page structure and flows first, then the visual design.",
-              "Build: the same person builds the design, in working slices checked against the brief before it is called finished. That habit comes from 14 years running QA/QC and compliance audits before design.",
-              "Support: QA, fixes and small changes after launch, for as long as the site needs someone watching it.",
+              "Align: goals, audience and constraints, agreed before design starts.",
+              "Design: page structure and flows first, then the look.",
+              "Build: built by the designer, in working slices checked against the brief.",
+              "Support: fixes and small changes after launch, for as long as you need.",
             ],
-          },
-          router: {
-            id: "router-4",
-            side: "right",
-            className: "w-56 self-end sm:w-64 lg:w-80 lg:self-end lg:-mb-6",
           },
           hero: {
             base: "/services/web-design-and-development/hero",

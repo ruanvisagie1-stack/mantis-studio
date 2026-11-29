@@ -4,7 +4,6 @@ import { fragmentMono, switzer } from "@/lib/fonts";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { CableHarness } from "@/components/cables/cable-harness";
 import { IntroLoader } from "@/components/intro-loader";
 import { INTRO_GATE_SCRIPT } from "@/lib/intro-loader";
 import { SITE_URL } from "@/lib/site";
@@ -91,18 +90,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <SiteNav />
-          {/* Positioned wrapper so the cable harness overlay can span the
-              page content and footer in one coordinate space. */}
           <div className="relative flex flex-1 flex-col">
             {/* tabIndex -1: the skip link can move focus here. It is a
                 landmark, not a control, so it shows no focus ring. */}
             <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
               {children}
             </main>
-            {/* Every page's cables end in the footer, at the machine in
-                its bottom right corner (see cables/machine-bay.tsx). */}
             <SiteFooter />
-            <CableHarness />
           </div>
         </SmoothScroll>
         <Analytics />

@@ -14,8 +14,8 @@ type FieldCardProps = {
 // description at the foot. Hovering the card sets its graphic moving.
 export function FieldCard({ index, service, Graphic }: FieldCardProps) {
   return (
-    <li className="group relative flex aspect-[5/7] list-none flex-col overflow-hidden rounded-2xl bg-black p-6 text-background ring-1 ring-transparent transition-shadow duration-500 ease-out hover:ring-brand/40 motion-reduce:transition-none sm:p-7">
-      <span className="font-mono text-xs uppercase tracking-[0.2em] text-background/60">
+    <li className="group relative flex aspect-[5/7] list-none flex-col overflow-hidden rounded-[20px] bg-moss p-6 text-background ring-1 ring-transparent transition-shadow duration-200 ease-out hover:ring-brand/40 motion-reduce:transition-none sm:p-7">
+      <span className="font-sans text-sm tracking-[-0.01em] text-on-moss-500">
         A &mdash; {index}
       </span>
 
@@ -24,13 +24,13 @@ export function FieldCard({ index, service, Graphic }: FieldCardProps) {
       </div>
 
       <div className="relative mt-auto">
-        <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-background/80">
+        <h3 className="flex items-center gap-2 font-sans text-sm tracking-[-0.01em] text-off-white">
           <span aria-hidden className="size-1 shrink-0 bg-brand" />
           {service.title}
         </h3>
         {/* Reason: reserve three lines so every card's label sits at the
             same height whether its description wraps to two or three. */}
-        <p className="mt-3 min-h-[3lh] max-w-[26ch] text-balance font-sans text-lg leading-snug text-background sm:text-xl">
+        <p className="mt-3 min-h-[3lh] max-w-[26ch] text-balance font-sans text-lg leading-[1.4] text-background sm:text-xl">
           {service.description}
         </p>
       </div>

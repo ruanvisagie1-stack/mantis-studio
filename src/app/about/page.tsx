@@ -1,14 +1,15 @@
+import { ScrollWipeText } from "@/components/scroll-wipe-text";
 import type { Metadata, Viewport } from "next";
 import { PALETTE } from "@/lib/palette";
 import { Reveal } from "@/components/reveal";
-import { ScrollRevealText } from "@/components/scroll-reveal-text";
+import { ScrambleInText } from "@/components/scramble-in-text";
 import { ValuesList } from "@/components/about/values-list";
-import { RouterMachine } from "@/components/cables/router-machine";
 import { ToolkitLightbox } from "@/components/about/toolkit-lightbox";
 import { closingSectionClass, sectionKickerClass, sectionKickerDarkClass } from "@/lib/kicker";
 import { LiquidImage } from "@/components/liquid-image";
 import { PORTFOLIOS } from "@/lib/content";
 import { WebPageJsonLd } from "@/components/web-page-json-ld";
+import { PageTheme } from "@/components/page-theme";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -54,6 +55,7 @@ const bio = [
 export default function AboutPage() {
   return (
     <>
+      <PageTheme name="about" />
       <WebPageJsonLd path="/about" name="Who We Are" />
       {/* Hero: a 21:9 still (docs/about-hero-prompt.md), the partner of the
           Services hero: a warm lightbox cube in a dark hall, "Who We Are" on
@@ -63,7 +65,7 @@ export default function AboutPage() {
           image shows at full width under the nav so neither face is
           cropped. It is the page's first paint, so it loads eagerly at high
           priority. The page's h1 follows in the bio below. */}
-      <section className="relative overflow-hidden bg-black pt-[90px] lg:min-h-[75svh] lg:pt-0">
+      <section className="relative overflow-hidden bg-moss pt-[90px] lg:min-h-[75svh] lg:pt-0">
         {/* Greyscale until the pointer paints the colour back in
             (components/liquid-image.tsx). */}
         <LiquidImage
@@ -79,32 +81,29 @@ export default function AboutPage() {
         />
       </section>
 
-      {/* The bio beside Router 3: the page's cable starts at its port
-          (presets.ts) and runs down to the server's middle port. Text on
-          the left (left-aligned beside the machine from lg; centred when
-          stacked), the router on the right, vertically centred on the
-          copy. On phones the router follows the bio, so its cable drops
-          straight on toward Our Values. The router is kept out of the
-          Reveal: a transformed ancestor would move it under its cable. */}
+      {/* The bio, alone since the router machine and cables were removed
+          (owner, 2026-11-29). */}
       <section className="bg-background px-gutter pb-24 sm:pb-32">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-          <Reveal className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
-            {/* The page's h1, styled as the shared boxed section label. */}
-            <h1 className={sectionKickerClass}>Who We Are</h1>
-            {/* Same scroll-scrubbed scramble reveal and sentence-case type as
-              the homepage "The Approach" statement. */}
+        <div className="mx-auto max-w-6xl pt-16">
+          {/* Left-aligned at every size: centred paragraphs this long read
+              badly on phones (typography pass, 2026-11-29). */}
+          <Reveal>
+            {/* The page's h1, styled as the shared boxed section label; it
+                assembles in like every page's main heading (text motion rule,
+                scroll-reveal-text.tsx). */}
+            <ScrambleInText as="h1" text="Who We Are" className={sectionKickerClass} />
+            {/* The first paragraph is the lead, set large with the Web Design
+                title's scroll wipe (owner, 2026-11-29: bigger, and the same
+                effect); the background reads as body text. */}
             <div className="mt-8 flex flex-col gap-8">
-              {bio.map((paragraph) => (
-                <ScrollRevealText
-                  key={paragraph}
-                  as="p"
-                  text={paragraph}
-                  className="font-sans text-2xl leading-snug text-foreground sm:text-3xl"
-                />
-              ))}
+              <ScrollWipeText
+                text={bio[0]}
+                maskClassName="bg-background"
+                className="font-display text-[2rem] font-normal leading-[1.15] tracking-[-0.04em] text-foreground sm:text-5xl sm:leading-[1.1] lg:text-[clamp(3rem,3.9vw,4rem)]"
+              />
+              <p className="max-w-2xl font-sans text-lg leading-relaxed text-black-700 sm:text-xl">{bio[1]}</p>
             </div>
           </Reveal>
-          <RouterMachine id="router-3" className="mx-auto w-[72%] max-w-xs lg:w-full lg:max-w-sm" />
         </div>
       </section>
 
@@ -112,13 +111,13 @@ export default function AboutPage() {
           between the bio above and the black Toolkit & Roles below. */}
       <section className="relative overflow-hidden bg-background px-gutter py-24 text-foreground sm:py-32">
         <Reveal className="relative mx-auto max-w-5xl text-center">
-          <h2 className="font-display font-normal text-4xl tracking-[-0.03em] sm:text-5xl">Our Values</h2>
+          <ScrambleInText as="h2" text="Our Values" className="font-display font-normal text-4xl tracking-[-0.03em] sm:text-5xl" />
           <ValuesList values={values} />
         </Reveal>
       </section>
 
       {/* Toolkit & Roles: the clickable lightbox (components/about/
-          toolkit-lightbox.tsx) cycles Tools, Workflow and Positioning on
+          toolkit-lightbox.tsx) cycles Tools, Workflow and Roles on
           its face. Full bleed, starting right under Our Values (no black
           strip above it): the label sits over the photo's dark ceiling,
           top left, clear of the lightbox face; the portfolio link mirrors
@@ -129,7 +128,7 @@ export default function AboutPage() {
         <h2 className="sr-only">Toolkit &amp; Roles</h2>
         <ToolkitLightbox />
         <div className="pointer-events-none absolute inset-x-0 top-0 z-10 mx-auto max-w-5xl px-gutter pt-8 sm:pt-12">
-          <span className={sectionKickerDarkClass}>Toolkit &amp; Roles</span>
+          <ScrambleInText text="Toolkit & Roles" className={sectionKickerDarkClass} />
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-5xl justify-end px-gutter pb-5 sm:pb-7">
           <a
@@ -139,7 +138,7 @@ export default function AboutPage() {
             // Reason: it sits on the floor the lightbox lights up, so it gets
             // the label's pill shape with a darker, blurred backing (spelled
             // out, not the kicker class, so only one background applies).
-            className={`tap-target relative pointer-events-auto inline-block w-fit rounded-md bg-black/55 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.15em] text-background backdrop-blur-md transition-colors duration-300 hover:bg-black/75 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ring`}
+            className={`tap-target relative pointer-events-auto inline-block w-fit rounded-full bg-black/55 px-3 py-1.5 font-sans text-sm tracking-[-0.01em] text-background backdrop-blur-md transition-colors duration-300 hover:bg-black/75 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ring`}
           >
             View the full portfolio &rarr;
           </a>

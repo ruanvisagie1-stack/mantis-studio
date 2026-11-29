@@ -160,7 +160,7 @@ export function RoleLightbox({ roles, current, flicker, onNext, label }: RoleLig
           style={{ left: `${FACE_AXIS}%`, bottom: `${100 - FACE.tl.y + 0.6}%` }}
         >
           <span
-            className="whitespace-nowrap rounded-md bg-black/55 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-background backdrop-blur-md sm:text-xs"
+            className="whitespace-nowrap rounded-full bg-black/55 px-2.5 py-1.5 font-sans text-sm tracking-[-0.01em] text-background backdrop-blur-md sm:text-xs"
             style={{ transform: `translateX(min(0px, calc(${PLATE_LEFT - FACE_AXIS}cqw - 50%)))` }}
           >
             Tap the light
@@ -175,7 +175,7 @@ export function RoleLightbox({ roles, current, flicker, onNext, label }: RoleLig
         <div
           // The fade is a class, not inline opacity: AI-search audits read
           // an inline opacity:0 with text as hidden text (geo audit, 2026-11-27).
-          className={`absolute left-0 top-0 origin-top-left transition-opacity duration-500 ${transform && sizes ? "opacity-100" : "opacity-0"} ${slab.className}`}
+          className={`absolute left-0 top-0 origin-top-left transition-opacity duration-300 ${transform && sizes ? "opacity-100" : "opacity-0"} ${slab.className}`}
           style={{
             width: FACE_WIDTH,
             height: FACE_HEIGHT,
@@ -210,7 +210,7 @@ export function RoleLightbox({ roles, current, flicker, onNext, label }: RoleLig
 
           {/* The light dipping: a black veil over the face, replayed per change. */}
           {flicker > 0 && (
-            <div key={flicker} aria-hidden className="lightbox-flicker pointer-events-none absolute inset-0 bg-black" />
+            <div key={flicker} aria-hidden className="lightbox-flicker pointer-events-none absolute inset-0 bg-moss" />
           )}
 
           <button

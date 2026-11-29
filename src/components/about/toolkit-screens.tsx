@@ -10,9 +10,9 @@ import { positioningTags, toolGroups, workflowSteps, type Tool } from "@/lib/con
 export const FACE_WIDTH = 1000;
 export const FACE_HEIGHT = 1170;
 
-export const SCREENS = ["Toolkit & Roles", "Tools", "Workflow", "Positioning"] as const;
+export const SCREENS = ["Toolkit & Roles", "Tools", "Workflow", "Roles"] as const;
 
-const MONO = "font-mono uppercase tracking-[0.08em]";
+const MONO = "font-sans text-sm tracking-[-0.01em]";
 const TITLE = "font-sans font-semibold leading-[0.92] tracking-[-0.04em]";
 
 const toolByName = new Map(toolGroups.flatMap((g) => g.tools).map((t) => [t.name, t]));
@@ -54,7 +54,7 @@ function Intro() {
         &amp; Roles
       </p>
       <p className="max-w-[760px] font-sans text-[40px] leading-[1.2]">
-        The tools, the workflow and the positioning behind the work, one screen at a time.
+        The tools, the workflow and the roles behind the work, one screen at a time.
       </p>
     </div>
   );
@@ -122,10 +122,12 @@ function Workflow() {
   );
 }
 
-function Positioning() {
+// The roles, named to match the section title "Toolkit & Roles" (was
+// "Positioning"; the home page's role lightbox moved here, 2026-11-29).
+function Roles() {
   return (
     <>
-      <h3 className={`${TITLE} text-[120px]`}>Positioning</h3>
+      <h3 className={`${TITLE} text-[120px]`}>Roles</h3>
       <ul className="mt-12 flex flex-col gap-4">
         {positioningTags.map((role, i) => (
           <li key={role} className="flex items-baseline gap-6">
@@ -138,7 +140,7 @@ function Positioning() {
   );
 }
 
-const BODIES = [Intro, Tools, Workflow, Positioning];
+const BODIES = [Intro, Tools, Workflow, Roles];
 
 /** One screen, filling the face: header row, the screen's body, and a
  *  footer with the next-screen hint and the studio logo. */
