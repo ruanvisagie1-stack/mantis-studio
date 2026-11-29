@@ -4,12 +4,14 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties }
 import { useLenis } from "lenis/react";
 import { ScrollTrigger } from "@/lib/gsap";
 import type { Service } from "@/lib/content";
-import { ROUTER_STICKY_TOP } from "@/lib/cables/routers";
 import {
   SERVICE_ACCENT,
   SERVICE_DISC,
 } from "@/lib/service-accents";
 import { ServiceCard, serviceIcons } from "@/components/service-card";
+
+/** Viewport top (px) the stage sticks at, clear of the logo tile. */
+const STICKY_TOP = 110;
 
 // Services page "exploded view" (direction A, user's pick 2026-10-09):
 // the core services drawn as an exploded technical diagram. Six octagon
@@ -101,7 +103,7 @@ export function ExplodedStack({ services }: ExplodedStackProps) {
   const plateW = isWide ? 240 : 120;
   const plateH = plateW * TILT;
   const fitStep =
-    (viewportH - ROUTER_STICKY_TOP - plateH - SLAB - STAGE_PAD * 2) /
+    (viewportH - STICKY_TOP - plateH - SLAB - STAGE_PAD * 2) /
     (count - 1);
   const step = Math.round(Math.min(MAX_STEP, Math.max(MIN_STEP, fitStep)));
   const stageH = step * (count - 1) + plateH + SLAB + STAGE_PAD * 2;
@@ -132,7 +134,7 @@ export function ExplodedStack({ services }: ExplodedStackProps) {
     if (!track) return;
     const trigger = ScrollTrigger.create({
       trigger: track,
-      start: `top top+=${ROUTER_STICKY_TOP}`,
+      start: `top top+=${STICKY_TOP}`,
       end: `+=${scrollLen}`,
       onUpdate: (self) => sync(self.progress * scrollLen),
       onRefresh: (self) => sync(self.progress * scrollLen),
@@ -162,7 +164,7 @@ export function ExplodedStack({ services }: ExplodedStackProps) {
     const track = trackRef.current;
     if (!track) return;
     const start =
-      track.getBoundingClientRect().top + window.scrollY - ROUTER_STICKY_TOP;
+      track.getBoundingClientRect().top + window.scrollY - STICKY_TOP;
     const top = start + explodeLen + perLayer * (i + 0.5);
     if (lenis && !lenis.isStopped) lenis.scrollTo(top, { duration: 1 });
     else window.scrollTo({ top, behavior: reducedMotion ? "auto" : "smooth" });
@@ -174,13 +176,8 @@ export function ExplodedStack({ services }: ExplodedStackProps) {
     "transition-transform duration-300 ease-out motion-reduce:transition-none";
 
   return (
-    // data-cable-avoid: the page cable is routed once against the static
-    // layout, but the sticky stage travels down the whole track, so the
-    // cable must keep clear of all of it (on phones it would otherwise
-    // run through the plates).
     <div
       ref={trackRef}
-      data-cable-avoid="hard"
       className="relative"
       style={{ height: stageH + scrollLen }}
     >
@@ -196,7 +193,7 @@ export function ExplodedStack({ services }: ExplodedStackProps) {
       </ul>
       <div
         className="sticky flex w-full items-start gap-2 sm:gap-4"
-        style={{ top: ROUTER_STICKY_TOP, height: stageH }}
+        style={{ top: STICKY_TOP, height: stageH }}
       >
         {/* The plates. Drawn bottom layer first so each plate's opaque
             face hides the one beneath it, as in an exploded drawing. */}
@@ -316,7 +313,7 @@ export function ExplodedStack({ services }: ExplodedStackProps) {
                   onClick={() => goTo(i)}
                   tabIndex={labelsIn > 0 ? 0 : -1}
                   aria-current={isActive ? "step" : undefined}
-                  className="tap-target group relative flex w-full items-center gap-1.5 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:gap-3"
+                  className="tap-target group relative flex w-full items-center gap-1.5 rounded-[6px] text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:gap-3"
                 >
                   <span
                     className="h-2 w-2 shrink-0 rounded-full transition-[background,box-shadow] duration-300"
@@ -347,7 +344,7 @@ export function ExplodedStack({ services }: ExplodedStackProps) {
                       />
                     </span>
                   ) : (
-                    <span className="min-w-0 font-mono text-[11px] uppercase tracking-[0.15em] text-foreground/75 transition-colors group-hover:text-brand-ink sm:text-xs">
+                    <span className="min-w-0 font-sans text-sm tracking-[-0.01em] text-black-700 transition-colors group-hover:text-brand-ink sm:text-xs">
                       <span className="text-brand-ink">
                         {String(i + 1).padStart(2, "0")}
                       </span>

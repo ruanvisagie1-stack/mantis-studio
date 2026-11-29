@@ -1,6 +1,8 @@
+import { ScrollRevealText } from "@/components/scroll-reveal-text";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { closingSectionClass, sectionKickerClass } from "@/lib/kicker";
+import { ScrambleInText } from "@/components/scramble-in-text";
 import { CASE_STUDIES, CLIENT_LOGOS, caseStudyHref, type CaseStudy } from "@/lib/case-studies";
 import { CaseSectionBlock, FRAME, ShotImage } from "./case-sections";
 
@@ -10,7 +12,7 @@ import { CaseSectionBlock, FRAME, ShotImage } from "./case-sections";
 // but it was taller than most screens and hid its own outcome (owner,
 // 2026-11-27); the old layout is in backup/before-case-header/.
 
-const LABEL = "font-mono text-xs uppercase tracking-[0.2em]";
+const LABEL = "font-sans text-sm tracking-[-0.01em]";
 
 function ClientChip({ study }: { study: CaseStudy }) {
   const client = study.facts.find((fact) => fact.label === "Client")?.value;
@@ -31,7 +33,7 @@ function ClientChip({ study }: { study: CaseStudy }) {
       />
       <span aria-hidden className="h-8 w-px bg-background/15" />
       <span className="flex flex-col">
-        <span className={`${LABEL} text-xs sm:text-[0.7rem] text-background/70`}>Client</span>
+        <span className={`${LABEL} text-xs text-on-moss-700`}>Client</span>
         <span className="font-sans text-sm">{client}</span>
       </span>
     </p>
@@ -50,22 +52,25 @@ function Header({ study }: { study: CaseStudy }) {
         <div className="flex flex-col gap-6">
           <Link
             href="/services/product-and-ux-design"
-            className={`tap-target relative ${sectionKickerClass} transition-colors hover:bg-foreground/[0.12]`}
+            className={`tap-target relative ${sectionKickerClass} transition-colors hover:bg-foreground/[0.12] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-ring`}
           >
             ← Product &amp; UX Design
           </Link>
-          <h1 className="font-display text-5xl font-normal leading-[1.02] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-7xl">
-            {study.name}
-          </h1>
-          <p className="max-w-xl font-sans text-xl leading-snug text-foreground/75 sm:text-2xl">{study.title}</p>
+          <ScrambleInText
+            as="h1"
+            text={study.name}
+            className="font-display text-5xl font-normal leading-[1.02] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-7xl"
+          />
+          {/* The page's one key line (text motion rule, scroll-reveal-text.tsx). */}
+          <ScrollRevealText as="p" text={study.title} className="max-w-xl font-sans text-xl leading-[1.45] text-black-700 sm:text-2xl" />
           <ClientChip study={study} />
         </div>
 
         <dl className="flex flex-col self-end border-b border-foreground/10">
           {study.facts.map((fact) => (
             <div key={fact.label} className="grid grid-cols-[6.5rem_1fr] gap-3 border-t border-foreground/10 py-3">
-              <dt className={`${LABEL} text-xs sm:text-[0.7rem] text-foreground/70`}>{fact.label}</dt>
-              <dd className={`${LABEL} text-xs sm:text-[0.7rem] leading-relaxed text-foreground`}>{fact.value}</dd>
+              <dt className={`${LABEL} text-xs text-black-700`}>{fact.label}</dt>
+              <dd className={`${LABEL} text-xs leading-relaxed text-foreground`}>{fact.value}</dd>
             </div>
           ))}
         </dl>
@@ -74,11 +79,11 @@ function Header({ study }: { study: CaseStudy }) {
       <div className="grid gap-10 border-t border-foreground/10 pt-10 md:grid-cols-3 md:gap-8">
         {brief.map((item, i) => (
           <div key={item.label} className="flex flex-col gap-3">
-            <h2 className={`${LABEL} flex items-center gap-2 text-foreground/70`}>
+            <h2 className={`${LABEL} flex items-center gap-2 text-black-700`}>
               <span aria-hidden className="size-1.5 bg-brand" />
               0{i + 1} {item.label}
             </h2>
-            <p className="font-sans text-base leading-relaxed text-foreground/80">{item.text}</p>
+            <p className="font-sans text-base leading-relaxed text-black-700">{item.text}</p>
           </div>
         ))}
       </div>
@@ -92,10 +97,10 @@ function Cover({ study }: { study: CaseStudy }) {
   return (
     <div className="flex flex-col gap-3">
       {study.note && (
-        <p className={`${LABEL} w-fit rounded-md bg-foreground px-3 py-1.5 text-xs sm:text-[0.7rem] text-background`}>{study.note}</p>
+        <p className={`${LABEL} w-fit rounded-full bg-foreground px-3.5 py-1.5 text-background`}>{study.note}</p>
       )}
       {mockup ? (
-        <div className="flex items-center justify-center rounded-3xl bg-white px-6 py-10 sm:px-12 sm:py-16">
+        <div className="flex items-center justify-center rounded-[20px] bg-box px-6 py-10 sm:px-12 sm:py-16">
           <ShotImage shot={study.cover} className="max-h-[36rem] w-auto max-w-full object-contain" />
         </div>
       ) : (
@@ -128,13 +133,13 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
 
       <section className={`${closingSectionClass} px-gutter py-24 sm:py-32`}>
         <Reveal className="mx-auto flex max-w-6xl flex-col gap-24">
-          <Link href={caseStudyHref(next.slug)} className="group flex flex-col gap-4">
-            <span className={`${LABEL} text-background/55`}>Next project</span>
+          <Link href={caseStudyHref(next.slug)} className="group flex flex-col gap-4 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand">
+            <span className={`${LABEL} text-on-moss-500`}>Next project</span>
             <span className="flex flex-wrap items-baseline justify-between gap-4 border-b border-background/20 pb-8">
               <span className="font-display text-4xl tracking-[-0.03em] transition-colors group-hover:text-brand sm:text-7xl">
                 {next.name}
               </span>
-              <span className="font-sans text-base text-background/70 sm:text-lg">
+              <span className="font-sans text-base text-on-moss-700 sm:text-lg">
                 {next.title}{" "}
                 <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
                   →

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ServiceDetailPage } from "@/components/services/service-detail";
 import { AgentFlow } from "@/components/services/agent-flow";
 import { WebPageJsonLd } from "@/components/web-page-json-ld";
+import { PageTheme } from "@/components/page-theme";
 
 // AI agents and automation (owner's brief, 2026-11-27): only what the
 // studio delivers today, the four items the owner listed.
@@ -15,20 +16,18 @@ export const metadata: Metadata = {
 export default function AiAgentsAndAutomationPage() {
   return (
     <>
+      <PageTheme name="agents" />
       <WebPageJsonLd path="/services/ai-agents-and-automation" name="AI Agents and Automation in Johannesburg" />
       <ServiceDetailPage
         page={{
-          title: "AI Agents and Automation in Johannesburg",
+          title: "Quiet colleagues that never clock out. Agents and automations that answer, book, quote and follow up the way your business already does.",
           feature: <AgentFlow />,
-          router: {
-            id: "router-6",
-            side: "right",
-            className: "w-48 self-center sm:w-56 lg:w-60 lg:self-start lg:mt-10",
-          },
           hero: {
             base: "/services/ai-agents-and-automation/hands-gold",
             alt: "Two transparent robotic hands, their motors and gears visible through clear casings, pass a yellow glass disc between them as more discs float around on a pale grey backdrop.",
           },
+          // AI's own shapes (stack-shapes.tsx 17-19), none used on another page (owner, 2026-11-29).
+          shapeStart: 17,
           intro:
             "Mantis Studio sets up AI assistants and automations that take repetitive work off your team: answering customer questions, handling bookings and quotes, and running routine tasks the way your business already does them.",
           sections: [

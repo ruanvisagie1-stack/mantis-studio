@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { closingSectionClass } from "@/lib/kicker";
+import { closingSectionClass, sectionKickerClass } from "@/lib/kicker";
+import { ScrambleInText } from "@/components/scramble-in-text";
 import { Reveal } from "@/components/reveal";
 import { studio } from "@/lib/content";
 import { WebPageJsonLd } from "@/components/web-page-json-ld";
@@ -53,13 +54,16 @@ export default function PrivacyPolicyPage() {
       <WebPageJsonLd path="/privacy-policy" name="Privacy Policy" />
       <section className="bg-hero px-gutter pt-40 pb-16 sm:pt-48">
         <Reveal className="mx-auto max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.15em] text-foreground">
+          {/* The same boxed label as the service and case study page tops (2026-11-29). */}
+          <p className={sectionKickerClass}>
             Legal
           </p>
-          <h1 className="mt-6 font-display font-normal text-4xl leading-tight tracking-[-0.03em] text-foreground sm:text-6xl">
-            Privacy Policy
-          </h1>
-          <p className="mt-4 font-sans text-sm text-foreground/70">
+          <ScrambleInText
+            as="h1"
+            text="Privacy Policy"
+            className="mt-6 block font-display font-normal text-4xl leading-tight tracking-[-0.03em] text-foreground sm:text-6xl"
+          />
+          <p className="mt-4 font-sans text-sm text-black-700">
             Last updated {LAST_UPDATED}
           </p>
         </Reveal>
@@ -69,10 +73,13 @@ export default function PrivacyPolicyPage() {
         <Reveal className="mx-auto flex max-w-3xl flex-col gap-12">
           {sections.map((section) => (
             <div key={section.title} className="flex flex-col gap-3">
-              <h2 className="font-display font-medium text-xl tracking-[-0.01em] text-background">
-                {section.title}
-              </h2>
-              <p className="font-sans text-sm text-background/70 sm:text-base">
+              <ScrambleInText
+                as="h2"
+                text={section.title}
+                className="font-display font-medium text-xl tracking-[-0.01em] text-background"
+              />
+              {/* 16px with 1.6 leading at every size, capped near 75 characters a line (66ch ran ~90 in Switzer). */}
+              <p className="max-w-xl font-sans text-base leading-relaxed text-on-moss-700">
                 {section.body}
               </p>
             </div>

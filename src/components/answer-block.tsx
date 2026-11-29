@@ -5,7 +5,7 @@ import type { Answer } from "@/lib/answers";
 export function AnswerBlock({ answer, dark = false }: { answer: Answer; dark?: boolean }) {
   const heading = dark ? "text-background" : "text-foreground";
   // Sized to the Home page's section text (owner, 2026-11-27).
-  const body = `font-sans text-lg leading-relaxed sm:text-xl ${dark ? "text-background/70" : "text-foreground/70"}`;
+  const body = `font-sans text-lg leading-relaxed sm:text-xl ${dark ? "text-on-moss-700" : "text-black-700"}`;
   return (
     <div className="flex flex-col gap-4">
       <h2 className={`font-display font-medium text-2xl tracking-[-0.01em] sm:text-3xl ${heading}`}>{answer.title}</h2>

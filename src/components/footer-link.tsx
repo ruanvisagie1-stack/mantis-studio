@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
+import { useScramble } from "@/components/scramble-link";
 
 type FooterLinkProps = {
   href: string;
@@ -11,23 +14,20 @@ type FooterLinkProps = {
   sponsored?: boolean;
 };
 
-// The label renders twice — once visible, once as an `aria-hidden` duplicate
-// used purely for the hover sweep (see .footer-link in globals.css) — so
-// screen readers only ever hear it once.
+// After madeinevolve.com's footer (owner, 2026-11-29): on hover the label
+// scrambles and decodes back while the link dims (.footer-link in
+// globals.css). The label is plain text, so the scramble works on the
+// joined string (e.g. "LinkedIn" plus its arrow).
 export function FooterLink({ href, children, className, download, external, sponsored }: FooterLinkProps) {
-  const content = (
-    <>
-      <span className="footer-link_label">{children}</span>
-      <span className="footer-link_dup" aria-hidden="true">
-        {children}
-      </span>
-    </>
-  );
+  const label = Children.toArray(children).join("");
+  const { textRef, scramble, scrambleOnHover } = useScramble(label);
   const linkClassName = `footer-link ${className ?? ""}`.trim();
+  const events = { onPointerEnter: scrambleOnHover, onFocus: scramble };
+  const content = <span ref={textRef}>{children}</span>;
 
   if (download) {
     return (
-      <a href={href} download={download} className={linkClassName}>
+      <a href={href} download={download} className={linkClassName} {...events}>
         {content}
       </a>
     );
@@ -40,6 +40,7 @@ export function FooterLink({ href, children, className, download, external, spon
         target="_blank"
         rel={sponsored ? "sponsored noopener noreferrer" : "noreferrer"}
         className={linkClassName}
+        {...events}
       >
         {content}
       </a>
@@ -47,7 +48,7 @@ export function FooterLink({ href, children, className, download, external, spon
   }
 
   return (
-    <Link href={href} className={linkClassName}>
+    <Link href={href} className={linkClassName} {...events}>
       {content}
     </Link>
   );

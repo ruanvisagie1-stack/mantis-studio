@@ -16,7 +16,7 @@ type ContactIconsProps = {
 
 export function ContactIcons({ tone = "dark", className = "" }: ContactIconsProps) {
   const button = tone === "dark" ? iconButtonClassName : iconButtonLightClassName;
-  const text = tone === "dark" ? "text-off-white/70" : "text-near-black/70";
+  const text = tone === "dark" ? "text-on-moss-700" : "text-black-700";
   return (
     <div className={`flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6 ${className}`}>
       <p className={`font-sans text-sm ${text}`}>Start a conversation by email or WhatsApp</p>

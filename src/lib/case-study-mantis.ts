@@ -52,7 +52,7 @@ export const MANTIS_STUDY: CaseStudy = {
         { label: "Brand", text: "Four rounds of logo exploration ended in the mantis head mark and the stacked wordmark." },
         {
           label: "Motion",
-          text: "Smooth scrolling, scroll reveals and a cable that runs through every page, coded by hand with GSAP and Lenis.",
+          text: "Smooth scrolling and scroll reveals, coded by hand with GSAP and Lenis.",
         },
         { label: "Build", text: "Next.js and Tailwind, with the case study template every UX project in this portfolio now uses." },
       ],
@@ -69,7 +69,7 @@ export const MANTIS_STUDY: CaseStudy = {
       delivered: [
         "Brand mark and wordmark",
         "An art-directed hero for every page",
-        "Motion system: scroll reveals and the cable",
+        "Motion system: scroll reveals",
         "Five service pages",
         "Case study template for UX work",
         "Next.js build with sitemap and metadata",

@@ -95,34 +95,34 @@ type ServiceCardProps = {
 export function ServiceCard({ title, description, icon, dark = false, compact = false }: ServiceCardProps) {
   return (
     <div
-      className={`flex items-center rounded-[16px] border sm:p-6 ${
+      className={`flex items-center rounded-[20px] sm:p-6 ${
         compact ? "p-3 [overflow-wrap:anywhere]" : "p-5"
       } ${
         dark
-          ? "border-[rgba(247,241,237,0.2)] bg-brand-ink"
-          : "border-[rgba(30,30,30,0.18)] bg-background"
+          ? "bg-moss"
+          : "bg-box"
       }`}
     >
       <div
         className={`mr-5 h-10 w-10 shrink-0 sm:mr-12 sm:block ${compact ? "hidden" : "block"} ${
-          dark ? "text-off-white/70" : "text-foreground/60"
+          dark ? "text-on-moss-700" : "text-black-700"
         }`}
         // The Customized sliders punch their knobs out in the card's own colour.
-        style={{ "--disc": dark ? "var(--brand-ink)" : "var(--background)" } as CSSProperties}
+        style={{ "--disc": dark ? "var(--moss)" : "var(--box)" } as CSSProperties}
       >
         {icon}
       </div>
       <div className="flex min-w-0 max-w-[30rem] flex-col gap-2 sm:gap-4">
         <h3
-          className={`font-display font-normal leading-[1.15] tracking-[-0.05em] sm:text-[28px] ${
+          className={`font-display font-normal leading-[1.15] tracking-[-0.05em] sm:text-3xl ${
             compact ? "text-lg" : "text-2xl"
           } ${dark ? "text-off-white" : "text-foreground"}`}
         >
           {title}
         </h3>
         <p
-          className={`font-sans leading-[1.2] tracking-[-0.01em] ${compact ? "text-sm" : "text-base"} sm:text-base ${
-            dark ? "text-off-white/85" : "text-foreground"
+          className={`font-sans leading-[1.4] tracking-[-0.01em] ${compact ? "text-sm" : "text-base"} sm:text-base ${
+            dark ? "text-off-white" : "text-foreground"
           }`}
         >
           {description}

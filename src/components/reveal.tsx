@@ -12,7 +12,7 @@ type RevealProps = {
   delay?: number;
 };
 
-export function Reveal({ children, className, y = 24, delay = 0 }: RevealProps) {
+export function Reveal({ children, className, y = 16, delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -35,7 +35,8 @@ export function Reveal({ children, className, y = 24, delay = 0 }: RevealProps) 
         {
           opacity: 1,
           y: 0,
-          duration: 0.8,
+          // 0.6s over 16px (UI/UX audit, 2026-11-29): 0.8s over 24px read as floaty.
+          duration: 0.6,
           delay,
           ease: "power3.out",
           scrollTrigger: {

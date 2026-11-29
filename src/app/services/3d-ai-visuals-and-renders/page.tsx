@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ServiceDetailPage } from "@/components/services/service-detail";
 import type { GalleryItem } from "@/components/services/render-gallery";
 import { WebPageJsonLd } from "@/components/web-page-json-ld";
+import { PageTheme } from "@/components/page-theme";
 
 // 3D & AI visuals and renders (owner's brief, 2026-11-27). Client names
 // stay private. Gallery sources: image-src/3d-visuals (README.txt maps each
@@ -155,19 +156,17 @@ const gallery: GalleryItem[] = [
 export default function ThreeDAiVisualsPage() {
   return (
     <>
+      <PageTheme name="visuals" />
       <WebPageJsonLd path="/services/3d-ai-visuals-and-renders" name="3D & AI Visuals & Renders in Johannesburg" />
       <ServiceDetailPage
         page={{
-          title: "3D & AI Visuals & Renders in Johannesburg",
-          router: {
-            id: "router-7",
-            side: "right",
-            className: "w-64 self-start sm:w-72 lg:w-[26rem] lg:self-start lg:-mt-6",
-          },
+          title: "Walk through it before a single brick is laid. Floor plans and briefs turned into photoreal renders, images and film.",
           hero: {
             base: "/services/3d-ai-visuals-and-renders/hero",
             alt: "A man with a shaved head looks into the camera through a clear cylindrical visor ringed in black, a red circuit board wired with coloured leads mounted inside it beside his cheek, against a pale ribbed backdrop.",
           },
+          // 3D's own shapes (stack-shapes.tsx 20-22), none used on another page (owner, 2026-11-29).
+          shapeStart: 20,
           intro:
             "Mantis Studio turns floor plans, client drawings and briefs into photorealistic renders, images and video. You describe what you see; I do the creative work, then model, generate and deliver it in your direction and style.",
           gallery: { title: "Selected work", items: gallery },

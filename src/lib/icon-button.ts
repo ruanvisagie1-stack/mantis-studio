@@ -6,7 +6,7 @@
 // The brand green only works as a colour on dark (6.2:1 on Black, 2.4:1
 // on Off-white), so the light-surface variant takes Brand ink instead.
 const iconButtonBase =
-  "flex h-11 w-11 items-center justify-center border transition-[transform,border-color,color] duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ring motion-reduce:transition-none";
+  "flex h-11 w-11 items-center justify-center border transition-[translate,scale,border-color,color] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ring motion-reduce:transition-none";
 
 /** On black. */
 export const iconButtonClassName = `${iconButtonBase} border-off-white/20 text-off-white hover:border-brand hover:text-brand`;

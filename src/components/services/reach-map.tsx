@@ -17,9 +17,8 @@ import {
 // abroad (owner's flight reference, image-src/flight-path-reference.png).
 // The full answers sit beside it as rows, each with the map's own marker.
 // The map is drawn complete and holds still (owner, 2026-11-28); scrolling
-// brings the rows up one by one, then the closing note. Not pinned: the
-// page's cable is routed around the static layout and would cut across a
-// pinned map. Reduced motion shows it all at once. Row text is the
+// brings the rows up one by one, then the closing note. Not pinned.
+// Reduced motion shows it all at once. Row text is the
 // chapter's own item text, so the FAQ JSON-LD that quotes it still matches.
 
 const { w: W, h: H } = SA_VIEWBOX;
@@ -47,7 +46,7 @@ const PLANE_SIZE = 72;
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(1)}%`;
 const detail = (text: string) => text.replace(/^[:,]\s*/, "");
 const CITY_LABEL =
-  "absolute font-mono text-[0.7rem] uppercase tracking-[0.15em] text-foreground";
+  "absolute font-sans text-sm tracking-[-0.01em] text-foreground";
 
 /** The row markers echo the map: green Johannesburg, dark Cape Town, an
  *  outline for the rest of the country, the plane for abroad. In the item
@@ -72,16 +71,20 @@ function Marker({ index }: { index: number }) {
 export function ReachMap({
   items,
   note,
+  compact = false,
 }: {
   items: AnswerItem[];
   note?: ReactNode;
+  /** Inside a stacked box (stack-box.tsx): a smaller map, one-line rows and
+   *  no scrubbed entrance, so the box fits under the pile (2026-11-29). */
+  compact?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
 
   useEffect(() => {
     const root = ref.current;
-    if (!root) return;
+    if (!root || compact) return;
     const q = (s: string) => [...root.querySelectorAll(s)];
     const mm = gsap.matchMedia();
 
@@ -101,7 +104,7 @@ export function ReachMap({
     });
 
     return () => mm.revert();
-  }, []);
+  }, [compact]);
 
   const lines = [
     { name: "route", d: ROUTE, className: "stroke-brand", opacity: 1 },
@@ -111,7 +114,7 @@ export function ReachMap({
   return (
     <div
       ref={ref}
-      className="grid items-center gap-10 font-sans lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+      className={`grid items-center font-sans ${compact ? "gap-8 lg:grid-cols-[13rem_minmax(0,1fr)]" : "gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"}`}
     >
       <div className="relative w-full" style={{ aspectRatio: `${W} / ${H}` }}>
         <svg
@@ -236,22 +239,23 @@ export function ReachMap({
           Town
         </span>
       </div>
-      <div className="flex flex-col gap-6">
+      <div className={`flex flex-col ${compact ? "gap-3" : "gap-6"}`}>
         <ul className="border-t border-[rgba(30,30,30,0.18)]">
           {items.map((item, i) => (
             <li
               key={item.label}
               data-row
-              className="grid grid-cols-[1rem_minmax(0,1fr)] gap-3 border-b border-[rgba(30,30,30,0.18)] py-4 leading-snug"
+              className={`grid grid-cols-[1rem_minmax(0,1fr)] gap-3 border-b border-[rgba(30,30,30,0.18)] leading-snug ${compact ? "py-2" : "py-4"}`}
             >
               <span className="flex h-5 items-center justify-center">
                 <Marker index={i} />
               </span>
               <span>
-                <strong className="block text-sm font-medium text-foreground">
+                <strong className={`text-base font-medium text-foreground ${compact ? "" : "block"}`}>
                   {item.label}
+                  {compact ? ": " : ""}
                 </strong>
-                <span className="block text-sm text-foreground/60 first-letter:uppercase">
+                <span className={`text-base first-letter:uppercase ${compact ? "text-foreground" : "block text-black-700"}`}>
                   {detail(item.text)}
                 </span>
               </span>

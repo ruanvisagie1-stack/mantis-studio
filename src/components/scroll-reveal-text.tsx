@@ -21,7 +21,19 @@ type ScrollRevealTextProps = {
   scramble?: boolean;
 };
 
-// Word-by-word scroll-scrubbed reveal, used sitewide. Restored 2026-09-27
+// Text motion rule, the one direction for the whole site (owner's pick,
+// 2026-11-29: "Headings + one key line"):
+//   1. Headings assemble in, letter by letter, once, as they scroll into
+//      view (ScrambleInText): every page's h1 and every visible section
+//      heading (h2, including the boxed section labels used as h2). The home
+//      hero keeps its own intro rise; small item labels stay static.
+//   2. Exactly one key line per page gets this scroll reveal: the home
+//      Approach statement, the first sentence of the Who We Are bio, the
+//      first sentence of each service page intro, each case study's
+//      subtitle. Legal and utility pages (privacy, 404) have none.
+//   3. Everything else is static inside its section's fade-up (Reveal).
+//
+// Word-by-word scroll-scrubbed reveal. Restored 2026-09-27
 // at the user's request after a scroll-started typewriter (after
 // typewritertext.framer.website) briefly replaced it; the user preferred
 // this reveal. One change on restore: start/end are clamp()ed to the
@@ -132,23 +144,35 @@ export function ScrollRevealText({
       gsap.set(unitEls, { opacity: dimOpacity });
 
       const count = unitEls.length;
+      const reveal = (progress: number) => {
+        unitEls.forEach((unit, i) => {
+          const unitProgress = gsap.utils.clamp(0, 1, progress * count - order[i] * 0.6);
+          gsap.set(unit, { opacity: gsap.utils.interpolate(dimOpacity, 1, unitProgress) });
+        });
+      };
+
+      // A key line already on the first screen (a service intro, a case
+      // study subtitle) has no scroll to scrub against and would sit dim, so
+      // it plays the same reveal once over time instead.
+      const top = container.getBoundingClientRect().top + window.scrollY;
+      if (top < window.innerHeight * 0.8) {
+        const proxy = { progress: 0 };
+        const tween = gsap.to(proxy, {
+          progress: 1,
+          duration: 1.6,
+          delay: 0.3,
+          ease: "power1.out",
+          onUpdate: () => reveal(proxy.progress),
+        });
+        return () => tween.kill();
+      }
+
       const trigger = ScrollTrigger.create({
         trigger: container,
         start: "clamp(top 80%)",
         end: "clamp(top 35%)",
         scrub: true,
-        onUpdate: (self) => {
-          unitEls.forEach((unit, i) => {
-            const unitProgress = gsap.utils.clamp(
-              0,
-              1,
-              self.progress * count - order[i] * 0.6,
-            );
-            gsap.set(unit, {
-              opacity: gsap.utils.interpolate(dimOpacity, 1, unitProgress),
-            });
-          });
-        },
+        onUpdate: (self) => reveal(self.progress),
       });
 
       return () => trigger.kill();

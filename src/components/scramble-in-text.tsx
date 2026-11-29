@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, type ElementType } from "react";
+import { createContext, Fragment, useContext, useEffect, useRef, type ElementType, type ReactNode } from "react";
 import { gsap } from "@/lib/gsap";
 
 type ScrambleInTextProps = {
@@ -9,6 +9,9 @@ type ScrambleInTextProps = {
   className?: string;
 };
 
+// Every page's main heading (h1) uses this; see the text motion rule in
+// scroll-reveal-text.tsx.
+//
 // Word/letter materialize-in entrance — sharplink.com's hero heading effect,
 // confirmed live off its DOM: every heading is `.text-reveal > span.word >
 // span.letter`, each letter with its own opacity, fading in on scroll-into-
@@ -24,6 +27,15 @@ type ScrambleInTextProps = {
 // ScrollTrigger's `once: true` and doesn't reverse on scroll-up — matching
 // how sharplink.com's own hero plays its decode once on load and doesn't
 // re-trigger per scroll direction.
+// Inside <StillText>, headings render as plain text with no entrance: the
+// Web Design page keeps one text effect only, its title's scroll wipe
+// (owner, 2026-11-29).
+const StillTextContext = createContext(false);
+
+export function StillText({ children }: { children: ReactNode }) {
+  return <StillTextContext.Provider value>{children}</StillTextContext.Provider>;
+}
+
 export function ScrambleInText({
   text,
   as: Tag = "span",
@@ -33,6 +45,7 @@ export function ScrambleInText({
   const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const words = text.split(" ");
   const letterCount = words.reduce((sum, word) => sum + word.length, 0);
+  const still = useContext(StillTextContext);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -66,6 +79,9 @@ export function ScrambleInText({
 
     return () => mm.revert();
   }, [letterCount]);
+
+  // No letter spans when still, so the effect above finds none and bails.
+  if (still) return <Tag className={className}>{text}</Tag>;
 
   let index = 0;
 

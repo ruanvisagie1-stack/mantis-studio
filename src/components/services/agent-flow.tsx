@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrambleInText } from "@/components/scramble-in-text";
 import { useEffect, useRef, useState } from "react";
 
 // The AI Agents page's "how a request flows" canvas (owner's references,
@@ -65,14 +66,14 @@ const OUTCOMES: { id: Outcome; title: string }[] = [
 
 const LAST_STEP = 3;
 const STEP_MS = 1100;
-const LABEL = "font-mono text-xs sm:text-[0.7rem] uppercase tracking-[0.16em]";
-const EASE = "transition-[background-color,color,box-shadow,opacity,border-color] duration-500 motion-reduce:transition-none";
+const LABEL = "font-sans text-sm tracking-[-0.01em]";
+const EASE = "transition-[background-color,color,box-shadow,opacity,border-color] duration-300 motion-reduce:transition-none";
 
 /** A node on the canvas: white until the path reaches it, then dark. */
 function nodeClass(lit: boolean, used = true) {
-  if (!used) return `bg-background/70 text-foreground/35 ring-1 ring-foreground/10 ${EASE}`;
+  if (!used) return `bg-background/70 text-black-500 ${EASE}`;
   return lit
-    ? `bg-foreground text-background ring-1 ring-foreground shadow-[0_12px_30px_-14px_rgba(0,0,0,0.45)] ${EASE}`
+    ? `bg-foreground text-background ring-1 ring-foreground shadow-raise ${EASE}`
     : `bg-background text-foreground ring-1 ring-foreground/15 ${EASE}`;
 }
 
@@ -95,12 +96,12 @@ function Connector({ lit }: { lit: boolean }) {
 
 function StepNode({ step, title, text, lit }: { step: number; title: string; text: string; lit: boolean }) {
   return (
-    <div className={`flex flex-col gap-2 rounded-2xl p-4 xl:w-48 ${nodeClass(lit)}`}>
-      <p className={`${LABEL} flex items-center gap-2 ${lit ? "text-background/70" : "text-foreground/70"}`}>
+    <div className={`flex flex-col gap-2 rounded-[20px] p-4 xl:w-48 ${nodeClass(lit)}`}>
+      <p className={`${LABEL} flex items-center gap-2 ${lit ? "text-on-moss-700" : "text-black-700"}`}>
         <Dot lit={lit} />
         0{step + 1} {title}
       </p>
-      <p className="font-sans text-sm leading-snug">{text}</p>
+      <p className="font-sans text-sm leading-normal">{text}</p>
     </div>
   );
 }
@@ -146,8 +147,9 @@ export function AgentFlow() {
   return (
     <div ref={root} className="flex flex-col gap-8">
       <header className="flex max-w-2xl flex-col gap-3">
-        <h2 className="font-display text-2xl font-medium tracking-[-0.01em] text-foreground sm:text-3xl">How a request flows</h2>
-        <p className="font-sans text-lg leading-relaxed text-foreground/70 sm:text-xl">
+        {/* Same size and weight as the other section headings (work grid, projects), 2026-11-29. */}
+        <ScrambleInText as="h2" text="How a request flows" className="font-display text-3xl font-normal tracking-[-0.02em] text-foreground sm:text-4xl" />
+        <p className="font-sans text-lg leading-relaxed text-black-700">
           Pick a request to see the path an assistant takes, and where a person stays in the loop.
         </p>
       </header>
@@ -171,7 +173,7 @@ export function AgentFlow() {
       {/* Grid paper, as in the owner's reference. */}
       <div
         // A white sheet with a hairline, so it lifts off the off-white page.
-        className="rounded-3xl bg-white p-4 text-foreground ring-1 ring-foreground/10 sm:p-8"
+        className="rounded-[20px] bg-box p-4 text-foreground sm:p-8"
         style={{
           backgroundImage:
             "linear-gradient(rgba(30,30,30,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(30,30,30,0.06) 1px, transparent 1px)",
@@ -183,8 +185,8 @@ export function AgentFlow() {
           <Connector lit={lit(1)} />
 
           {/* The assistant's part of the path sits in one dashed frame. */}
-          <div className="relative flex flex-col rounded-3xl border-2 border-dashed border-foreground/20 p-3 pt-8 sm:p-4 sm:pt-9 xl:flex-row xl:items-center">
-            <p className={`${LABEL} absolute left-4 top-3 flex items-center gap-2 text-foreground/70`}>
+          <div className="relative flex flex-col rounded-[20px] border-2 border-dashed border-foreground/20 p-3 pt-8 sm:p-4 sm:pt-9 xl:flex-row xl:items-center">
+            <p className={`${LABEL} absolute left-4 top-3 flex items-center gap-2 text-black-700`}>
               <span aria-hidden className="size-2 rounded-sm bg-brand" />
               AI assistant
             </p>
@@ -192,7 +194,7 @@ export function AgentFlow() {
             <Connector lit={lit(2)} />
 
             <div className="flex flex-col gap-2 xl:w-44">
-              <p className={`${LABEL} flex items-center gap-2 text-foreground/70`}>
+              <p className={`${LABEL} flex items-center gap-2 text-black-700`}>
                 <Dot lit={lit(2)} />
                 03 Checks
               </p>
@@ -200,7 +202,7 @@ export function AgentFlow() {
                 {TOOLS.map((tool) => {
                   const used = scenario.tools.includes(tool);
                   return (
-                    <li key={tool} className={`rounded-xl px-3 py-2 font-sans text-sm ${nodeClass(used && lit(2), used)}`}>
+                    <li key={tool} className={`rounded-[12px] px-3 py-2 font-sans text-sm ${nodeClass(used && lit(2), used)}`}>
                       {tool}
                     </li>
                   );
@@ -211,16 +213,16 @@ export function AgentFlow() {
 
           <Connector lit={lit(3)} />
           <div className="flex flex-col gap-2 xl:w-52">
-            <p className={`${LABEL} flex items-center gap-2 text-foreground/70`}>
+            <p className={`${LABEL} flex items-center gap-2 text-black-700`}>
               <Dot lit={lit(3)} />
               04 Ends
             </p>
             {OUTCOMES.map((o) => {
               const chosen = o.id === scenario.outcome;
               return (
-                <div key={o.id} className={`flex flex-col gap-1 rounded-2xl p-4 ${nodeClass(chosen && lit(3), chosen)}`}>
+                <div key={o.id} className={`flex flex-col gap-1 rounded-[20px] p-4 ${nodeClass(chosen && lit(3), chosen)}`}>
                   <p className="font-display text-base tracking-[-0.01em]">{o.title}</p>
-                  {chosen && <p className="font-sans text-sm leading-snug opacity-80">{scenario.result}</p>}
+                  {chosen && <p className="font-sans text-sm leading-normal opacity-80">{scenario.result}</p>}
                 </div>
               );
             })}

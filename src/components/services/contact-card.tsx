@@ -1,4 +1,6 @@
+import { ScrambleInText } from "@/components/scramble-in-text";
 import { ContactIcons } from "@/components/contact-icons";
+import { ContactForm } from "@/components/contact-form";
 import { SignalRings } from "@/components/services/field-graphics";
 
 // The Services closing CTA in the same card language as the "Also
@@ -9,8 +11,8 @@ import { SignalRings } from "@/components/services/field-graphics";
 // headline and the Email / WhatsApp buttons.
 export function ContactCard() {
   return (
-    <div className="group relative flex min-h-[26rem] flex-col overflow-hidden rounded-2xl bg-white p-6 text-foreground sm:min-h-[24rem] sm:p-10">
-      <span className="relative font-mono text-xs uppercase tracking-[0.2em] text-foreground/70">
+    <div className="group relative flex min-h-[26rem] flex-col overflow-hidden rounded-[20px] bg-box p-6 text-foreground sm:min-h-[24rem] sm:p-10">
+      <span className="relative font-sans text-sm tracking-[-0.01em] text-black-700">
         Next step
       </span>
 
@@ -21,13 +23,16 @@ export function ContactCard() {
       </div>
 
       <div className="relative mt-auto pt-52 sm:pt-0">
-        <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-foreground/70">
+        <p className="flex items-center gap-2 font-sans text-sm tracking-[-0.01em] text-black-700">
           <span aria-hidden className="size-1 shrink-0 bg-brand" />
           Contact
         </p>
-        <h2 className="mt-4 max-w-xl text-balance font-display text-3xl font-normal leading-tight tracking-[-0.03em] sm:text-5xl">
-          Let’s talk about your project.
-        </h2>
+        <ScrambleInText
+          as="h2"
+          text="Let’s talk about your project."
+          className="mt-4 block max-w-xl font-display text-3xl font-normal leading-tight tracking-[-0.03em] sm:text-5xl"
+        />
+        <ContactForm tone="light" className="mt-8" />
         <ContactIcons tone="light" className="mt-8" />
       </div>
     </div>

@@ -100,7 +100,7 @@ export function SwitchOn() {
             keeping the head (object position ~35% down). */}
         <div
           ref={frameRef}
-          className="relative aspect-[4/3] w-full overflow-hidden bg-black sm:aspect-[2206/946] sm:max-h-[85svh]"
+          className="relative aspect-[4/3] w-full overflow-hidden bg-moss sm:aspect-[2206/946] sm:max-h-[85svh]"
         >
           <video
             ref={videoRef}
@@ -132,7 +132,7 @@ export function SwitchOn() {
                 type="button"
                 onClick={switchOn}
                 disabled={pillHidden}
-                className="pointer-events-auto flex min-h-11 items-center gap-2 rounded-md bg-black/55 px-3.5 font-mono text-xs uppercase tracking-[0.12em] text-background backdrop-blur-md transition-[opacity,background-color] duration-300 hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:pointer-events-none disabled:opacity-0"
+                className="pointer-events-auto flex min-h-11 items-center gap-2 rounded-full bg-black/55 px-3.5 font-sans text-sm tracking-[-0.01em] text-background backdrop-blur-md transition-[opacity,background-color] duration-300 hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:pointer-events-none disabled:opacity-0"
               >
                 {phase === "done" ? (
                   <RotateCcw aria-hidden className="size-3.5" />

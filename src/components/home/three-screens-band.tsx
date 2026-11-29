@@ -4,7 +4,7 @@
  *  and stays out of the hero film's way. */
 export function ThreeScreensBand() {
   return (
-    <section className="bg-black">
+    <section className="bg-moss">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/home/three-screens-1440.jpg"

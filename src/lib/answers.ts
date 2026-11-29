@@ -86,7 +86,7 @@ export const whoAnswer: Answer = { title: "Who we work with", paragraphs: [`Most
 /** The sections the web design page shares with the answers above. */
 export const sharedServiceSections: Answer[] = [
   {
-    title: "Who it is for",
+    title: "Clients we serve",
     paragraphs: [`We work with ${whoWeWorkWith}.`],
     tags: {
       label: "Who we work with",

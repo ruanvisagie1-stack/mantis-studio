@@ -5,6 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Elevation (Refactoring UI audit 4.2, 2026-11-29): three named levels
+     instead of eight one-offs. raise: cards and framed images resting on
+     the page. float: panels and sheets over content. stack: the upward
+     edge a sticky stack box casts on the box it slides over. */
+  --shadow-raise: 0 1px 2px rgb(0 0 0 / 0.06), 0 18px 40px -18px rgb(0 0 0 / 0.3);
+  --shadow-float: 0 24px 60px -24px rgb(0 0 0 / 0.45);
+  --shadow-stack: 0 -12px 32px -24px rgb(0 0 0 / 0.35);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
@@ -21,6 +28,11 @@
   --color-off-white: var(--off-white);
   --color-near-black: var(--near-black);
   --color-black-700: var(--black-700);
+  --color-black-500: var(--black-500);
+  --color-on-moss-700: var(--on-moss-700);
+  --color-on-moss-500: var(--on-moss-500);
+  --color-sprout-700: var(--sprout-700);
+  --color-sprout-500: var(--sprout-500);
   --color-deep: var(--deep);
   --color-brand: var(--brand);
   --color-brand-800: var(--brand-800);
@@ -29,6 +41,13 @@
   --color-brand-ink: var(--brand-ink);
   --color-brand-ring: var(--brand-ring);
   --color-terracotta: var(--terracotta);
+  --color-sand: var(--sand);
+  --color-cream: var(--cream);
+  --color-sprout: var(--sprout);
+  --color-moss: var(--moss);
+  --color-sage: var(--sage);
+  --color-clay: var(--clay);
+  --color-box: var(--box);
   --color-void: var(--void);
   --color-mist: var(--mist);
   --color-mist-edge: var(--mist-edge);
@@ -86,18 +105,17 @@
   `black` point at these, so every text-off-white / bg-near-black follows.
   Derived tokens:
     --brand-800/700/600  Confianca mixed with Off-white (90/70/50%), for
-                         glows and cable liquids on dark.
+                         glows on dark.
     --brand-ink #276941  Confianca darkened for small text and thin
                          graphics on light surfaces.
     --mist               Off-white tinted 10% with Crescimento: hero
                          bands and light spec plate fills.
     --mist-edge          55% Crescimento: outlines and seams on light.
-  The machine band and every page's closing section stay pure #000000
-  (--void) for now, to match the current server render; they follow the
-  new server design when it lands.
-  One black per role (owner, 2026-11-27): every dark SURFACE (bands,
-  cards, panels, frames) is #000 (bg-black); #1E1E1E is only for text,
-  buttons, pills and small nodes, where its softer black reads better.
+  No black surfaces (owner, 2026-11-29): every dark SURFACE (footer
+  band, closing sections, dark bands, cards, stages, lightboxes, intro)
+  is Moss #263228 (bg-moss). #1E1E1E stays for text, buttons, pills and
+  small nodes; black only remains as see-through scrims over photos and
+  video, which shade rather than colour.
 
   Contrast (WCAG), which decides the roles:
     - Black on Off-white 14.9:1; on Mist 12.3:1.
@@ -116,7 +134,18 @@
 :root {
   --off-white: #f7f1ed;
   --near-black: #1e1e1e;
-  --black-700: color-mix(in srgb, var(--near-black) 67%, var(--off-white));
+  /* 80% (was 67%, under AA): 5:1 on the Sand page, so body-size
+     secondary text passes on every surface it sits on. */
+  --black-700: color-mix(in srgb, var(--near-black) 80%, var(--off-white));
+  /* Large text only (3:1 minimum): 3.3:1 on Sand. Resting How We Work titles. */
+  --black-500: color-mix(in srgb, var(--near-black) 68%, var(--off-white));
+  /* Secondary text on Moss panels, mixed with Moss itself rather than set
+     at opacity (Refactoring UI: no see-through grey on colour; 2026-11-29). */
+  --on-moss-700: color-mix(in srgb, var(--off-white) 72%, var(--moss));
+  --on-moss-500: color-mix(in srgb, var(--off-white) 58%, var(--moss));
+  /* Sprout on Moss (Scope section): body, and large index numbers only. */
+  --sprout-700: color-mix(in srgb, var(--sprout) 72%, var(--moss));
+  --sprout-500: color-mix(in srgb, var(--sprout) 48%, var(--moss));
   --deep: #012f22;
   --brand: #53b154;
   --brand-800: color-mix(in srgb, var(--brand) 90%, var(--off-white));
@@ -133,6 +162,24 @@
   --mist: color-mix(in srgb, var(--deep) 10%, var(--off-white));
   --mist-edge: color-mix(in srgb, var(--deep) 55%, var(--off-white));
   --void: #000000;
+  /* Saapro-inspired warm accents (owner, 2026-11-29: "frame + accents";
+     off-white stays the main page colour, the greens stay ours).
+     Sand: the home hero's frame. Cream: text and marks on dark.
+     Sprout: big statement text on Moss (11.3:1). Moss: the statement
+     band, a softer grey-green dark. Confianca on Sand is only 1.5:1, so
+     never green text on Sand; Black on Sand is 9.1:1. */
+  --sand: #c7bfac;
+  --cream: #e2dbc9;
+  --sprout: #def3c6;
+  --moss: #263228;
+  /* Page surfaces (owner, 2026-11-29: Saapro's type and boxes on every
+     page, each page its own colour). Sage: a light Moss tint. Clay: a
+     light Terracotta tint. Near-black on each is 9:1 or more. */
+  --sage: #d5dccb;
+  --clay: #e8d9cc;
+  /* --box: the colour of the numbered boxes and pills on the page's
+     surface; each page's [data-theme] below sets both. */
+  --box: var(--cream);
 
   --background: var(--off-white);
   /* Hero bands: Mist (a light Crescimento tint), so the page opens on
@@ -172,12 +219,35 @@
   --sidebar-ring: var(--brand-ring);
 }
 
+/* One surface pair per page (owner, 2026-11-29). Each page renders a
+   hidden <span data-theme="…"> (components/page-theme.tsx); :has() lets
+   the root pick the pair up on the server render, so there is no flash. */
+:root:has([data-theme="home"]) { --background: var(--sand); --box: var(--cream); }
+:root:has([data-theme="about"]) { --background: var(--cream); --box: var(--off-white); }
+:root:has([data-theme="web"]) { --background: var(--off-white); --box: var(--cream); }
+:root:has([data-theme="product"]) { --background: var(--sprout); --box: var(--off-white); }
+:root:has([data-theme="visuals"]) { --background: var(--sage); --box: var(--off-white); }
+:root:has([data-theme="agents"]) { --background: var(--mist); --box: var(--off-white); }
+:root:has([data-theme="quality"]) { --background: var(--clay); --box: var(--off-white); }
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Typography guide (webaloha, owner's pick 2026-11-29): headings break
+     into even lines, paragraphs avoid a lone last word. In the base layer
+     so a component's own text-wrap utility still wins. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
   }
   html {
     @apply font-sans;
@@ -232,105 +302,56 @@
   padding-left: calc(var(--gutter) + env(safe-area-inset-left, 0px));
   padding-right: calc(var(--gutter) + env(safe-area-inset-right, 0px));
 }
-/* The floating nav bar (components/site-nav.tsx): 1rem in from each safe
-   edge below lg, centred at a fixed width from lg (desktop has no insets). */
+/* The menu button, bottom right, and the logo tile, top right
+   (components/site-nav.tsx; owner, 2026-11-29, after saapro.ae: the top
+   bar is gone). Both sit 20px in from the safe edges: the framed heroes
+   are inset 12px with a 20px radius, so the button's 12px corner sits
+   8px inside the frame's corner and the two curves run parallel (outer
+   radius = inner radius + gap). At 15px it sat 3px off the frame and its
+   corner fought the frame's (owner, 2026-11-29). */
 .site-nav-frame {
-  top: calc(15px + env(safe-area-inset-top, 0px));
-  left: calc(1rem + env(safe-area-inset-left, 0px));
-  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  right: calc(20px + env(safe-area-inset-right, 0px));
 }
-@media (width >= 64rem) {
-  .site-nav-frame {
-    left: 50%;
-    right: auto;
-    width: max(47.5vw, 40rem);
-    translate: -50% 0;
+.site-logo-frame {
+  top: calc(20px + env(safe-area-inset-top, 0px));
+  right: calc(20px + env(safe-area-inset-right, 0px));
+}
+
+/* Home scope track (components/home/scope-track.tsx): the dotted line the
+   steps ride along, and the tile's shape popping in at each new step. */
+.scope-dots {
+  background-image: radial-gradient(circle, var(--color-brand) 2.5px, transparent 3px);
+  background-size: 36px 8px;
+  background-position: 0 center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scope-shape {
+    animation: scope-shape 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes scope-shape {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-45deg);
   }
 }
 
-/* Footer link hover sweep, read live off sstr.tech's own footer nav (its
-   .footer-link/.footer-link_dup pair): a solid-fill box wipes in from a
-   center line via `clip-path` rather than a plain background/color
-   transition, while a duplicate copy of the label — colored for the new
-   fill — reveals through the same clip-path on top of it, so the link
-   reads as "flipping" to an inverted color instead of just gaining a
-   background. Two-timing (slower on the way in, snappier out) and the
-   scale dip on the live label are both carried over from their CSS.
-   Mantis-specific: adapted to the footer's own pairing (white box,
-   brand-ink label) instead of their light-gray/near-black one. */
+/* Footer link hover, after madeinevolve.com's footer (owner, 2026-11-29;
+   the sstr.tech fill sweep it replaces is in
+   backup/evolve-loader-statements-2026-11-29/): the label scrambles and
+   decodes back (FooterLink, GSAP ScrambleText) while it dims. */
 .footer-link {
-  --sweep-ease: cubic-bezier(0.675, 0.15, 0.1, 1);
-  --sweep-in: 0.425s;
-  --sweep-out: 0.375s;
-  position: relative;
-  isolation: isolate;
   display: inline-block;
-  overflow: hidden;
-  padding-inline: 0.4em;
-  margin-inline: -0.4em;
+  transition: opacity 0.3s ease;
 }
-.footer-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background-color: var(--background);
-  clip-path: polygon(0% 50%, 100% 50%, 100% 50%, 0% 50%);
-  transition: clip-path var(--sweep-out) var(--sweep-ease);
-}
-/* Hover only where a real pointer can hover: on a phone the first tap
-   fakes :hover and leaves the sweep stuck on. Keyboard focus still gets it. */
 @media (hover: hover) and (pointer: fine) {
-  .footer-link:hover::after {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-    transition-duration: var(--sweep-in);
-  }
-  .footer-link:hover .footer-link_label {
-    scale: 0.92;
-  }
-  .footer-link:hover .footer-link_dup {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-    scale: 1;
-    transition-duration: var(--sweep-in);
+  .footer-link:hover {
+    opacity: 0.6;
   }
 }
-.footer-link:focus-visible::after {
-  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-  transition-duration: var(--sweep-in);
-}
-.footer-link_label {
-  display: inline-block;
-  transition: scale 0.35s var(--sweep-ease);
-}
-.footer-link:focus-visible .footer-link_label {
-  scale: 0.92;
-}
-.footer-link_dup {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: inline-block;
-  padding-inline: 0.4em;
-  pointer-events: none;
-  color: var(--brand-ink);
-  scale: 0.85;
-  clip-path: polygon(0% 50%, 100% 50%, 100% 50%, 0% 50%);
-  transition:
-    clip-path var(--sweep-out) var(--sweep-ease),
-    scale 0.35s var(--sweep-ease);
-}
-.footer-link:focus-visible .footer-link_dup {
-  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-  scale: 1;
-  transition-duration: var(--sweep-in);
-}
-@media (prefers-reduced-motion: reduce) {
-  .footer-link::after,
-  .footer-link_label,
-  .footer-link_dup {
-    transition: none;
-  }
+.footer-link:focus-visible {
+  opacity: 0.6;
 }
 
 /* Touch targets: .tap-target grows a control's hit area to at least
@@ -364,10 +385,9 @@
   border-radius: 0.375rem;
   background: var(--foreground);
   color: var(--background);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
   transform: translateY(calc(-100% - 2rem));
 }
 .skip-link:focus {
@@ -380,14 +400,14 @@
    the bar's right end. Reduced motion: appears at once. */
 @media (prefers-reduced-motion: no-preference) {
   .nav-drop {
-    transform-origin: top right;
+    transform-origin: bottom right;
     animation: nav-drop 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 @keyframes nav-drop {
   from {
     opacity: 0;
-    transform: translateY(-6px) scale(0.98);
+    transform: translateY(6px) scale(0.98);
   }
 }
 
@@ -476,36 +496,17 @@
 }
 
 
-/* Cable hosts: when a page has cables, every section / footer / bay gets
-   its own stacking context so the cable layer (z-index -10 inside it)
-   sits above the host's background but under all of its content. */
-[data-cables="on"] :is(main > section, footer, [data-cable-host]) {
-  position: relative;
-  isolation: isolate;
-}
-
-/* Page cable system (components/cables/cable-harness.tsx): liquid slugs
-   flow along each tube toward the machine. --flow is set per tube to one
-   full dash cycle, so the loop is seamless. */
-@keyframes cable-flow {
-  to {
-    stroke-dashoffset: var(--flow);
-  }
-}
-.cable-flow {
-  animation: cable-flow 8s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cable-flow {
-    animation: none;
-  }
-}
-
 /* Intro loader (components/intro-loader.tsx). The gate script in
    app/layout.tsx sets data-intro="skip" before first paint once the intro
    has played this session or under reduced motion, so it never flashes. */
 html[data-intro="skip"] .intro-loader {
   display: none;
+}
+/* A dot of the loader's mantis head (IntroLoader places and moves them). */
+.intro-dot {
+  position: absolute;
+  background: currentColor;
+  will-change: transform;
 }
 
 /* Toolkit lightbox (components/about/toolkit-lightbox.tsx): the face's
@@ -562,78 +563,6 @@ html[data-intro="skip"] .intro-loader {
 }
 
 
-/* Glass routers (router-machine.tsx, use-router-life.ts): the coded status
-   LED blinks at an irregular idle rhythm; a signal (first view, hover, tap)
-   flashes it three times and glows green at the port. */
-.router-led {
-  transform: translate(-50%, -50%);
-  animation: router-led-idle var(--blink, 4.2s) ease-in-out infinite;
-}
-[data-signal] .router-led {
-  animation: router-led-signal 0.9s ease-out 1;
-}
-.router-port-glow {
-  opacity: 0;
-}
-[data-signal] .router-port-glow {
-  animation: router-port-glow 1.4s ease-out 1;
-}
-@keyframes router-led-idle {
-  0%, 100% { opacity: 0.5; }
-  7% { opacity: 1; }
-  13% { opacity: 0.45; }
-  47% { opacity: 0.55; }
-  52% { opacity: 1; }
-  58% { opacity: 0.5; }
-  80% { opacity: 0.9; }
-  84% { opacity: 0.45; }
-}
-@keyframes router-led-signal {
-  0%, 33%, 66% { opacity: 1; transform: translate(-50%, -50%) scale(1.7); }
-  16%, 50%, 83% { opacity: 0.2; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
-}
-@keyframes router-port-glow {
-  0% { opacity: 0; }
-  30% { opacity: 1; }
-  100% { opacity: 0; }
-}
-/* The signal's pulse of light: down the router's tail, then down its page
-   cable (lib/cables/pulse.ts sets the timing). Hidden before and after. */
-.router-tail-pulse {
-  stroke-dashoffset: var(--pulse-len);
-  opacity: 0;
-}
-[data-signal] .router-tail-pulse {
-  animation: router-tail-pulse var(--tail-dur, 0.2s) linear var(--pulse-start, 0.35s) both;
-}
-@keyframes router-tail-pulse {
-  from { stroke-dashoffset: var(--pulse-len); opacity: 1; }
-  to { stroke-dashoffset: calc(-1 * var(--tail-len, 0px)); opacity: 1; }
-}
-.cable-pulse {
-  stroke-dashoffset: var(--pulse-from);
-  animation-name: cable-pulse;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-}
-@keyframes cable-pulse {
-  from { stroke-dashoffset: var(--pulse-from); }
-  to { stroke-dashoffset: var(--pulse-to); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .router-tail-pulse,
-  .cable-pulse {
-    display: none;
-  }
-  .router-led,
-  [data-signal] .router-led,
-  [data-signal] .router-port-glow {
-    animation: none;
-  }
-  .router-led { opacity: 0.8; }
-}
-
 /* Service page chapter marker (components/services/chapter-index.tsx): the
    number and title roll up into place each time the chapter changes. */
 @media (prefers-reduced-motion: no-preference) {
@@ -673,5 +602,29 @@ html[data-intro="skip"] .intro-loader {
   to {
     opacity: 0;
     transform: scale(4.5);
+  }
+}
+
+/* 3D page work stage (components/services/render-stage.tsx): the new piece
+   cuts in slightly zoomed and settles, as the owner's CineFlow reference. */
+@keyframes stage-settle {
+  from {
+    transform: scale(1.16);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Press feedback (UI/UX audit, 2026-11-29): every control answers a press.
+   `scale` is its own property in Tailwind v4, so it composes with the
+   translate utilities instead of overwriting them. Inline text links are
+   untouched (scale doesn't apply to inline boxes). Controls whose own
+   transition lists `scale` (transition-transform) ease back; the rest snap,
+   which at 2% reads as a click, not a jump. In the base layer so a
+   utility on the element can still opt out. */
+@layer base {
+  :where(a[href], button:not(:disabled), [role="button"], summary):active {
+    scale: 0.98;
   }
 }
