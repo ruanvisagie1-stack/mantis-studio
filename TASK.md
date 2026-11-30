@@ -1022,3 +1022,4 @@ Posts: services, who we are, and one unique post. Must use motion design and new
 - [x] Text and spacing rules written for the site: docs/text-and-spacing-rules.md (type sizes and roles, line height, measure, spacing steps, the service-page grid, corners, shadows, a pre-ship checklist).
 - [x] Service intro: "Overview" label in the grid's first column (14px, desktop only), level with the intro's first line and the box numbers below; on all five service pages (2026-11-29)
 - [x] tsconfig: allowImportingTsExtensions, so scripts/check-contact-form.mts type-checks and the production build passes (2026-11-29)
+- [x] Share card (WhatsApp/LinkedIn link preview) now the Web Design hero billboard with the line "Design and development studio, Johannesburg"; old image in backup/share-image-2026-11-30/ (2026-11-30)
