@@ -11,7 +11,7 @@ import "./globals.css";
 import { PALETTE } from "@/lib/palette";
 
 // Link previews (WhatsApp, LinkedIn, iMessage, Slack). The share image is
-// the Services hero cropped to 1200x630 (app/opengraph-image.jpg and
+// the Web Design hero billboard with a one-line caption, 1200x630 (owner, 2026-11-30) (app/opengraph-image.jpg and
 // twitter-image.jpg, picked up by file convention). metadataBase turns it
 // into an absolute URL on the launch domain. Only shared fields live here:
 // pages keep their own title/description.
